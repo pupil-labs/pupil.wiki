@@ -36,7 +36,7 @@ Let's get started! Its time to put `brew` to work! Just copy paste commands into
     brew install glew
     brew tap homebrew/versions
     brew install glfw3
-
+ 
 
 ## Python Packages with `pip` 
 PyOpenGL, ZMQ, ... 

@@ -35,6 +35,8 @@ Install packages with `pip`
     sudo pip install numexpr
     sudo pip install cython
     sudo pip install psutil
+    sudo pip install pyzmq
+    sudo pip install https://github.com/zeromq/pyre/archive/master.zip
 
 Install `PyAV`
 ```

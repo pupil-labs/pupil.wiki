@@ -42,11 +42,12 @@ Let's get started! Its time to put `brew` to work! Just copy paste commands into
 PyOpenGL, ZMQ, ... 
 
     pip install PyOpenGL
-    pip install pyzmq==13.1
+    pip install pyzmq
     pip install numexpr
     pip install billiard
     pip install cython
     pip install psutil
+    pip install https://github.com/zeromq/pyre/archive/master.zip
 
 ##Manual Pakages
 

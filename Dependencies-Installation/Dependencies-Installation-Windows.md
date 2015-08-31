@@ -31,6 +31,11 @@ To install an extension open command line with admin rights and run `python -m p
 * [psutil](http://www.lfd.uci.edu/~gohlke/pythonlibs/#psutil): psutil‑3.0.1‑cp27*.whl
 * [PyAudio](http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyaudio): PyAudio‑0.2.8‑cp27*.whl
 
+For networking install:
+
+* python -m pip install https://github.com/zeromq/pyre/archive/master.zip
+* python -m pip install win_inet_pton
+
 There are some further python extensions that are specific to pupil:
 
 * [PyAV](https://github.com/MichaelBarz/PyAV/tree/master/dist): 32-bit only (64-bit might follow)

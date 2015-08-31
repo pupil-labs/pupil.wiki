@@ -33,8 +33,8 @@ To install an extension open command line with admin rights and run `python -m p
 
 For networking install:
 
-* python -m pip install https://github.com/zeromq/pyre/archive/master.zip
-* python -m pip install win_inet_pton
+* `python -m pip install https://github.com/zeromq/pyre/archive/master.zip`
+* `python -m pip install win_inet_pton`
 
 There are some further python extensions that are specific to pupil:
 

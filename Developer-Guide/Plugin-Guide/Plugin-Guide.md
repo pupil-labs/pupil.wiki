@@ -27,6 +27,13 @@ The following general steps are required if you want to make your own plugin and
   + Write your plugin
 
 
+## Load your Plugin automatically
+With Pupil v0.6 we introduce a plugin auto-loader. It works when running from source and running from application bundle!
+
+ + Create a folder in `~/capture_settings` (or `~/player_settings`) called `plugins`
+ + move your plugin source code file into this folder.
+ + On start-up Pupil will search this folder and import and add all user plugins into the plugin drop-down menu. 
+
 ## Load your Plugin manually
 This is the `old` way of loading plugins. This is how we include our plugins and load them.
 
@@ -38,12 +45,6 @@ This is the `old` way of loading plugins. This is how we include our plugins and
      + Add your plugin to the [`user_launchable_plugins` list](https://github.com/pupil-labs/pupil/blob/master/pupil_src/capture/world.py#L57) in `capture/world.py`.
   + Select plugin from the "Open plugin" in the main window that launches to use your plugin.
 
-## Load your Plugin automatically
-With Pupil v0.6 we introduce a plugin auto-loader. It works when running from source and running from application bundle!
-
- + Create a folder in `~/capture_settings` (or `~/player_settings`) called `plugins`
- + move your plugin source code file into this folder.
- + On start-up Pupil will search this folder and import and add all user plugins into the plugin drop-down menu. 
 
 ===============
 Text below this line is currently being revised.

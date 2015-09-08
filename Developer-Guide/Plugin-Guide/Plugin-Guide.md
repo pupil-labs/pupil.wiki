@@ -35,7 +35,7 @@ This is the `old` way of loading plugins. This is how we include our plugins and
      + Add your plugin to the [`user_launchable_plugins` list](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/main.py#L116) in `player/main.py`.
    + Pupil Capture - World Process
      + Import your plugin
-     + Add your plugin to the [`user_launchable_plugins` list](https://github.com/pupil-labs/pupil/blob/master/pupil_src/capture/world.py#L57) in `capture/world.py'
+     + Add your plugin to the [`user_launchable_plugins` list](https://github.com/pupil-labs/pupil/blob/master/pupil_src/capture/world.py#L57) in `capture/world.py`.
   + Select plugin from the "Open plugin" in the main window that launches to use your plugin.
 
 ## Load your Plugin automatically

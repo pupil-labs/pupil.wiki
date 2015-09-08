@@ -25,14 +25,25 @@ The following general steps are required if you want to make your own plugin and
     + In `/shared_modules` if your plugin is used in both `Pupil Capture` and `Pupil Player`
   + Inherit from the `Plugin` class template. You can find the base class along with docs in [plugin.py](https://github.com/pupil-labs/pupil/tree/master/pupil_src/shared_modules/plugin.py). A good example to base your plugin on is [display_recent_gaze.py](https://github.com/pupil-labs/pupil/tree/master/pupil_src/shared_modules/display_recent_gaze.py)
   + Write your plugin
-  + Use your plugin
-    + Pupil Player
-      + Import your plugin
-      + Add your plugin to the [`user_launchable_plugins` list](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/main.py#L116) in `player/main.py`.
-    + Pupil Capture - World Process
-      + Import your plugin
-      + Add your plugin to the [`user_launchable_plugins` list](https://github.com/pupil-labs/pupil/blob/master/pupil_src/capture/world.py#L57) in `capture/world.py'
+
+
+## Load your Plugin manually
+This is the `old` way of loading plugins. This is how we include our plugins and load them.
+
+   + Pupil Player
+     + Import your plugin
+     + Add your plugin to the [`user_launchable_plugins` list](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/main.py#L116) in `player/main.py`.
+   + Pupil Capture - World Process
+     + Import your plugin
+     + Add your plugin to the [`user_launchable_plugins` list](https://github.com/pupil-labs/pupil/blob/master/pupil_src/capture/world.py#L57) in `capture/world.py'
   + Select plugin from the "Open plugin" in the main window that launches to use your plugin.
+
+## Load your Plugin automatically
+With Pupil v0.6 we introduce a plugin auto-loader. It works when running from source and running from application bundle!
+
+ + Create a folder in ~/capture_settings (or ~/player_settings) called `plugins`
+ + move your plugin source code file into this folder.
+ + On start-up Pupil will search this folder and import and add all user plugins into the plugin drop-down menu. 
 
 ===============
 Text below this line is currently being revised.

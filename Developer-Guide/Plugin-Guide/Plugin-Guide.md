@@ -41,7 +41,7 @@ This is the `old` way of loading plugins. This is how we include our plugins and
 ## Load your Plugin automatically
 With Pupil v0.6 we introduce a plugin auto-loader. It works when running from source and running from application bundle!
 
- + Create a folder in ~/capture_settings (or ~/player_settings) called `plugins`
+ + Create a folder in `~/capture_settings` (or `~/player_settings`) called `plugins`
  + move your plugin source code file into this folder.
  + On start-up Pupil will search this folder and import and add all user plugins into the plugin drop-down menu. 
 

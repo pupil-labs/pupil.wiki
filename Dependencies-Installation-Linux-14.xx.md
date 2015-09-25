@@ -80,16 +80,6 @@ That's it -- **Done!**
 
 =========================
 
-## Install dependencies to bundle Pupil (not required not normal use!)
-
-The following dependencies are optional. If you want to create a bundle executable you will need to:
-
-install [PyInstaller](https://github.com/pyinstaller/pyinstaller):
-
-    sudo pip install pyinstaller
-
-
-
 
 [opencv]: http://opencv.org/
 [atb]: http://anttweakbar.sourceforge.net/doc/

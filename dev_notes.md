@@ -7,12 +7,12 @@ gstreamer1.0 pipeline:
 
 No faster than current implementation. 
 
-Waiting for v4l2 to support c930e h264 capture, then wen will use dual steaming with raw for preview and h264 direct to file.
+Waiting for v4l2 to support c930e h264 capture, then we will use dual streaming with raw for preview and h264 direct to file.
 
 
 
 ## 12.04 for bundle
-pyav depedecy ffmpeg
+pyav dependency ffmpeg
 use https://gist.github.com/mkassner/1caa1b45c19521c884d5
 
 install opencv without ffmpeg:

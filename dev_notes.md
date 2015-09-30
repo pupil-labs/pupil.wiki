@@ -11,9 +11,9 @@ Waiting for v4l2 to support c930e h264 capture, then wen will use dual steaming 
 
 
 
-## 12.04 pyav depedecies for bundle:
+## 12.04 for bundle
+pyav depedecy ffmpeg
 use https://gist.github.com/mkassner/1caa1b45c19521c884d5
-and use https://gist.github.com/mkassner/a07778f01ddd6baaecf1 instead of the wiki opencv install script.
 
 install opencv without ffmpeg:
 ```

@@ -4,28 +4,14 @@ These installation instructions are proven to work on 64bit Ubuntu 14.04LTS runn
 
 Let's get started! Its time for `apt-get`.  Just copy paste into the terminal and listen to your machine purr.
 
-    sudo apt-get install python-opengl mesa-common-dev libglu1-mesa-dev git python-setuptools libusb-1.0-0-dev cmake python-zmq python-dev python-pip libav-tools python-scipy build-essential libglew-dev nasm  pkg-config wget
+    sudo apt-get install python-opengl mesa-common-dev libglu1-mesa-dev git python-setuptools libusb-1.0-0-dev cmake python-zmq python-dev python-opencv python-scipy python-pip libav-tools python-scipy build-essential libglew-dev nasm pkg-config wget
 
 
-Install ffmpeg
-
+Install ffmpeg (we need a more recent version that the apt one.)
 ```
 curl https://gist.githubusercontent.com/mkassner/1caa1b45c19521c884d5/raw/b5ce332808b8e26406af0db78115761ea605441c/install_ffmpeg_ubuntu.sh | bash
 ```
 
-Install OpenCV
-```
-wget -O OpenCV-2.4.9.zip http://sourceforge.net/projects/opencvlibrary/files/opencv-unix/2.4.9/opencv-2.4.9.zip/download
-unzip OpenCV-2.4.9.zip
-cd opencv-2.4.9
-mkdir build
-cd build
-cmake -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr/local -D WITH_TBB=ON -D BUILD_NEW_PYTHON_SUPPORT=ON -D WITH_OPENGL=ON ..
-make -j4
-sudo make install
-sudo sh -c 'echo "/usr/local/lib" > /etc/ld.so.conf.d/opencv.conf'
-sudo ldconfig
-```
 
 Turbojpeg
 ```

@@ -38,7 +38,7 @@ For networking install:
 
 There are some further python extensions that are specific to pupil:
 
-* [PyAV](https://github.com/MichaelBarz/PyAV/tree/master/dist): 32-bit only (64-bit might follow)
+* [PyAV](https://github.com/pupil-labs/PyAV/tree/master/dist): 32-bit only 
 * [pyglui](https://github.com/pupil-labs/pyglui/tree/win_wheel/dist) 
 * pyvideoinput [32-bit](https://github.com/pupil-labs/pyvideoinput/tree/win32/dist) OR [64-bit](https://github.com/pupil-labs/pyvideoinput/tree/master/dist)
 

@@ -92,4 +92,5 @@ Download and install a [gcc toolchain for windows](http://sourceforge.net/projec
 * Copy the following DLLs from your MinGW `/bin` folder to PyAV's `av` folder
   * libgcc_s_dw2-1.dll
   * libwinpthread-1.dll
-* Build PyAV with `make build-mingw32` (you might need to install `msys` to use make). This step works with **Python 2.7.6**. For some reasons the newest version of Python does not work.
+* Build PyAV with `make build-mingw32` (from the `msys` console). This step works with **Python 2.7.6**. For some reasons the newest version of Python does not work.
+* Create wheel with `make wheel`

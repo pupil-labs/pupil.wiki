@@ -81,11 +81,36 @@ We make changes almost daily and sometimes features will be temporarily broken i
 
 If you've done something -- even if work-in-progress -- make [pull request][pull] and write a short update to the [Pupil community](Community#google-group).
 
+You could use the interface of the GitHub site and promptly share your simple improvements when they require modifications only in a single file. When you edit a file online, a new branch will be created from our `master` into your fork and you will be asked to create a new pull request from this specific branch.  
+
+For modifications over several files, we recommend the following workflow:
+
+* Clone your fork.
+* Make sure [to configure][git-remote] the `remote` of your fork.
+* Make sure to be up to date with the `upstream`.
+* Create a clean branch for the modifications you will want to include in the pull request.
+* Add, commit and push your changes to the branch.
+* Go to the GitHub site and open a pull request.
+* Workflow example:
+
+```
+git clone http://github.com/<user-name-of-your-fork>/pupil
+git remote add upstream https://github.com/pupil-labs/pupil
+# create a temporary branch if don't want to mess up with your local work 
+# git checkout -b tmp-branch
+git pull upstream
+# here we create (and also switch to) the 'clean-branch' branch from the pupil 'upstream/master'.
+git checkout -b clean-branch upstream/master
+# git branch -D tmp-branch
+
+# Make some changes to the clean-branch
+#
+# git add, commit, push and go to the site
+ 
+```
 
 
-
-
-
+[git-remote]: https://help.github.com/articles/configuring-a-remote-for-a-fork/
 [semver]: http://semver.org/
 [releases]: http://github.com/pupil-labs/pupil/releases
 [master-branch]: https://github.com/pupil-labs/pupil/tree/master

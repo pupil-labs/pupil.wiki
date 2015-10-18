@@ -2,6 +2,8 @@
 We develop the Windows version of Pupil using Windows 8.1. Thus **we recommend Windows 8.1** to run Pupil from source as well as for the Pupil bundles. We perform random samples on Windows 7 and Windows 10 systems, but the most recent updates refer to Windows 8.1.
 Since the main development concentrates on Linux and Mac, the Windows version will provide less functionality or less stable functionality at the same point in time. Here is a overview of **working features for Windows 8.1**:
 
+### Stable Features
+#### Pupil Capture v0.6.9
 * Camera Settings
   * Device selection
   * Framerate selection
@@ -13,6 +15,9 @@ Since the main development concentrates on Linux and Mac, the Windows version wi
   * Show Calibration
   * Pupil Server
   * Marker Detector
+
+#### Pupil Player v0.6.9
+[will be published soon]
 
 Concerning Python you can either setup a 32-bit or a 64-bit environment to run Pupil software, but you have to be consistent about the chosen architecture! We mainly develop with and therefore recommend **32-bit Python**. Further instructions for setting up Pupil can be found below!
 

@@ -81,7 +81,7 @@ Download and install a [gcc toolchain for windows](http://sourceforge.net/projec
     cd your_pupil_path/pupil/pupil_src/capture
     python main.py
 
-### Player [not tested yet]
+### Player
 
     cd your_pupil_path/pupil/pupil_src/player
     python main.py path_to_recording

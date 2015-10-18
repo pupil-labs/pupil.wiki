@@ -24,10 +24,10 @@ Concerning Python you can either setup a 32-bit or a 64-bit environment to run P
 ### Our Windows Development System
 For Windows development we use a Pupil Headset with a *high speed* world camera and a *30hz* eye camera, each connected with a separate USB plug. For some systems it also works to use a single USB plug for the whole Headset, but due to the specific video backend for Windows that cannot be guaranteed (we aim to make the libuvc backend that we use for Linux/Max also available for Windows). For development and testing we have several systems available:
 
-* Acer Aspire V 15 Nitro with Windows 8.1 (x64) -> **works**
-* Custom-built PC with Core2Quad and Windows 10 (x64) -> **works**
-* Lenovo Y580 with Windows 7 (x64) -> **works**
-* Samsung X420 with Windows 7 (x64) -> **does not works**
+* Acer Aspire V 15 Nitro with Windows 8.1 (x64) >> **works**
+* Custom-built PC with Core2Quad and Windows 10 (x64) >> **works**
+* Lenovo Y580 with Windows 7 (x64) >> **works**
+* Samsung X420 with Windows 7 (x64) >> **does not works**
 
 -------------------------------------------------
 

@@ -27,7 +27,7 @@ For Windows development we use a Pupil Headset with a *high speed* world camera 
 * Acer Aspire V 15 Nitro with Windows 8.1 (x64) >> **works**
 * Custom-built PC with Core2Quad and Windows 10 (x64) >> **works**
 * Lenovo Y580 with Windows 7 (x64) >> **works**
-* Samsung X420 with Windows 7 (x64) >> **does not works**
+* Samsung X420 with Windows 7 (x64) >> **does not work**
 
 -------------------------------------------------
 

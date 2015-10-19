@@ -1,6 +1,6 @@
 ## System Requirements
 We develop the Windows version of Pupil using Windows 8.1. Thus **we recommend Windows 8.1** to run Pupil from source as well as for the Pupil bundles. We perform random samples on Windows 7 and Windows 10 systems, but the most recent updates refer to Windows 8.1.
-Since the main development concentrates on Linux and Mac, the Windows version will provide less functionality or less stable functionality at the same point in time. Find a [working set of features for Windows 8.1](https://github.com/pupil-labs/pupil/wiki/Dependencies-Installation-Windows#stable-features).
+Since the main development concentrates on Linux and Mac, the Windows version will provide less functionality or less stable functionality at the same point in time. Find a [working set of features for Windows 8.1](https://github.com/pupil-labs/pupil/wiki/Dependencies-Installation-Windows#stable-features). For known problems please consult our [issues section](https://github.com/pupil-labs/pupil/issues?utf8=%E2%9C%93&q=is%3Aopen+is%3Aissue+label%3ABundle+label%3AWindows+label%3Abug).
 
 Concerning Python you can either setup a 32-bit or a 64-bit environment to run Pupil software, but you have to be consistent about the chosen architecture! We mainly develop with and therefore recommend **32-bit Python**. Further instructions for setting up Pupil [can be found here](https://github.com/pupil-labs/pupil/wiki/Dependencies-Installation-Windows#install-dependencies).
 

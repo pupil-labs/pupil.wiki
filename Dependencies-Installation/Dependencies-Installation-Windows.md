@@ -19,7 +19,19 @@ Concerning Python you can either setup a 32-bit or a 64-bit environment to run P
   * Marker Detector
 
 #### Pupil Player v0.6.9
-[will be published soon]
+* Playback of recordings
+* Plug-Ins
+  * Vis Circle
+  * Vis Cross
+  * Vis Polyline
+  * Vis Light Points
+  * Scan Path
+  * Fixation Detector
+  * Manual Gaze Correction
+  * Show Calibration
+  * Offline Marker Detection
+  * Pupil Server
+  * Eye Video Overlay
 
 ### Our Windows Development System
 For Windows development we use a Pupil Headset with a *high speed* world camera and a *30hz* eye camera, each connected with a separate USB plug. For some systems it also works to use a single USB plug for the whole Headset, but due to the specific video backend for Windows that cannot be guaranteed (we aim to make the libuvc backend that we use for Linux/Max also available for Windows). For development and testing we have several systems available:

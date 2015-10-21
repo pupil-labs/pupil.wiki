@@ -79,18 +79,18 @@ We make changes almost daily and sometimes features will be temporarily broken i
 * `master` - this branch tries to be as stable as possible - incremental and tested features will be merged into the master.  Check out the [master branch][master-branch].  
 * `branches` - branches are named after features that are being developed. These branches are experimental and what could be called 'bleeding edge.'  This means features in these branches may not be fully functional, broken, or really cool... You're certainly welcome to check them out and improve on the work!  
 
-If you've done something -- even if work-in-progress -- make [pull request][pull] and write a short update to the [Pupil community](Community#google-group).
+If you've done something -- even if work-in-progress -- make a [pull request][pull] and write a short update to the [Pupil community](Community#google-group).
 
-You could use the interface of the GitHub site and promptly share your simple improvements when they require modifications only in a single file. When you edit a file online, a new branch will be created from our `master` into your fork and you will be asked to create a new pull request from this specific branch.  
+For low complexity pull requests, you could use the interface of the GitHub site and promptly share your simple improvements. When you edit a file online at the Official Pupil Repository, a new branch will be created from our `master` (or another branch you have selected) into your fork and you will be asked to create a new pull request from this specific branch. Then, all the subsequent changes you do made at this branch will be auto synced with the pull request.
 
-For modifications over several files, we recommend the following workflow:
+For high complexity modifications, we recommend you to work locally using the following workflow:
 
 * Clone your fork.
 * Make sure [to configure][git-remote] the `remote` of your fork.
 * Make sure to be up to date with the `upstream`.
 * Create a clean branch for the modifications you will want to include in the pull request.
-* Add, commit and push your changes to the branch.
-* Go to the GitHub site and open a pull request.
+* Test, add, commit and push your changes to the branch.
+* Go to the GitHub site and open a pull request to the synced branch (usually `master`).
 * Workflow example:
 
 ```
@@ -103,7 +103,7 @@ git pull upstream
 git checkout -b clean-branch upstream/master
 # git branch -D tmp-branch
 
-# Make some changes to the clean-branch
+# Make some changes to the clean-branch and test them
 #
 # git add, commit, push and go to the site
  

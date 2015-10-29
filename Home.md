@@ -37,5 +37,5 @@ You can also view the
 -->
 Check out the [Community][community] page for different ways of getting in touch.
 
-[website]: http://pupil-labs.com/pupil
+[website]: https://pupil-labs.com/pupil
 [community]: https://github.com/pupil-labs/pupil/wiki/Community

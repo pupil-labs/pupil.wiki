@@ -103,6 +103,7 @@ If you want to see the data streaming from Pupil Server, you can just open up yo
 
 ### Receiving Data with your own app.
 ZeroMQ has bindings to many languages. Reading the stream using python goes like so:
+
 ```python
 import zmq
  
@@ -120,12 +121,16 @@ while True:
     
     items = msg.split("\n") 
     msg_type = items.pop(0)
-    items = dict([i.split(':') for i in items[:-1] ])
+    items = dict([i.split(':',1) for i in items[:-1] ])
     
     if msg_type == 'Pupil':
         try:
-            print "norm_gaze: ", items['norm_gaze']
- 
+            print "Pupil:\nnorm_pos:\t%s\ndiameter:\t%s" %(items['norm_pos'], items['diameter'])
+        except KeyError:
+            pass
+    elif msg_type == 'Gaze':
+        try:
+            print "Gaze:\nnorm_pos:\t%s" %(items['norm_pos'])
         except KeyError:
             pass
     else:
@@ -183,5 +188,4 @@ _Note_ When printing markers, ensure that white space remains around the square 
 *  We have created a window that shows registered surfaces within the world view and the gaze positions that occur within those surfaces in realtime.
 *  Streaming Surfaces with Pupil Capture - Detected surfaces as well as gaze positions relative to the surface can be streamed locally or over the network with pupil server. Check out [this video](http://youtu.be/qHmfMxGST7A) for a demonstration.
 *  Surface Metrics with Pupil Player - if you have defined surfaces, you can generate surface visibility reports or gaze count per surface. See our [blog post](http://pupil-labs.com/blog/2014/07/0392-player-release.html) for more information.
-
 

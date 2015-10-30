@@ -81,9 +81,9 @@ For networking install:
 
 There are some further python extensions that are specific to pupil:
 
-* [PyAV](https://github.com/pupil-labs/PyAV/tree/master/dist): 32-bit only 
-* [pyglui](https://github.com/pupil-labs/pyglui/tree/win_wheel/dist) 
-* pyvideoinput [32-bit](https://github.com/pupil-labs/pyvideoinput/tree/win32/dist) OR [64-bit](https://github.com/pupil-labs/pyvideoinput/tree/master/dist)
+* [PyAV](https://github.com/pupil-labs/PyAV/releases/tag/v0.2.5-windows)
+* [pyglui](https://github.com/pupil-labs/pyglui/releases/tag/v0.6-windows) 
+* [pyvideoinput](https://github.com/pupil-labs/pyvideoinput/releases/tag/v0.1-windows)
 
 ### Setup GLFW. 
 * Download [32-bit OR 64-bit Windows binaries](http://www.glfw.org/download.html).

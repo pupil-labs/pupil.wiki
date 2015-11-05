@@ -31,7 +31,7 @@ Let's get started! Its time to put `brew` to work! Just copy paste commands into
     brew install libjpeg-turbo
     brew install libusb
     brew tap homebrew/science
-    brew install ffmpeg --HEAD --with-tools
+    brew install ffmpeg --with-tools
     brew install opencv --with-ffmpeg
     brew install glew
     brew tap homebrew/versions

@@ -32,10 +32,17 @@ With Pupil v0.6 we introduce a plugin auto-loader. It works when running from so
 
  + Create a folder in `~/capture_settings` (or `~/player_settings`) called `plugins`
  + move your plugin source code file into this folder.
+ + If you plugin is complex and defined by multiple files inside a directory, move this directory into the `plugins` dir. *1
  + On start-up Pupil will search this folder and import and add all user plugins into the plugin drop-down menu. 
 
+*1 If your plugin is contained in a directory, make sure to include an __init__.py file similar to this:
+
+```python
+from my_custom_plugin_code_module import My_Custom_Plugin_Class
+```
+
 ## Load your Plugin manually
-This is the `old` way of loading plugins. This is how we include our plugins and load them.
+This is the `old` way of loading plugins. This is how we include our plugins and load them. This method is more flexible but thats about it.
 
    + Pupil Player
      + Import your plugin

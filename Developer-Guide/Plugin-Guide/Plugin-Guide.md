@@ -54,10 +54,23 @@ This is the `old` way of loading plugins. This is how we include our plugins and
 
 
 ===============
-Text below this line is currently being revised.
+Text below this line is currently being revised. Feel encoraged to contribute.
 ===============
 
-### Example plugin development walkthrough
+## Example plugin development walkthrough
+
+### Inheriting from existing plugin
+
+If you want to add or extend the functionality of an existing plugin, you should be able to apply [standard inheritance principles](https://docs.python.org/2/library/functions.html#super) of Python 2.7.
+
+Things to keep in mind:
+- g_pool is an acronym to "global pool", a system wide container full of stuff passed to all plugins.
+- if the base plugin is a system (always alive) plugin:
+  - remember to close the base plugin at the `__init__` method of the inheriting plugin with `base_plugin.alive = False`. You should find the `base_plugin` inside `g_pool.plugins` ;
+  - remember to dereference the base plugin at the end of the file with `del base_plugin` to avoid repetition in the user plugin list;
+
+### Hacking an existing plugin
+
 Another way to start plugin development, is to use an existing plugin as a template. For example, you could copy the [`vis_circle.py`](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/vis_circle.py) plugin as a starting point.
 
 renaming it to, for example, `open_cv_threshold.py`.

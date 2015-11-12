@@ -28,7 +28,7 @@ The following general steps are required if you want to make your own plugin and
 
 
 ## Load your Plugin automatically
-With Pupil v0.6 we introduce a plugin auto-loader. It works when running from source and running from application bundle!
+With Pupil v0.6 we introduce a plugin auto-loader. It works when running from source and running from application bundle! There is no need to put your plugin into the directories mentioned above. Instead:
 
  + Create a folder in `~/capture_settings` (or `~/player_settings`) called `plugins`
  + move your plugin source code file into this folder.

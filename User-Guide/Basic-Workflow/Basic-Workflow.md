@@ -53,7 +53,7 @@ See [this video](http://youtu.be/6sWmOcGMDTk) for a demonstration of how to set 
   * Red circles in the bottom left visualize `Pupil min` and `Pupil max` values. 
   * The green circle and value displayed at the center of the circles is the current pupil diameter. Make sure the green circle is within the two red circles.
 
-* coarse Pupil detection
+* coarse pupil detection
   * if case the subject wears maskara, turning off coarse detection will improve detection. This is come at the cost of increased CPU load.
 
 ![Pupil min/max settings](https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/screenshots/v04_eye_detector_menu.png)

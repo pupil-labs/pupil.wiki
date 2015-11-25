@@ -24,12 +24,12 @@ Still have questions? Read more about the [Pupil Capture environment](Pupil-Capt
 ## Focus Cameras
 Ok, this may seem obvious, but you need to focus your the cameras in order to get good eye tracking performance and a good video from the World camera. Good news is that focal settings are saved, so you only have to focus once unless you unplug the Pupil headset.  Here is an overview of the process.
 * Eye
-  * Disable auto focus (Dev only)
-  * Manually focus in Eye window GUI (Pupil Dev). Focus the camera by adjusting the arm or rotating the lens (Pupil Pro)  
+  * Disable auto focus (Pupil Dev only)
+  * Manually focus in Eye window (Pupil Dev). Focus the camera by adjusting the arm or rotating the lens (Pupil Pro)  
   * If details of the iris (the color part of your eye) are seen clearly, then you're done.
 * World
-  * Set the focus for the distance at which you will be calibrating.
-  * You can toggle the auto focus button on/off until the camera focuses itself at your desired depth or focus manually. 
+  * Set the focus for the distance at which you will be calibrating. Depending on your headset this happens via software or by turning the lens in the holder.
+  * With software controlled focus you can toggle the auto focus button on/off until the camera focuses itself at your desired depth or focus manually. 
   * We recommend disabling auto focus for calibration.  You can always turn auto focus back on after calibration.
 
 <a name="pupil-detection" />

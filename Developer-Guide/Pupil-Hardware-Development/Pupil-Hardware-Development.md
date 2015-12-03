@@ -13,7 +13,7 @@ We release the CAD files for the camera mounts for you to download, modify, in a
 By releasing the mounts as example geometry we automatically document the interface. You can use the CAD files to take measurements and make your own mounts. Note, that the tolerances may need to be changes for your material or fabrication process.
 
 <a name="interface-doc" />
-### Compatability
+### Compatibility
 The mounts are developed as part of the whole headset and carry the revision number of the headset they where designed for.
 
 <a name="cad-download" />

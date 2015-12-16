@@ -150,6 +150,7 @@ norm_gaze:(-0.23400470399355955, 0.23847916737192332)
 apparent_pupil_size:41.609413147
 norm_pupil:(0.76884605884552, 0.35504735310872393)
 timestamp:1389761135.56
+
 ```
 
 In this example string we **did not** exclude `timestamp`, `norm_pupil`, `confidence`, and `apparent_pupil_size` in the exclude list.   

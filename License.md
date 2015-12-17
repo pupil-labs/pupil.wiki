@@ -11,7 +11,7 @@ The camera mounts of the Pupil headset are open source for noncommercial use wit
 
 The actual frame of the Pupil headset is *not* open-source and distributed via Shapeways and direct sales. We do this for a few reasons:
 * The printed geometry is not the actual CAD file. It is the result of a Finite Element Analysis (FEA) simulation that is exported as a triangle mesh. The CAD file itself is useless because the headset does not fit well without the FEA step. The FEA is useless because it is hard to properly manipulate in a CAD environment.
-* The entire design is based on the material properties of laser sintered nylon (what Shapeways calls "strong and flexible"). This is what allows the headset to be so light, flexible, and strong. Unless you own an EOS SLS machine, Shapeways will always outperform the field in terms of price. In other words: The headset does not make any sense in another material and the material/manufacturing is expensive when you buy it from somewhere other than Shapeways.
+* The entire design is based on the material properties of laser sintered nylon. This is what allows the headset to be so light, flexible, and strong. Unless you own an EOS SLS machine, Shapeways will always outperform the field in terms of price. In other words: The headset does not make any sense in another material and the material/manufacturing is expensive when you buy it from somewhere other than Shapeways.
 
 We take a markup fee for every headset to finance the Pupil project. This fee supports open source development, so that you can continue to get software for free!
 
@@ -23,7 +23,7 @@ All content of the documentation written by us is open source, according to [GNU
 ## Using Pupil in Your Research and Projects
 You can use Pupil in your noncommercial research, academic work, art projects and personal work. We only ask you to credit us appropriately. See [[Academic Citation]] for samples.  
 
-Pupil is developed and maintained by Moritz Kassner & William Patera. If you make a contribution to open source, we will include your name in our [[Contributors]] page.  For more information about the people behind the project, check out [Pupil Labs][pupil-labs].
+Pupil is developed and maintained by Pupil Labs. If you make a contribution to open source, we will include your name in our [[Contributors]] page.  For more information about the people behind the project, check out [Pupil Labs][pupil-labs].
 
 ## Using Pupil Commercially
 If you plan to use Pupil in a commercial context contact us so we can work out an appropriate license with you. Send an email to us at <sales@pupil-labs.com>

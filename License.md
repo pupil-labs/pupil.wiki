@@ -29,4 +29,4 @@ Pupil is developed and maintained by Moritz Kassner & William Patera. If you mak
 If you plan to use Pupil in a commercial context contact us so we can work out an appropriate license with you. Send an email to us at <sales@pupil-labs.com>
 
 [license-link]: http://www.gnu.org/licenses/lgpl-3.0.en.html
-[pupil-labs]: http://pupil-labs.com
+[pupil-labs]: https://pupil-labs.com

@@ -53,7 +53,7 @@ Running Pupil from source includes the installation of several dependencies. Ple
 * Install [7-zip](http://www.7-zip.org/download.html) for extraction purposes.
 
 ### Visual C++ Runtime
-* Install Visual Studio 2008 Professional (requirement for Cython)
+* Install Visual Studio 2008 Professional (requirement for Cython, optional if you use wheels)
 * Download [stdint.h](https://msinttypes.googlecode.com/svn/trunk/stdint.h) and save it in `[Visual Studio Path]/VC/include/`
 * Install [Visual C++ 2013 Redistributable](http://www.microsoft.com/en-us/download/details.aspx?id=40784)
 

@@ -26,6 +26,7 @@ Add Homebrew installed executables and Python scripts to your path.  Add the fol
 Let's get started! Its time to put `brew` to work! Just copy paste commands into your terminal and listen to your machine purr.
 
     brew tap homebrew/python
+    brew install pkg-config
     brew install numpy
     brew install scipy
     brew install libjpeg-turbo
@@ -36,6 +37,7 @@ Let's get started! Its time to put `brew` to work! Just copy paste commands into
     brew install glew
     brew tap homebrew/versions
     brew install glfw3
+
  
 
 ## Python Packages with `pip` 

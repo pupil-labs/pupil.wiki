@@ -17,7 +17,7 @@ use https://gist.github.com/mkassner/1caa1b45c19521c884d5
 
 install opencv without ffmpeg, without prefix and without setting rpath.
 ```
-wget -O OpenCV-2.4.8.zip http://sourceforge.net/projects/opencvlibrary/files/opencv-unix/2.4.9/opencv-2.4.9.zip/download
+wget -O OpenCV-2.4.9.zip http://sourceforge.net/projects/opencvlibrary/files/opencv-unix/2.4.9/opencv-2.4.9.zip/download
 unzip OpenCV-2.4.9.zip
 cd opencv-2.4.9
 mkdir build

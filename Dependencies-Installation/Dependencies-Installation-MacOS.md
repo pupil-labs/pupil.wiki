@@ -37,6 +37,10 @@ Let's get started! Its time to put `brew` to work! Just copy paste commands into
     brew install glew
     brew tap homebrew/versions
     brew install glfw3
+    # dependencies for 2d_3d c++ detector
+    brew install boost
+    brew install ceres-solver
+
 
  
 

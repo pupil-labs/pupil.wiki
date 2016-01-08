@@ -99,6 +99,8 @@ make test
 sudo make install
 sudo sh -c 'echo "/usr/local/lib" > /etc/ld.so.conf.d/ceres.conf'
 sudo ldconfig
+#we also need boost
+sudo apt-get install libboost-dev
 ```
 
 

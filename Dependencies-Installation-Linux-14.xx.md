@@ -7,6 +7,26 @@ Let's get started! Its time for `apt-get`.  Just copy paste into the terminal an
     sudo apt-get install python-opengl mesa-common-dev libglu1-mesa-dev git python-setuptools libusb-1.0-0-dev cmake python-zmq python-dev python-opencv python-scipy python-pip libav-tools python-scipy build-essential libglew-dev nasm pkg-config wget
 
 
+Now we install 3D eye model dependencies:
+
+```shell
+sudo apt-get install libgoogle-glog-dev libatlas-base-dev libeigen3-dev
+sudo add-apt-repository ppa:bzindovic/suitesparse-bugfix-1319687
+sudo apt-get update
+sudo apt-get install libsuitesparse-dev
+# download and install ceres
+tar zxf ceres-solver-1.11.0.tar.gz
+cd ceres
+mkdir build && cd build
+cmake .. -DBUILD_SHARED_LIBS=ON 
+make -j3
+make test
+sudo make install
+sudo sh -c 'echo "/usr/local/lib" > /etc/ld.so.conf.d/ceres.conf'
+sudo ldconfig
+```
+
+
 Install ffmpeg (we need a more recent version that the apt one.)
 ```
 curl https://gist.githubusercontent.com/mkassner/1caa1b45c19521c884d5/raw/b5ce332808b8e26406af0db78115761ea605441c/install_ffmpeg_ubuntu.sh | bash
@@ -60,7 +80,7 @@ install [glfw3][glfw]
     cd ~/
     git clone http://github.com/glfw/glfw
     cd glfw/
-    git checkout tags/3.1.1
+    git checkout tags/3.1.2
     cmake -G "Unix Makefiles"  -DBUILD_SHARED_LIBS=TRUE
     sudo make install
     sudo ln -s /usr/local/lib/libglfw.so.3 /usr/lib/libglfw.so.3 

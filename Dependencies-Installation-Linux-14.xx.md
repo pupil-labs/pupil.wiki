@@ -105,7 +105,7 @@ sudo apt-get install libboost-dev
 
 
 
-Pheew -- **Done!**
+Phew -- **Done!**
 
 =========================
 

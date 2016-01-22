@@ -4,7 +4,7 @@ These installation instructions are proven to work on 64bit Ubuntu 14.04LTS runn
 
 Let's get started! Its time for `apt-get`.  Just copy paste into the terminal and listen to your machine purr.
 
-    sudo apt-get install python-opengl mesa-common-dev libglu1-mesa-dev git python-setuptools libusb-1.0-0-dev cmake python-zmq python-dev python-opencv python-scipy python-pip libav-tools python-scipy build-essential libglew-dev nasm pkg-config wget
+    sudo apt-get install python-opengl mesa-common-dev libglu1-mesa-dev git python-setuptools libusb-1.0-0-dev cmake python-zmq python-dev python-opencv python-scipy python-pip libav-tools build-essential libglew-dev nasm pkg-config wget
 
 
 Install ffmpeg (we need a more recent version that the apt one.)

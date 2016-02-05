@@ -153,7 +153,7 @@ timestamp:311752.189135
 base:[{'diameter': 68.22367858886719, 'confidence': 0.98742361331807926, 'angle': 27.150636672973633, 'center': (277.85926818847656, 237.52635955810547), 'norm_pos': (0.43415510654449463, 0.5051534175872803), 'axes': (54.99845504760742, 68.22367858886719), 'major': 68.22367858886719, 'ellipse': ((59.85926818847656, 67.52635955810547), (54.99845504760742, 68.22367858886719), 27.150636672973633), 'roi_center': (59.85926818847656, 67.52635955810547), 'timestamp': 311752.189135336, 'id': 0, 'minor': 54.99845504760742}]
 ```
 
-In this example string we **did not** exclude `timestamp`, `norm_pupil`, `confidence`, and `apparent_pupil_size` in the exclude list.   
+To obtain the previous message we **did not** include the following strings into the exclude list of the Pupil Server: `confidence`, `norm_gaze`, `apparent_pupil_size`, `norm_pupil`, `timestamp`, and `base`.   
 
 ### Filtering messages broadcast by Pupil Server
 In general the pupil_server will stream any event and any message from the pupil server, a lot of stuff! This may not be desirable. This is why we have the exclude list. You put stuff in there that you do not want streamed. 

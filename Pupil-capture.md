@@ -156,12 +156,11 @@ base:[{'diameter': 68.22367858886719, 'confidence': 0.98742361331807926, 'angle'
 To obtain the previous message we **did not** include the following strings into the exclude list of the Pupil Server: `confidence`, `norm_gaze`, `apparent_pupil_size`, `norm_pupil`, `timestamp`, and `base`.   
 
 ### Filtering messages broadcast by Pupil Server
-In general the pupil_server will stream any event and any message from the pupil server, a lot of stuff! This may not be desirable. This is why we have the exclude list. You put stuff in there that you do not want streamed. 
-All you have to do is modify the exclude_list in the [pupil server plugin](https://github.com/pupil-labs/pupil/blob/master/pupil_src/shared_modules/pupil_server.py#L28).  If you want only the normalized gaze coordinates, and nothing else, to be broadcast by pupil server, then just add to the list of things to be excluded.  Example code snippet below.
+In general the pupil_server will stream any event and any message from the pupil server, a lot of stuff! This may not be desirable. This is why the `Pupil Server` class has an exclude list. You put stuff in there that you do not want streamed. 
+All you have to do is modify the `exclude_list` in the [pupil server plugin](https://github.com/pupil-labs/pupil/blob/master/pupil_src/shared_modules/pupil_server.py#L28).  The default `exclude_list` looks like this:
 
 ```python
-# only 'norm_pos', and nothing more
-self.exclude_list = ['diameter', 'id', 'angle', 'apparent_pupil_size', 'axes', 'center', 'confidence', 'ellipse', 'major', 'minor', 'norm_pupil', 'pos_in_roi', 'timestamp']
+self.exclude_list = ['ellipse','pos_in_roi','major','minor','axes','angle','center']
 ```
 
 ## Marker Tracking
@@ -189,4 +188,3 @@ _Note_ When printing markers, ensure that white space remains around the square 
 *  We have created a window that shows registered surfaces within the world view and the gaze positions that occur within those surfaces in realtime.
 *  Streaming Surfaces with Pupil Capture - Detected surfaces as well as gaze positions relative to the surface can be streamed locally or over the network with pupil server. Check out [this video](http://youtu.be/qHmfMxGST7A) for a demonstration.
 *  Surface Metrics with Pupil Player - if you have defined surfaces, you can generate surface visibility reports or gaze count per surface. See our [blog post](http://pupil-labs.com/blog/2014/07/0392-player-release.html) for more information.
-

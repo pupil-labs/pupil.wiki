@@ -1,3 +1,5 @@
+[[Home]]
+
 * [[Pupil capture]]
 * [[Pupil Player]]
 * [[Data Format]]

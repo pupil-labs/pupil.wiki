@@ -88,7 +88,7 @@ There are some further python extensions that are specific to pupil:
 ### Setup GLFW. 
 * Download [32-bit OR 64-bit Windows binaries](http://www.glfw.org/download.html).
 * Unzip and search folder `vs-2013` or `lib-vs2013` containing `glfw3.dll`.
-* Rename that folder to `external` and copy it to `pupil/pupil_src/shared_modules/glfw3`.
+* Rename that folder to `external` and copy it to `pupil/pupil_src/shared_modules`.
 
 ### Install GCC
 Download and install a [gcc toolchain for windows](http://sourceforge.net/projects/tdm-gcc/files/TDM-GCC%20Installer/tdm-gcc-webdl.exe/download). Make sure to select the x64 option. Apart from that use the default settings.

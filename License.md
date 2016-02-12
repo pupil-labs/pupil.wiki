@@ -25,8 +25,8 @@ You can use Pupil in your noncommercial research, academic work, art projects an
 
 Pupil is developed and maintained by Pupil Labs. If you make a contribution to open source, we will include your name in our [[Contributors]] page.  For more information about the people behind the project, check out [Pupil Labs][pupil-labs].
 
-## Alternate Commercial Licensing
-If you plan to use Pupil in a commercial context, but can not comply with the [GNU Lesser General Public License (LGPL v3.0) license][license-link], contact us so we can discuss a licensing option. Send an email to us at <sales@pupil-labs.com>
+## Alternate Licensing
+If you would like to use Pupil outside of the [GNU Lesser General Public License (LGPL v3.0) license][license-link], contact us so we can discuss a options. Send an email to us at sales [at] pupil-labs [dot] com
 
 [license-link]: http://www.gnu.org/licenses/lgpl-3.0.en.html
 [pupil-labs]: https://pupil-labs.com

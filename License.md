@@ -1,13 +1,13 @@
-We want Pupil to proliferate! We want you to use Pupil to empower and inspire whatever you do. Be it commercial work, academic research, teaching, art or personally motivated projects.
+We want Pupil to proliferate! We want you to use Pupil to empower and inspire whatever you do. Be it academic research, commercial work, teaching, art, or personally motivated projects.
 
-For noncommercial use, the software is open and the hardware accessible and modifiable.  We want you to be a member of the Pupil community and contribute as much as possible. We encourage the modification of software and hardware in accordance to the open source license.
+We want you to be a member of the Pupil community and contribute as much as possible. The software is open and the hardware accessible and modular. We encourage the modification of software in accordance to the open source license.
 
 ## Software
-All source code written by us is open source for noncommercial uses as specified in our [GNU Lesser General Public License (LGPL v3.0) license][license-link]. We encourage you to change and improve the code. We require that you will share your work with the Pupil community.
+All source code written by us is open source in accordance with the [GNU Lesser General Public License (LGPL v3.0) license][license-link]. We encourage you to change and improve the code. We require that you will share your work with the Pupil community.
 
 <a name="hardware" />
 ## Hardware
-The camera mounts of the Pupil headset are open source for noncommercial use with the same license as the code - [GNU Lesser General Public License (LGPL v3.0) license][license-link]. We distribute CAD files for camera mounts and document the interface geometry in the [Pupil Hardware Development](Pupil-Hardware-Development#camera-mounts) so that you can use different cameras or customize for your specific needs. Again, we encourage this and are excited to see new designs, ideas, and support for other camera models.
+The camera mounts of the Pupil headset are open source for non-commercial use with the same license as the code - [GNU Lesser General Public License (LGPL v3.0) license][license-link]. We distribute CAD files for camera mounts and document the interface geometry in the [Pupil Hardware Development](Pupil-Hardware-Development#camera-mounts) so that you can use different cameras or customize for your specific needs. Again, we encourage this and are excited to see new designs, ideas, and support for other camera models.
 
 The actual frame of the Pupil headset is *not* open-source and distributed via Shapeways and direct sales. We do this for a few reasons:
 * The printed geometry is not the actual CAD file. It is the result of a Finite Element Analysis (FEA) simulation that is exported as a triangle mesh. The CAD file itself is useless because the headset does not fit well without the FEA step. The FEA is useless because it is hard to properly manipulate in a CAD environment.
@@ -25,8 +25,8 @@ You can use Pupil in your noncommercial research, academic work, art projects an
 
 Pupil is developed and maintained by Pupil Labs. If you make a contribution to open source, we will include your name in our [[Contributors]] page.  For more information about the people behind the project, check out [Pupil Labs][pupil-labs].
 
-## Using Pupil Commercially
-If you plan to use Pupil in a commercial context contact us so we can work out an appropriate license with you. Send an email to us at <sales@pupil-labs.com>
+## Alternate Commercial Licensing
+If you plan to use Pupil in a commercial context, but can not comply with the [GNU Lesser General Public License (LGPL v3.0) license][license-link], contact us so we can discuss a licensing option. Send an email to us at <sales@pupil-labs.com>
 
 [license-link]: http://www.gnu.org/licenses/lgpl-3.0.en.html
 [pupil-labs]: https://pupil-labs.com

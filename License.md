@@ -1,6 +1,6 @@
 We want Pupil to proliferate! We want you to use Pupil to empower and inspire whatever you do. Be it academic research, commercial work, teaching, art, or personally motivated projects.
 
-We want you to be a member of the Pupil community and contribute as much as possible. The software is open and the hardware accessible and modular. We encourage the modification of software in accordance to the open source license.
+We want you to be a member of the Pupil community and contribute as much as possible. The software is open and the hardware is modular and accessible. We encourage the modification of software in accordance to the open source license.
 
 ## Software
 All source code written by us is open source in accordance with the [GNU Lesser General Public License (LGPL v3.0) license][license-link]. We encourage you to change and improve the code. We require that you will share your work with the Pupil community.

@@ -1,4 +1,4 @@
-[[Home]] > [[Developer Guide]] > [[Development Overview]]
+[[Home]] > [[User Guides]] > [[Pupil Capture]]
 
 * [About](#about)
 * [Calibration](#calibration)
@@ -10,7 +10,7 @@
 * [Calibration Results](#calibration-results)
 * [Notes on Calibration Accuracy](#notes-on-calibration-accuracy)
 * [Recording](#recording)
-  *[What will be in the session folder](#what-will-be-in-the-session-folder)
+  * [What will be in the session folder](#what-will-be-in-the-session-folder)
 * [Pupil Broadcast Server](#pupil-broadcast-server)
   * [Using Pupil Server](#using-pupil-server)
   * [Look at Streaming Data](#look-at-streaming-data)

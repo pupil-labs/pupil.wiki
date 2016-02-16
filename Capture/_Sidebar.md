@@ -1,4 +1,4 @@
-[[Home]] > [[Developer Guide]] > [[Development Overview]]
+[[Home]] > [[Pupil Capture]]
 
 * [About](#about)
 * [Calibration](#calibration)

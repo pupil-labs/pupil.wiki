@@ -1,0 +1,22 @@
+[[Home]] > [[User Guide]] >  [[Pupil Capture]]
+
+* [About](#about)
+* [Calibration](#calibration)
+* [Before every calibration](#before-every-calibration)
+* [Calibration Methods](#calibration-methods)
+* [Screen Marker Calibration](#screen-marker-calibration)
+* [Manual Marker Calibration](#manual-marker-calibration)
+* [Natural Features Calibration](#natural-features-calibration)
+* [Calibration Results](#calibration-results)
+* [Notes on Calibration Accuracy](#notes-on-calibration-accuracy)
+* [Recording](#recording)
+  * [What will be in the session folder](#what-will-be-in-the-session-folder)
+* [Pupil Broadcast Server](#pupil-broadcast-server)
+  * [Using Pupil Server](#using-pupil-server)
+  * [Look at Streaming Data](#look-at-streaming-data)
+  * [Receiving Data with your own app](#receiving-data-with-your-own-app)
+  * [Message Format for Pupil Server](#message-format-for-pupil-server)
+  * [Filtering Messages Broadcast by Pupil Server](#filtering-messages-broadcast-by-pupil-server)
+* [Marker Tracking](#marker-tracking)
+  * [Defining Surfaces with Markers](#defining-surfaces-with-markers)
+

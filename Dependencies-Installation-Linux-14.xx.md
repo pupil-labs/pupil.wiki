@@ -1,4 +1,4 @@
-These installation instructions are proven to work on 64bit Ubuntu 14.04LTS running on a virtual machine and on a Lenovo Thinkpad X201.
+These installation instructions are tested on many machines. Do not run Pupil on a VM unless you know what you are doing.
 
 ## Install Dependencies
 

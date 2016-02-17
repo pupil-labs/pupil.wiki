@@ -1,4 +1,4 @@
-These installation instructions are tested on many machines. Do not run Pupil on a VM unless you know what you are doing.
+These installation instructions are tested using **Ubuntu 14.04 or higher** running on many machines. Do not run Pupil on a VM unless you know what you are doing.
 
 ## Install Dependencies
 

@@ -27,7 +27,7 @@ We are always working on new features, fixing bugs, and making improvements so m
 Pupil is a prototype and will continue to be in active development. If you plan to make changes to Pupil, want to see how it works, [make a fork][fork], install all dependencies and run Pupil source directly with Python.
 
 ### Installing Dependencies
-* [Linux](Dependencies-Installation-Linux) step-by-step instructions for Linux distros
+* Linux [step-by-step instructions](Dependencies-Installation-Linux-14.xx) or third party maintained [docker container](https://github.com/UCL-CATL/docker-pupil).
 * [MacOS](Dependencies-Installation-MacOS) step-by-step instructions for MacOS 10.8+
 * [Windows](Dependencies-Installation-Windows) step-by-step instructions for Windows
 

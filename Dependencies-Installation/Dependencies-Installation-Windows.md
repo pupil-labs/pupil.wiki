@@ -70,7 +70,7 @@ To install an extension open command line with admin rights and run `python -m p
 * [Numpy](http://www.lfd.uci.edu/~gohlke/pythonlibs/#numpy): numpy‑1.9.2+mkl‑cp27*.whl
 * [OpenCV](http://www.lfd.uci.edu/~gohlke/pythonlibs/#opencv): opencv_python‑2.4.11‑cp27*.whl
 * [PyZMQ](http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyzmq): pyzmq‑14.7.0‑cp27*.whl
-* [Cython](http://www.lfd.uci.edu/~gohlke/pythonlibs/#cython): Cython‑0.22‑cp27*.whl
+* [Cython](http://www.lfd.uci.edu/~gohlke/pythonlibs/#cython): Cython‑0.23‑cp27*.whl
 * [psutil](http://www.lfd.uci.edu/~gohlke/pythonlibs/#psutil): psutil‑3.0.1‑cp27*.whl
 * [PyAudio](http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyaudio): PyAudio‑0.2.8‑cp27*.whl
 

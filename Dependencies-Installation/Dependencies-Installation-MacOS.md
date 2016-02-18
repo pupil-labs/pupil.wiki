@@ -56,7 +56,7 @@ PyOpenGL, ZMQ, ...
     pip install psutil
     pip install https://github.com/zeromq/pyre/archive/master.zip
 
-##Manual Pakages
+##Manual Packages
 
 Install `PyAV`
 ```

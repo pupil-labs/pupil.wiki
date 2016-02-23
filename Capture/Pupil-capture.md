@@ -136,27 +136,7 @@ while True:
 We have written some simple Python scripts that you can try using Pupil Server to have your gaze control a mouse. Or just print out streaming from Pupil Server. For more simple scripts, check out the [pupil-helpers repository](https://github.com/pupil-labs/pupil-helpers).
 
 ### Message Format for Pupil Server 
-Messages from pupil server are broadcast as simple strings with newline delimiters.  This formatting happens in pupil_server.  See these lines of code as reference.  A raw message sent from Pupil server would look like this:
-
-```
-Pupil
-confidence:0.987423613318
-norm_gaze:(0.48188040534601928, 0.23421675688958787)
-apparent_pupil_size:68.2236785889
-norm_pupil:(0.43415510654449463, 0.5051534175872803)
-timestamp:311752.189135
-base:[{'diameter': 68.22367858886719, 'confidence': 0.98742361331807926, 'angle': 27.150636672973633, 'center': (277.85926818847656, 237.52635955810547), 'norm_pos': (0.43415510654449463, 0.5051534175872803), 'axes': (54.99845504760742, 68.22367858886719), 'major': 68.22367858886719, 'ellipse': ((59.85926818847656, 67.52635955810547), (54.99845504760742, 68.22367858886719), 27.150636672973633), 'roi_center': (59.85926818847656, 67.52635955810547), 'timestamp': 311752.189135336, 'id': 0, 'minor': 54.99845504760742}]
-```
-
-To obtain the previous message we **did not** include the following strings into the exclude list of the Pupil Server: `confidence`, `norm_gaze`, `apparent_pupil_size`, `norm_pupil`, `timestamp`, and `base`.   
-
-### Filtering messages broadcast by Pupil Server
-In general the pupil_server will stream any event and any message from the pupil server, a lot of stuff! This may not be desirable. This is why the `Pupil Server` class has an exclude list. You put stuff in there that you do not want streamed. 
-All you have to do is modify the `exclude_list` in the [pupil server plugin](https://github.com/pupil-labs/pupil/blob/master/pupil_src/shared_modules/pupil_server.py#L28).  The default `exclude_list` looks like this:
-
-```python
-self.exclude_list = ['ellipse','pos_in_roi','major','minor','axes','angle','center']
-```
+Messages from pupil server mirror all objects in the `events` dict that is used internally in pupil capture and player. The data is send per topic (`pupil_positions`, `gaze_positions` ...) and serialised using [json](https://docs.python.org/2/library/json.html). The example above tells it all.
 
 ## Marker Tracking
 The `Marker Tracking` plugin allows you to define surfaces within your environment and track surfaces in realtime using a 5x5 square marker. We were greatly inspired by the [ArUco marker tracking library](http://www.uco.es/investiga/grupos/ava/node/26). 

@@ -86,20 +86,29 @@ You can set the folder or `Path to recordings` and the `Recording session name` 
 ### What will be in the session folder?
 If you open up a session folder you will see a collection of video(s) and data files. Take a look at [[Data format]] to see exactly what you get.
 
+
+## Pupil Sync
+When using more that one Pupil Device, collect Data from different devices and control an experiment with multiple actors (data generators and sensors) `pupil_sync` with help you:
+
+* Load the `Pupil Sync` plugin from the `General` sub-menu in the GUI.
+* Once the plugin is active it will show all other same network pupil sync nodes in the GUI
+* It will also auto-magically synchronise time up to 0.1ms. 
+* Furthermore actions like starting and stopping a recording on one device will be mirrored instantly on all other devices.
+
+For this to work your network needs to allow `UDP` transport. If the nodes do not find each other create a local wifi and use that instead.
+
+Pupil sync can easily be integrated in your own app or device. Have a look at [pupil-helpers](https://github.com/pupil-labs/pupil-helpers/tree/master/pupil_sync) to get started.
+ 
+
 ## Pupil Broadcast Server
 `Pupil Server` is a plugin that is used to broadcast data over the network using the excellent library [Zero MQ](http://zeromq.org/).
 
-### Using Pupil Server
-Starting Pupil Server is easy.
 * Load the `Pupil Server` plugin from the `General` sub-menu in the GUI.
 * It will automatically begin broadcasting at the default `Address` specified. 
 * Change the address and port as desired. 
 
   ![Pupil Server settings](media/screenshots/v04_plugin_server_settings.png)
 * If you want to change the address, just type in the address after the `tcp://`
-
-### Look at Streaming Data
-If you want to see the data streaming from Pupil Server, you can just open up your browser (e.g. Chrome, Safari, Firefox) and paste the address into the navigation bar.  In Chrome this will automatically start a download of the stream.  Once you stop the stream, you can open up the download in a text editor to see the data.
 
 ### Receiving Data with your own app.
 ZeroMQ has bindings to many languages. Reading the stream using python goes like so:

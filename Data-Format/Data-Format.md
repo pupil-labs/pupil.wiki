@@ -1,9 +1,7 @@
 Every time you click record in Pupil's capture software, a new recording is started and you data is saved into a recording folder. It contains:
 
-* `world.mkv` Video stream of the world view
+* `world.mp4` Video stream of the world view
 * `world_timestamps.npy` 1d array of timestamps for each world video frame.
-* `pupil_positions.npy` array of pupil position data.
-* `gaze_positions.npy`  array of gaze position data.
 * `info.csv` a file with meta data
 * `pupil_positions` python pickled pupil position data. This is used by Pupil Player.
 * additionally a few more files may be saved. More on this later.
@@ -26,12 +24,16 @@ If you are running from source if would be like this:
 The data format for Pupil recordings is 100% open:
 
 ### World Video Stream
-A mpeg4 compressed video stream of the world view in a .mkv container. The video is compressed using ffmpeg's default settings. It gives a good balance between image quality and files size. It plays on most platforms. The frame rate of this file is set to your capture frame rate. 
+When using the setting `more CPU smaller file`:
+A mpeg4 compressed video stream of the world view in a .mp4 container. The video is compressed using ffmpeg's default settings. It gives a good balance between image quality and files size. The frame rate of this file is set to your capture frame rate. 
+
+When using the setting `less CPU bigger file`:
+A raw mjpeg stream from the world camera world view in a .mp4 container. The video is compressed by the camera itself. While the size is considerably bigger than above this will allow ultra low CPU recording. It plays with recent version of ffmpeg and vlc. The frame rate of this file is set to your capture frame rate. 
 
 OpenCV has a capture module that can be used to extract still frames from the video:
 ```python
 import cv2
-capture = cv2.VideoCapture("absolute_path_to_video/world.mkv")
+capture = cv2.VideoCapture("absolute_path_to_video/world.mp4")
 status, img1 = capture.read() # extract the first frame
 status, img2 = capture.read() # second frame...
 ```

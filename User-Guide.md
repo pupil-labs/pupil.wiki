@@ -21,6 +21,7 @@ Yes to both of the above? Continue to the Table of Contents!
   3. [Intro](Pupil-Capture)
   3. [All Calibration Methods](Pupil-Capture#calibration)
   3. [Recording](Pupil-Capture#recording)
+  3. [Synchronisation](Pupil-Capture#pupil-sync)
   3. [Streaming Data](Pupil-Capture#pupil-broadcast-server)
   3. [Marker Tracking](Pupil-capture#marker-tracking)
 4. [[Pupil Player]] - Detailed discussion of Pupil Player 
@@ -30,5 +31,4 @@ Yes to both of the above? Continue to the Table of Contents!
   4. [Offline Marker Detector](https://github.com/pupil-labs/pupil/wiki/Pupil-Player#offline-marker-detector)  
   4. [Exporting Video with Visualizations](https://github.com/pupil-labs/pupil/wiki/Pupil-Player#export-video-with-visualizations)
 5. [[Data Format]]
-
 

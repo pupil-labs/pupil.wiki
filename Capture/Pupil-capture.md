@@ -88,14 +88,14 @@ If you open up a session folder you will see a collection of video(s) and data f
 
 
 ## Pupil Sync
-When using more that one Pupil Device, collect Data from different devices and control an experiment with multiple actors (data generators and sensors) `pupil_sync` with help you:
+`pupil_sync` can help you to collect data from different devices and control an experiment with multiple actors (data generators and sensors) or use more than one Pupil device simultaneously:
 
 * Load the `Pupil Sync` plugin from the `General` sub-menu in the GUI.
-* Once the plugin is active it will show all other same network pupil sync nodes in the GUI
+* Once the plugin is active it will show all other local network pupil sync nodes in the GUI
 * It will also auto-magically synchronise time up to 0.1ms. 
 * Furthermore actions like starting and stopping a recording on one device will be mirrored instantly on all other devices.
 
-For this to work your network needs to allow `UDP` transport. If the nodes do not find each other create a local wifi and use that instead.
+For this to work your network needs to allow `UDP` transport. If the nodes do not find each other, create a local wifi network and use that instead.
 
 Pupil sync can easily be integrated in your own app or device. Have a look at [pupil-helpers](https://github.com/pupil-labs/pupil-helpers/tree/master/pupil_sync) to get started.
  

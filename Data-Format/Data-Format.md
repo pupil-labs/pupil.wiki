@@ -49,8 +49,8 @@ Origin `0,0` at the bottom left and `1,1` at the top right. This is the OpenGL c
 
 In some rare cases we use the image coordinate system. This is mainly for pixel access of the image arrays. Here one unit is a pixel and the origin is the top left and the bottom right is the maximum x,y.
 
-### Pupil Positions
-`pupil_positions.npy` This file is a `numpy` file format. Coordinates of the pupil center in the eye video are called the **pupil position**, that has x,y coordinates normalized as described in the coordinate system above. 
+### Pupil Positions - OUTDATED!
+Coordinates of the pupil center in the eye video are called the **pupil position**, that has x,y coordinates normalized as described in the coordinate system above. 
 
 We store the gaze positions along with some additional information in a numpy array.
 
@@ -71,7 +71,7 @@ We store the gaze positions along with some additional information in a numpy ar
 
 
 
-### Gaze Positions
+### Gaze Positions - OUTDATED!
 `gaze_positions.npy` This file is a `numpy` file format. The **pupil position** get mapped into the world space and thus becomes the **gaze position**.  This is the current center of the subject visual attention -- or what you're looking at in the world. We store the gaze positions along with some additional information in a numpy array.
 
 | timestamp |confidence | pos_x | pos_y |

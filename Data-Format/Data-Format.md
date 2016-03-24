@@ -49,151 +49,132 @@ Origin `0,0` at the bottom left and `1,1` at the top right. This is the OpenGL c
 
 In some rare cases we use the image coordinate system. This is mainly for pixel access of the image arrays. Here one unit is a pixel and the origin is the top left and the bottom right is the maximum x,y.
 
-### Pupil Positions - OUTDATED!
+
+### Timestamps
+All data has timestamps that place them temporally. The timestamp is derived from CLOCK_MONOTONIC on Linux and MacOS.  This number is the time in seconds (floating point) since the epoch. Using this information together with the World Video timestamps we can correlate both data streams. The epoch is adjusted by pupil-sync to synchronize across processes and devices.
+
+
+### Pupil Positions
 Coordinates of the pupil center in the eye video are called the **pupil position**, that has x,y coordinates normalized as described in the coordinate system above. 
 
-We store the gaze positions along with some additional information in a numpy array.
-
-| timestamp | confidence | id | pos_x | pos_y | diameter | additional fields | 
-| --- | --- | --- | --- | --- | --- | --- |
-
-`timestamp` is the time when the Eye Camera image is received by Pupil_Capture. It is derived from CLOCK_MONOTONIC on Linux and MacOS.  This number is the time in seconds (floating point) since the epoch. Using this information together with the World Video timestamps we can correlate both data streams. The epoch can be set in Pupil Capture.
-
-`confidence` is an assessment by the pupil detector on how sure we can be on this measurement. A value of `0` indicates no confidence. `1` indicates perfect confidence. In our experience usefull data carries a confidence value greater than ~0.6. A `confidence` of exactly `0` means that we don't know anything. So you should ignore the position data.
-
-`id` denounces the data source for this pupil position. In monocular setups it is always `0`. For binocular eye trackers this value is `1` or `0` depending on which eye. 
-
-`pos_x` & `pos_y` are floating point numbers. Following the 'Normalized Space' Coordinate System convention defined above. Pupil positions indicate the detected position of the pupil in the space of the eye video feed! We call this `pupil_position`.
-
-`diameter` is the pupil diameter in video camera pixels.
-
-`additional fields` can be added to the recording data format in the future.
-
-
-
-### Gaze Positions - OUTDATED!
-`gaze_positions.npy` This file is a `numpy` file format. The **pupil position** get mapped into the world space and thus becomes the **gaze position**.  This is the current center of the subject visual attention -- or what you're looking at in the world. We store the gaze positions along with some additional information in a numpy array.
-
-| timestamp |confidence | pos_x | pos_y |
-| --- | --- | --- | --- | 
-
-`timestamp` is the time when the Eye Camera image is received by Pupil_Capture. It is derived from CLOCK_MONOTONIC on Linux and MacOS.  This number is the time in seconds (floating point) since the epoch. Using this information together with the World Video timestamps we can correlate both data streams. The epoch can be set in Pupil Capture.
-
-`confidence` a measure from 0 to 1 on how confident we can be about accuracy of the gaze points. This takes into account the confidence of all data sources and processes that lead up to this measurement. (For a monolateral setup this will currently only be the pupil confidence but we will build on this soon.) 
-
-`pos_x` & `pos_y` are floating point numbers. Following the 'Normalized Space' Coordinate System convention, defined above.  These coordinates are mapped into the world space. This means that they will show you what you were looking at (or what your subject was looking at). We call this `gaze position`.
-
+### Gaze Positions 
+The **pupil position** get mapped into the world space and thus becomes the **gaze position**.  This is the current center of the subject visual attention -- or what you're looking at in the world. We store the **gaze positions** along with additional information in a dictionary structure in `pupil-data`.
 
 # Looking at the data
 
 ## Pupil Player
-Head over to Pupil Player to play Pupil recordings and export them is various formats.
+Head over to Pupil Player to play Pupil recordings and export them is various formats. 
 
+### Access to raw data
+Use 'Raw Data Exporter' to get .csv files that contain all the data we capture. During export a file explaining all field is created as well. Below a list of the data exported using v0.7.4 of Pupil Player with a recording made from Pupil Capture v0.7.4.
+
+
+#### pupil_positions.csv
+
+* `timestamp` - timestamp of the source image frame
+* `index` - associated_frame: closest world video frame
+* `id` - 0 or 1 for left/right eye
+* `confidence` - is an assessment by the pupil detector on how sure we can be on this measurement. A value of `0` indicates no confidence. `1` indicates * `perfect` confidence. In our experience usefull data carries a confidence value greater than ~0.6. A `confidence` of exactly `0` means that we don't know * `anything`. So you should ignore the position data.        norm_pos_x - x position in the eye image frame in normalized coordinates
+* `norm_pos_x` - x position in the eye image frame in normalized coordinates
+* `norm_pos_y` - y position in the eye image frame in normalized coordinates
+* `diameter` - diameter of the pupil in image pixels as observed in the eye image frame (is not corrected for perspective)
+* `method` - string that indicates what detector was used to detect the pupil
+ 
+optional fields depending on detector below:
+in 2d the pupil appears as an ellipse available in `3d c++` and `2d c++` detector:
+
+* `2d_ellipse_center_x` - x center of the pupil in image pixels
+* `2d_ellipse_center_y` - y center of the pupil in image pixels
+* `2d_ellipse_axis_a` - first axis of the pupil ellipse in pixels
+* `2d_ellipse_axis_b` - second axis of the pupil ellipse in pixels
+* `2d_ellipse_angle` - angle of the ellipse in degrees
+
+data made available by the `3d c++` detector:
+
+* `diameter_3d` - diameter of the pupil scaled to mm based on anthropomorphic avg eye ball diameter and corrected for perspective.
+* `model_confidence` - confidence of the current eye model (0-1)
+* `model_id` - id of the current eye model. When a slippage is detected the model is replaced and the id changes.
+
+* `sphere_center_x` - x pos of the eyeball sphere is eye pinhole camera 3d space units are scaled to mm.
+* `sphere_center_y` - y pos of the eye ball sphere
+* `sphere_center_z` - z pos of the eye ball sphere
+* `sphere_radius` - radius of the eyeball. This is always 12mm (the anthropomorphic avg.) We need to make this assumption because of the `single camera * `scale` ambiguity`.
+
+* `circle_3d_center_x` - x center of the pupil as 3d circle in eye pinhole camera 3d space units are mm.
+* `circle_3d_center_y` - y center of the pupil as 3d circle
+* `circle_3d_center_z` - z center of the pupil as 3d circle
+* `circle_3d_normal_x` - x normal of the pupil as 3d circle. Indicates the direction that the pupil points at in 3d space.
+* `circle_3d_normal_y` - y normal of the pupil as 3d circle
+* `circle_3d_normal_z` - z normal of the pupil as 3d circle
+* `circle_3d_radius` - radius of the pupil as 3d circle. Same as `diameter_3d`
+
+* `theta` - circle_3d_normal described in spherical coordinates
+* `phi` - circle_3d_normal described in spherical coordinates
+
+* `projected_sphere_center_x` - x center of the 3d sphere projected back onto the eye image frame. Units are in image pixels.
+* `projected_sphere_center_y` - y center of the 3d sphere projected back onto the eye image frame
+* `projected_sphere_axis_a` - first axis of the 3d sphere projection.
+* `projected_sphere_axis_b` - second axis of the 3d sphere projection.
+* `projected_sphere_angle` - angle of the 3d sphere projection. Units are degrees.
+
+
+#### gaze_positions.csv
+
+* `timestamp` - timestamp of the source image frame
+* `index` - associated_frame: closest world video frame
+* `confidence` - computed confidence between 0 (not confident) -1 (confident)
+* `norm_pos_x` - x position in the world image frame in normalized coordinates
+* `norm_pos_y` - y position in the world image frame in normalized coordinates
+* `base` - "timestamp-id timestamp-id ..." of pupil data that this gaze position is computed from.
 ##Raw data with Python
-You can read and inspect `pupil_positions.npy` with a couple lines of python code:
+You can read and inspect `pupil_data` with a couple lines of python code. TODO.
 
-
-```python 
-import numpy as np
-positions = np.load("path_to_data_folder/pupil_positions.npy")
-number_of_data_points = positions.shape[0]
-```
-Numpy is row-major. In our case, we have an infinite number of rows with 5 columns (one column for each element of data specified above). In order to examine a moment in time, you could look at a single row. 
-
-```python
-print positions[10]
-# Since we are using numpy you could ask for row 0 and row 1
-print positions[0:2]
-```
-As an example, here is what printing one row of data would look like:
-
-```python
-[6.13488305e+03,   1.00000000e+00,   0.00000000e+00,6.16402578e-01,   4.78729661e-01,   6.01729317e+01]
-```
-
-Numpy also makes it easy to examine your data using slices. So, if you only want to examine specific data points you can do so by slicing off a column of data from the array.
-
-```python
-# If we want separate arrays of x or y gaze coordinates.
-pos_x = positions[:,3]
-pos_y = positions[:,4]
-# Or if we want pupil_pos as a separate array we could do this
-pupil_pos = positions[:,3:5] 
-```
-
-We find numpy to be extremely robust and convenient. But, if you want to get data out of the numpy file and preserve the data structure, you can use [numpy's `savetxt` function](http://docs.scipy.org/doc/numpy/reference/generated/numpy.savetxt.html).  There are lots of options on how numbers are formatted. Simple example below.
-
-```python
-# in this example we will dump the entire positions array into a csv file delimited by commas
-positions = np.load("path_to_data_folder/gaze_positions.npy")
-# make sure to specify the full path where you want to save the file
-np.savetxt("/Full/Path/To/Directory/positions.csv", positions, delimiter=",")
-# you could also just save gaze_pos (from above example) like so:
-np.savetxt("/Full/Path/To/Directory/gaze_pos.csv", gaze_pos, delimiter=",")
-```
-
-## Simple Data visualization
-Calculate and display the first derivative of gaze y position using matplotlib:
-
-```python
-import matplotlib.pyplot as plt
-import numpy as np
-pupil_positions = np.load("path_to_data_folder/pupil_positions.npy")
-
-y = pupil_positions[:,4]
-dy = y.copy()
-dy[1:] = y[1:]-y[0:-1]
-
-dy, = plt.plot(dy)
-y, = plt.plot(y)
-
-plt.legend([dy,y],["1st derivative pupil y","pupil y position"])
-plt.show()
-```
 
 ## Synchronisation
 The Pupil capture software runs multiple processes. The world video feed and the eye video feed run and record at the frame rates set by their capture devices (cameras). This allows us to be more flexible. Instead of locking everything into one frame rate, we can capture every feed at specifically set rates. But this also means that we sometimes record world video frames with multiple gaze positions (higher eye-frame rate) or without any (no pupil detected or lower eye frame rate).
 
-In `player_methods.py` you can find a function that takes world and eye timestamped data and correlates the two. The input data for this function is not in the same format as you will find in the Data dir, you will have to convert first!
+In `player_methods.py` you can find a function that takes timestamped data and correlates it with  timestamps form a different source.
 
 ```python
-def correlate_gaze(gaze_list,timestamps):
+def correlate_data(data,timestamps):
     '''
-    gaze_list: timestamp | confidence | gaze x | gaze y |
-    timestamps timestamps to correlate gaze data to
+    data:  list of data :
+        each datum is a dict with at least:
+            timestamp: float
 
+    timestamps: timestamps list to correlate  data to
 
-    this takes a gaze positions list and a timestamps list and makes a new list
-    with the length of the number of recorded frames.
-    Each slot conains a list that will have 0, 1 or more assosiated gaze postions.
+    this takes a data list and a timestamps list and makes a new list
+    with the length of the number of timestamps.
+    Each slot contains a list that will have 0, 1 or more assosiated data points.
+
+    Finally we add an index field to the datum with the associated index
     '''
-    gaze_list = list(gaze_list)
     timestamps = list(timestamps)
-
-    positions_by_frame = [[] for i in timestamps]
+    data_by_frame = [[] for i in timestamps]
 
     frame_idx = 0
-    try:
-        data_point = gaze_list.pop(0)
-    except:
-        logger.warning("No gaze positons in this recording.")
-        return positions_by_frame
+    data_index = 0
 
-    gaze_timestamp = data_point[0]
+    data.sort(key=lambda d: d['timestamp'])
 
-    while gaze_list:
-        # if the current gaze point is before the mean of the current world frame timestamp and the next worldframe timestamp
+    while True:
         try:
-            t_between_frames = ( timestamps[frame_idx]+timestamps[frame_idx+1] ) / 2.
+            datum = data[data_index]
+            # we can take the midpoint between two frames in time: More appropriate for SW timestamps
+            ts = ( timestamps[frame_idx]+timestamps[frame_idx+1] ) / 2.
+            # or the time of the next frame: More appropriate for Sart Of Exposure Timestamps (HW timestamps).
+            # ts = timestamps[frame_idx+1]
         except IndexError:
+            # we might loose a data point at the end but we dont care
             break
-        if gaze_timestamp <= t_between_frames:
-            ts,confidence,x,y, = data_point
-            positions_by_frame[frame_idx].append({'norm_gaze':(x,y), 'confidence':confidence, 'timestamp':ts})
-            data_point = gaze_list.pop(0)
-            gaze_timestamp = data_point[0]
+
+        if datum['timestamp'] <= ts:
+            datum['index'] = frame_idx
+            data_by_frame[frame_idx].append(datum)
+            data_index +=1
         else:
             frame_idx+=1
 
-    return positions_by_frame
+    return data_by_frame
 ```

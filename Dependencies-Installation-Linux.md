@@ -89,9 +89,9 @@ sudo apt-get install libgoogle-glog-dev libatlas-base-dev libeigen3-dev
 sudo add-apt-repository ppa:bzindovic/suitesparse-bugfix-1319687
 sudo apt-get update
 sudo apt-get install libsuitesparse-dev
-# download and install ceres
-tar zxf ceres-solver-1.11.0.tar.gz
-cd ceres
+# install ceres-solver
+git clone https://ceres-solver.googlesource.com/ceres-solver
+cd ceres-solver
 mkdir build && cd build
 cmake .. -DBUILD_SHARED_LIBS=ON 
 make -j3

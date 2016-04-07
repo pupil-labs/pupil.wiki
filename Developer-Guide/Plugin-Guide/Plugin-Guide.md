@@ -54,7 +54,7 @@ This is the `old` way of loading plugins. This is how we include our plugins and
 
 
 ===============
-Text below this line is currently being revised. Feel encoraged to contribute.
+Text below this line is currently being revised. Feel encouraged to contribute.
 ===============
 
 ## Example plugin development walkthrough

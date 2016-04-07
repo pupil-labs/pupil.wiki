@@ -6,21 +6,21 @@ An example workflow for eye tracking with Pupil can be summarized below. This pa
 * [Start Pupil Capture software](#start-capture)
 * [Pupil Headset](#pupil-headset)
 * [Focus cameras](#focus-cameras)
-* [Check pupil detection](#pupil-detection)
+* [Pupil detection](#pupil-detection)
 * [Calibrate](#calibrate)
 * [Record](#record)
 * [Visualize](#visualize)
 
 ## Start Pupil Capture
 
-If you downloaded and installed the Pupil Capture application bundle, you will see a Pupil icon. Click the Pupil Capture icon, and on first start you will see 2 windows – `Eye` and `World`.
+If you downloaded and installed the Pupil Capture application bundle, you will see a Pupil icon. Click the Pupil Capture icon, and on first start you will see 2 windows – `World` and `Eye`.
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/icon/pupil-capture-pointer.png" width="15%">
 </p>
 
 <!--
-change to plugged in screenshot // wait for WRP
+change world record img to plugged in screenshot // wait for WRP
 -->
 
 If cameras are plugged in and detected, `World` and `Eye` windows will open and display the real-time video.
@@ -32,9 +32,9 @@ If cameras are plugged in and detected, `World` and `Eye` windows will open and 
   </tr>
   <tr>
     <td valign="top" width="65%">
-      <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/main-win/world-ui.png" width="100%">
+      <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/record/v0.7.4-world-handshake.png" width="100%">
     <td valign="top">
-      <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/main-win/eye-ui.png" width="100%">
+      <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/pupil-detection/pupil-camimage2.png" width="100%">
     </td>
   </tr>
   <tr>
@@ -79,6 +79,15 @@ The majority of the controls in the graphical user interface (GUI) are contained
 
 You can expand/collapse sub-menus by clicking on the icon or text heading.
 
+<!--  @NAT
+  remove the collapsed sidebar image
+  the images should be as Follow
+  1. Expanded general menu
+  2. Expanded Camera Settings menu
+  3. Expanded Pupil Detector 2D menu
+  4. Expanded Pupil Detector 3D menu
+-->
+
 <table>
   <tr>
     <th><p align='center'>General menu</p></th>
@@ -117,8 +126,7 @@ You can expand/collapse sub-menus by clicking on the icon or text heading.
 
 When you load plugins, they may expose settings via a new GUI menu and/or add a button in the left hand side of the world window.
 
-### Overview of the Eye UI
-
+### Eye UI Overview
 The `Eye` window displays a real-time video of your eye. You will primarily use the `eye` window GUI to configure pupil detection algorithm parameters and camera settings.  
 
 <!--  @NAT
@@ -129,7 +137,6 @@ The `Eye` window displays a real-time video of your eye. You will primarily use 
   3. Expanded Pupil Detector 2D menu
   4. Expanded Pupil Detector 3D menu
 -->
-
 <table>
   <tr>
     <th><p align='center'>General menu</p></th>
@@ -174,7 +181,45 @@ Need to label and add additional parts
 -->
 
 ## Pupil Headset
+sssssssssssssssss
 
+### Pupil Hardware Overview
+
+<table>
+<tr>
+  <td width="33.333%">
+    <img src="https://placehold.it/600x400" width="100%">
+  </td>
+</tr>
+<tr>
+  <td>
+  Pupil
+  </td>
+</tr>
+</table>
+
+### Additional parts
+
+<table>
+<tr>
+  <td width="50%">
+    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/headset/pupil-parts-1.png" width="100%">
+  </td>
+  <td width="50%">
+    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/headset/pupil-parts-3.png" width="100%">
+  </td>
+</tr>
+<tr>
+  <td valign="top">
+    <small>You can swap the nose pads to customize the fit</small>
+  </td>
+  <td valign="top">
+    <small>Use the focus tool to twist the lens of the eye camera nad adjust the focal depth</small>
+  </td>
+</tr>  
+</table>
+
+### Adjustments
 Before calibration make sure to properly adjust the headset to get good eye detection and world FOV.
 
 <table>
@@ -202,15 +247,28 @@ Before calibration make sure to properly adjust the headset to get good eye dete
 </tr>  
 </table>
 
+<table>
+<tr align="center">
+  <td width='33.33%'>
+    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/headset/world.gif" width="33.333%">
+  </td>
+  <tr align="center">
+  <td>
+  <small>Use screw to tighten the screw.</small>
+  </td>
+  </tr>
+</tr>
+</table>
+
 <!--  @NAT
   - add 2D drawing that demonstrates how to tighten the set screw for the eye camera.
 -->
 
 <!-- @NAT
-Need image from the ce manual and float it to the left with text to right
+can combine with Adjustments section
 -->
 
-## Focus Cameras
+### Focus Cameras
 It is **very important** that your eye camera(s) are in focus. You will not achieve good eye tracking performance with out of focus cameras. Cameras can be focused manually.
 
 <table>
@@ -220,10 +278,10 @@ It is **very important** that your eye camera(s) are in focus. You will not achi
   </tr>
   <tr>
     <td width="50%">
-      <img src="https://placehold.it/800x400" width="100%">
+      <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/headset/pupil-parts-2.png" width="100%">
     </td>
     <td width="50%">
-      <img src="https://placehold.it/800x400" width="100%">
+      <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/headset/pupil-parts-4.png" width="100%">
     </td>
   </tr>
 
@@ -238,33 +296,40 @@ It is **very important** that your eye camera(s) are in focus. You will not achi
 </table>
 
 
-<!--  @NAT
- - update table style to match other tables
--->
-
 ## Eye detection mode
 There are three eye detection modes to choose from.
 <!--
 explain what each mode is and the difference
 -->
 
-<!--  @NAT
-  - update this table as they are specified above
--->
-
 <table>
+<tr>
+  <th><p align='center'>Camera Image</p></th>
+  <th><p align='center'>ROI</p></th>
+  <th><p align='center'>Algorithm
+</tr>
   <tr>
-    <td width="32.000%"><img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/pupil-detection/pupil-camimage2.png" width="100%"><p align="center">Camera Image</p></td>
-    <td width="33.333%"><img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/pupil-detection/pupil-roi.png" width="100%"><p align="center">ROI</p></td>
-    <td width="33.333%"><img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/pupil-detection/pupil-algorithm.png" width="100%"><p align="center">Algorithm</p></td>
+    <td width="32.100%">
+    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/pupil-detection/pupil-camimage2.png" width="100%">
+    </td>
+    <td width="33.333%">
+    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/pupil-detection/pupil-roi.png" width="100%"></td>
+    <td width="33.333%">
+    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/pupil-detection/pupil-algorithm.png" width="100%">
+    </td>
   </tr>
   <tr>
-    <td width="33.333%"><p>Raw eye camera image uses the least amount ofCPU power</p>
-    <td width="33.333%"><p>Uses the same detection mode as camera image but can adjust the region of interest within a box</p></td>
-    <td width="33.333%"><p>Algorithm mode overlays visualization of the pupil detection parameters on top of the eye</p></td>
-    </tr>
+    <td valign='top'>
+    <small>Raw eye camera image. This uses the least amount of CPU power</small>
+    </td>
+    <td valign='top'>
+    <small>Click and drag the blue circle to adjust the region of interest. The region should be small as possible but big enough to capture the pupil in its movements.</small>
+    </td>
+    <td valign='top'>
+    <small>Algorithm mode overlays visualization of the pupil detection parameters on top of the eye</p></small>
+    </td>
+  </tr>
 </table>
-
 
 
 ## Pupil Detection
@@ -275,10 +340,10 @@ May change the link to Gif instead (WRP comment -- good idea)
 -->
 
 ### Region of Interest (ROI)
-Click on mode to select different pupil detection mode
+Click on mode to select different pupil detection mode.
 
 <!---
-replace the ui with a dropdown showing ROI
+replace the ui with a drop-down showing ROI
 -->
 
 <table>
@@ -296,7 +361,7 @@ replace the ui with a dropdown showing ROI
 ROI edit mode with sidebar menu collapsed.ROI is the area within the white rectangle.
 
 <!---
-replace the ui with a dropdown showing algorithm
+replace the ui with a drop-down showing algorithm
 -->
 
 ### Algortithm (pupil min/max diameter)
@@ -321,19 +386,24 @@ replace the ui with a dropdown showing algorithm
 See [Pupil Capture](Pupil-Capture#pupil-detection) for more details about pupil detector settings and advanced options.
 
 <!--
-Need to reduce calibrate text here
+should to reduce calibrate text here
 -->
 
 ## Calibrate
 Pupil uses (at least) two cameras. One camera that captures a subject's eye movements - Eye Camera - and another that records the subject's FOV - World Camera.
 
-In order to know what someone is looking at -- their `gaze` -- we first need to find out how these two streams of information are correlated. This is what we call calibration. We will outline a basic workflow using the `Screen Marker` calibration method.
+In order to know what someone is looking at -- their `gaze` -- we first need to find out how these two streams of information are correlated. This is what we call calibration.
 
 <!--
-replace with walkthrough from WP
+replace link with walk-through from WRP
 -->
 
 Check out a video walkthrough using the `Screen Marker` calibration method [here](http://youtu.be/O2_LxTZk7Fg).
+
+<!--
+may need to add more screenshots fort the steps below
+-->
+### Basic workflow using the `Screen Marker` calibration method
 
 * Double check that your pupil is robustly detected in the `Eye` window.
 * Open the main sidebar GUI by clicking on the toggle (upper right corner).
@@ -344,7 +414,7 @@ Check out a video walkthrough using the `Screen Marker` calibration method [here
   * Click `fullscreen` (recommended) to display the calibration animation in full screen mode.
 
 <!--
-need to replace calibrate screenshot with highlighted world win calib
+need to replace calibrate screenshot with highlighted world win calibration
 -->
 
 <table>
@@ -382,7 +452,7 @@ You can turn on the `Record eye` switch in the `Recorder` sub-menu. The eye vide
 
 
 <!--
-add another screenshot with eye recording in the world window
+add another screenshot with eye recording in the world window - (wait for WRP)
 -->
 
 
@@ -425,6 +495,10 @@ Now that you have recorded some data, you can play back the video and visualize 
 <p align="center">
     <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/icon/pupil-player-pointer.png" width="15%">
 </p>
+
+<!--
+replace pupil player playback with latest img from walk-through from WRP
+-->
 
 ![](https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/screenshots/v04_player_offline_surface_heatmap.png)
 

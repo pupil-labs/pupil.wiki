@@ -16,7 +16,6 @@ If you downloaded and installed the Pupil Capture application bundle, you will s
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/icon/pupil-capture-pointer.png" width="15%">
-<p align="center">Pupil Capture</p>
 </p>
 
 <!--
@@ -31,18 +30,18 @@ If cameras are plugged in and detected, `World` and `Eye` windows will open and 
     <th><p align='center'>Eye</p></th>
   </tr>
   <tr>
-    <td width="65%">
+    <td valign="top" width="65%">
       <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/main-win/world-ui.png" width="100%">
-    <td>
+    <td valign="top">
       <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/main-win/eye-ui.png" width="100%">
     </td>
   </tr>
   <tr>
-    <td>
-      <p>World camera detected</p>
+    <td valign="top">
+      <small>World camera detected</small>
     </td>
-    <td>
-      <p>Eye camera detected</p>
+    <td valign="top">
+      <small>Eye camera detected</small>
     </td>
   </tr>
 </table>
@@ -55,18 +54,18 @@ If cameras are **not** plugged in or not detected, windows will still open but w
     <th><p align='center'>Eye</p></th>
   </tr>
   <tr>
-    <td width="65%">
+    <td width="65%" valign="top">
       <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/main-win/world-ui.png" width="100%">
-    <td>
+    <td valign="top">
       <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/main-win/eye-ui.png" width="100%">
     </td>
   </tr>
   <tr>
-    <td>
-      <p>World camera **not** plugged in or **not** detected</p>
+    <td valign="top">
+      <small>World camera **not** plugged in or **not** detected</small>
     </td>
-    <td>
-      <p>Eye camera **not** plugged in or **not** detected</p>
+    <td valign="top">
+      <small>Eye camera **not** plugged in or **not** detected</small>
     </td>
   </tr>  
 </table>
@@ -81,40 +80,91 @@ You can expand/collapse sub-menus by clicking on the icon or text heading.
 
 <table>
   <tr>
-    <th><p align='center'>General</p></th>
+    <th><p align='center'>General menu</p></th>
     <th><p align='center'>Camera settings menu</p></th>    
     <th><p align='center'>Calibration menu</p></th>    
     <th><p align='center'>Recorder menu</p></th>    
   </tr>
   <tr>
-    <td>
+    <td width="25%">
       <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/world-ui/world-ui.png">
-    <td>
+    <td width="25%">
       <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/world-ui/world-ui-camset.png">
     </td>
-    <td>
+    <td width="25%">
       <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/world-ui/world-ui-calib.png">
     </td>
-    <td>
+    <td width="25%">
       <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/world-ui/world-ui-record.png">
     </td>
   </tr>
   <tr>
-    <td><p>Click the menu heading to collapse </p></td>
+    <td valign="top">
+      <small>`general` menu - launch plugins and configure system preferences.</small>
+    </td>
+    <td valign="top">
+      <small>`camera settings` - configure camera parameters.</small>
+    </td>
+    <td valign="top">
+      <small>`calibration` - select calibration method and configure parameters.</small>
+    </td>
+    <td valign="top">
+      <small>`recorder` - configure recording parameters.</small>
+    </td>
   </tr>
 </table>
 
+When you load plugins, they may expose settings via a new GUI menu and/or add a button in the left hand side of the world window.
 
 ### Overview of the Eye UI
 
-* Eye - displays a video feed of your eye, camera controls for the eye camera, and controls and visualization for eye tracking algorithms.
+The `Eye` window displays a real-time video of your eye. You will primarily use the `eye` window GUI to configure pupil detection algorithm parameters and camera settings.  
+
+<!--  @NAT
+  remove the collapsed sidebar image
+  the images should be as Follow
+  1. Expanded general menu
+  2. Expanded Camera Settings menu
+  3. Expanded Pupil Detector 2D menu
+  4. Expanded Pupil Detector 3D menu
+-->
 
 <table>
   <tr>
-    <td width="33.333%"><img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/eye-ui/eye-ui.png" width="100%"><p align="center">Eye camera UI</p></td>
-    <td width="33.333%"><img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/eye-ui/eye-ui-general.png" width="100%"><p align="center">General</p></td>
-    <td width="33.333%"><img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/eye-ui/eye-ui-camset.png" width="100%"><p align="center">Camera setting</p></td>
+  <tr>
+    <th><p align='center'>General menu</p></th>
+    <th><p align='center'>Camera settings menu</p></th>    
+    <th><p align='center'>Pupil detector 2D menu</p></th>
+    <th><p align='center'>Pupil detector 3D menu</p></th>       
   </tr>
+  <tr>
+    <td width="25%">
+      <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/eye-ui/eye-ui.png" width="100%">
+    </td>
+    <td width="25%">
+      <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/eye-ui/eye-ui-general.png" width="100%">
+    </td>
+    <td width="25%">
+      <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/eye-ui/eye-ui-camset.png" width="100%">
+    </td>
+    <td width="25%">
+      <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/eye-ui/eye-ui-camset.png" width="100%">
+    </td>    
+  </tr>
+  <tr>
+    <td valign="top">
+      <small>`general` menu - change display mode and configure settings specific to the eye.</small>
+    </td>
+    <td valign="top">
+      <small>`camera settings` - configure camera parameters.</small>
+    </td>
+    <td valign="top">
+      <small>`pupil detector 2d` - configure pupil detector parameters.</small>
+    </td>
+    <td valign="top">
+      <small>`pupil detector 3d` - configure pupil detector 3d parameters (only loaded if detection mode is set to 3d).</small>
+    </td>
+  </tr>  
 </table>
 
 Still have questions? Read more about the [Pupil Capture environment](Pupil-Capture#environment).
@@ -124,22 +174,44 @@ Need to label and add additional parts
 -->
 
 ## Pupil Headset
+
 Before calibration make sure to properly adjust the headset to get good eye detection and world FOV.
 
 <table>
 <tr>
-    <td width="33.333%"><img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/headset/eyearm.gif" width="100%"><p align="center">Adjust the eye camera arm length</p></td>
-    <td width="33.333%"><img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/headset/eyerotate.gif" width="100%"><p align="center">Adjust the eye camera angle</p></td>
-    <td width="33.333%"><img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/headset/world.gif" width="100%"><p align="center">Adjust the world camera angle</p></td>
+  <td width="33.333%">
+    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/headset/eyearm.gif" width="100%">
+  </td>
+  <td width="33.333%">
+    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/headset/eyerotate.gif" width="100%">
+  </td>
+  <td width="33.333%">
+    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/headset/world.gif" width="100%">
+  </td>
 </tr>
+<tr>
+  <td valign="top">
+    <small>The eye camera arm can slide along the track.</small>
+  </td>
+  <td valign="top">
+    <small>Rotate the eye camera in the ball joint. Fix the orientation with the set screw.</small>
+  </td>
+  <td valign="top">
+    <small>rotate the world camera up/down.</small>
+  </td>
+</tr>  
 </table>
 
-<!--
-Need image from the ce manual and float it to the right with text to left
+<!--  @NAT
+  - add 2D drawing that demonstrates how to tighten the set screw for the eye camera.
+-->
+
+<!-- @NAT
+Need image from the ce manual and float it to the left with text to right
 -->
 
 ## Focus Cameras
-You need to focus your the cameras in order to get good eye tracking performance and a good video from the World camera. Good news is that focal settings are saved, so you only have to focus once unless you unplug the Pupil headset.  Here is an overview of the process.
+It is **very important** that your eye camera(s) are in focus. You will not achieve good eye tracking performance with out of focus cameras. Cameras can be focused manually.
 
 * Eye
   * Disable auto focus (Pupil Dev only)
@@ -150,6 +222,10 @@ You need to focus your the cameras in order to get good eye tracking performance
   * Set the focus for the distance at which you will be calibrating. Depending on your headset this happens via software or by turning the lens in the holder.
   * With software controlled focus you can toggle the auto focus button on/off until the camera focuses itself at your desired depth or focus manually.
   * We recommend disabling auto focus for calibration.  You can always turn auto focus back on after calibration.
+
+<!--  @NAT
+ - update table style to match other tables
+-->
 
 ## Eye detection mode
 There are three eye detection modes to choose from.
@@ -282,7 +358,7 @@ Quick steps:
 * Stop recording: Press the `r` key on your keyboard or press the circular 'R' button in the left hand side of the world window.
 
 
-#### To record Eye video?
+### Recording the Eye Video(s)
 You can turn on the `Record eye` switch in the `Recorder` sub-menu. The eye video will be saved in the same directory as the world video and all other data.
 
 
@@ -308,9 +384,9 @@ By default, each recording will live in its own unique data folder contained in 
     <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/recording-directory/recording_folder_v07.png" width="100%">
 </p>
 
-What the save directory should look like.
-* `pupil_recordings`
-  * 2015-02-24
+The default `recordings` directory will have the following hierarchy.
+* `recordings`
+  * 2016-04-05
     * 001
     * 002
     * 003
@@ -328,15 +404,13 @@ Read more about [recording](Pupil-Capture#recording).
 Now that you have recorded some data, you can play back the video and visualize gaze data, marker data, and more.
 
 <p align="center">
-    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/icon/pupil-player-pointer.png" width="25%">
-<p align="center">Pupil player</p>
+    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/icon/pupil-player-pointer.png" width="15%">
 </p>
 
-![Pupil min/max settings](https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/screenshots/v04_player_offline_surface_heatmap.png)
+![](https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/screenshots/v04_player_offline_surface_heatmap.png)
 
 <p align="center">
     <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-player/recording-directory/recording_folder_exports_v07.png" width="100%">
-<p align="center">Recording folder</p>
 </p>
 
 For a detailed explanation of functionality see:

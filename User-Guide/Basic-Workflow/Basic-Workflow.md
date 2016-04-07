@@ -12,6 +12,7 @@ An example workflow for eye tracking with Pupil can be summarized below. This pa
 * [Visualize](#visualize)
 
 ## Start Pupil Capture
+
 If you downloaded and installed the Pupil Capture application bundle, you will see a Pupil icon. Click the Pupil Capture icon, and on first start you will see 2 windows – `Eye` and `World`.
 
 <p align="center">
@@ -130,7 +131,6 @@ The `Eye` window displays a real-time video of your eye. You will primarily use 
 -->
 
 <table>
-  <tr>
   <tr>
     <th><p align='center'>General menu</p></th>
     <th><p align='center'>Camera settings menu</p></th>    

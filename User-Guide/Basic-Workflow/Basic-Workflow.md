@@ -213,15 +213,30 @@ Need image from the ce manual and float it to the left with text to right
 ## Focus Cameras
 It is **very important** that your eye camera(s) are in focus. You will not achieve good eye tracking performance with out of focus cameras. Cameras can be focused manually.
 
-* Eye
-  * Disable auto focus (Pupil Dev only)
-  * Manually focus in Eye window (Pupil Dev). Focus the camera by adjusting the arm or rotating the lens (Pupil Pro)  
-  * If details of the iris (the color part of your eye) are seen clearly, then you're done.
+<table>
+  <tr>
+    <th><p align='center'>Focus Eye Camera</p></th>
+    <th><p align='center'>Focus World Camera</p></th>       
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="https://placehold.it/800x400" width="100%">
+    </td>
+    <td width="50%">
+      <img src="https://placehold.it/800x400" width="100%">
+    </td>
+  </tr>
 
-* World
-  * Set the focus for the distance at which you will be calibrating. Depending on your headset this happens via software or by turning the lens in the holder.
-  * With software controlled focus you can toggle the auto focus button on/off until the camera focuses itself at your desired depth or focus manually.
-  * We recommend disabling auto focus for calibration.  You can always turn auto focus back on after calibration.
+  <tr>
+    <td valign="top">
+      <small>It is **very** important to make sure the eye camera is in focus. If you can see details of your iris, then the focus is most likely good.</small>
+    </td>
+    <td valign="top">
+      <small>Set the focus for the distance at which you will be calibrating.</small>
+    </td>
+  </tr>
+</table>
+
 
 <!--  @NAT
  - update table style to match other tables
@@ -231,6 +246,10 @@ It is **very important** that your eye camera(s) are in focus. You will not achi
 There are three eye detection modes to choose from.
 <!--
 explain what each mode is and the difference
+-->
+
+<!--  @NAT
+  - update this table as they are specified above
 -->
 
 <table>
@@ -248,16 +267,14 @@ explain what each mode is and the difference
 
 
 
-## Check Pupil Detection
-After focusing, take a look at the Eye window. If the pupil is detected you will see a red circle around the edge of your pupil and a red dot at the center of your pupil.  Try moving your head around a bit while looking at your eye to see that the pupil is robustly detected.  In most cases, it should just work without having to fiddle with any of the controls. But, let's say you're moving around a really bright environment and your pupil is very small or constricted.  Then you might want to change the minimum and maximum threshold for better performance, and maybe even limit the region of interest (ROI).
+## Pupil Detection
+After focusing the eye camera, take a look at the Eye window. If the pupil is detected you will see a red circle around the edge of your pupil and a red dot at the center of your pupil. If detection confidence is high, the red circle will be opaque. If confidence diminishes the circle will be more transparent.  Try moving your head around a bit while looking at your eye to see that the pupil is robustly detected in various orientations.
 
 <!---
-May change the link to Gif instead
+May change the link to Gif instead (WRP comment -- good idea)
 -->
 
-See [this video](http://youtu.be/6sWmOcGMDTk) for a demonstration of how to set the ROI and pupil min/max diameter.
-
-**Region of Interest (ROI)**
+### Region of Interest (ROI)
 Click on mode to select different pupil detection mode
 
 <!---
@@ -282,7 +299,7 @@ ROI edit mode with sidebar menu collapsed.ROI is the area within the white recta
 replace the ui with a dropdown showing algorithm
 -->
 
-**Algortithm (pupil min/mmax diameter)**
+### Algortithm (pupil min/max diameter)
 
 <table>
   <p align="center">Click on mode to select different pupil detection mode</p>
@@ -308,7 +325,9 @@ Need to reduce calibrate text here
 -->
 
 ## Calibrate
-Pupil uses two cameras. One camera that captures a subject's eye movements - Eye Camera - and another that records the subject's FOV - World Camera. In order to know what someone is looking at, we first need to find out how these two streams of information are correlated. This is what we call calibration.  We will outline a basic workflow using the `Screen Marker` calibration method.
+Pupil uses (at least) two cameras. One camera that captures a subject's eye movements - Eye Camera - and another that records the subject's FOV - World Camera.
+
+In order to know what someone is looking at -- their `gaze` -- we first need to find out how these two streams of information are correlated. This is what we call calibration. We will outline a basic workflow using the `Screen Marker` calibration method.
 
 <!--
 replace with walkthrough from WP

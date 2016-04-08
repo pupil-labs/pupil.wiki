@@ -20,8 +20,9 @@ Install the led ring and connect the led power supply.
 
 ### install cup in dk2
 
-Route the use cables thought eh vent holes in the top.
-Remove the old cup.
+Route the use cables thought the vent holes in the top.
+
 Connect the eye tracking cup to the usb cable. 
-Insert the eye tracking cup in the dk2.
+
+Remove the old cup and insert the eye tracking cup in the dk2.
 

@@ -25,178 +25,41 @@ change world record img to plugged in screenshot // wait for WRP
 
 If cameras are plugged in and detected, `World` and `Eye` windows will open and display the real-time video.
 
-<table>
-  <tr>
-    <th><p align='center'>World</p></th>
-    <th><p align='center'>Eye</p></th>
-  </tr>
-  <tr>
-    <td valign="top" width="65%">
-      <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/record/v0.7.4-world-handshake.png" width="100%">
-    <td valign="top">
-      <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/pupil-detection/pupil-camimage2.png" width="100%">
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <small>World camera detected</small>
-    </td>
-    <td valign="top">
-      <small>Eye camera detected</small>
-    </td>
-  </tr>
-</table>
-
-If cameras are **not** plugged in or not detected, windows will still open but with the `fake capture` view (colored noise for world and grayscale noise for eye - as shown below).
-
-<table>
-  <tr>
-    <th><p align='center'>World</p></th>
-    <th><p align='center'>Eye</p></th>
-  </tr>
-  <tr>
-    <td width="65%" valign="top">
-      <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/main-win/world-ui.png" width="100%">
-    <td valign="top">
-      <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/main-win/eye-ui.png" width="100%">
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <small>World camera **not** plugged in or **not** detected</small>
-    </td>
-    <td valign="top">
-      <small>Eye camera **not** plugged in or **not** detected</small>
-    </td>
-  </tr>  
-</table>
-
-### World UI Overview
+### World Window
 
 The `World` window is the main control center for `Pupil Capture`. It  displays a real-time video feed of your field of view (FOV), camera controls for the world, controls for plugins like calibration, recording, streaming, and more.
 
-The majority of the controls in the graphical user interface (GUI) are contained within a sidebar on the right side of the window.
+Let's get familiar with the `World` window.
 
-You can expand/collapse sub-menus by clicking on the icon or text heading.
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/record/v0.7.4-world-handshake.png" width="100%">
 
-<!--  @NAT
-  remove the collapsed sidebar image
-  the images should be as Follow
-  1. Expanded general menu
-  2. Expanded Camera Settings menu
-  3. Expanded Pupil Detector 2D menu
-  4. Expanded Pupil Detector 3D menu
--->
+  1. **Sidebar** - The main GUI for the `World` window is a sidebar. Click the `<|` icons to expand sidebar and sub-menus and  `|||` to collapse. The sidebar is scrollable. Plugins will launch new sub-menus in the sidebar.
+  1. **Hot keys** - this area contains clickable buttons for plugins. Letters correspond to keyboard shortcut keys. Example: `C` to start calibrating and `R` to start/stop recording.
+  1. **Graphs** - this area contains performance graphs. You can monitor `CPU` and `FPS` as well as the `Confidence` of the pupil detection algorithm.  
+  1. **Gaze dot** - the red dot shows where you are looking within the `world` FOV.
 
-<table>
-  <tr>
-    <th><p align='center'>General menu</p></th>
-    <th><p align='center'>Camera settings menu</p></th>    
-    <th><p align='center'>Calibration menu</p></th>    
-    <th><p align='center'>Recorder menu</p></th>    
-  </tr>
-  <tr>
-    <td width="25%">
-      <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/world-ui/world-ui.png">
-    <td width="25%">
-      <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/world-ui/world-ui-camset.png">
-    </td>
-    <td width="25%">
-      <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/world-ui/world-ui-calib.png">
-    </td>
-    <td width="25%">
-      <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/world-ui/world-ui-record.png">
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <small>`general` menu - launch plugins and configure system preferences.</small>
-    </td>
-    <td valign="top">
-      <small>`camera settings` - configure camera parameters.</small>
-    </td>
-    <td valign="top">
-      <small>`calibration` - select calibration method and configure parameters.</small>
-    </td>
-    <td valign="top">
-      <small>`recorder` - configure recording parameters.</small>
-    </td>
-  </tr>
-</table>
+Let's take a closer look at the `General` sub-menu.
 
-When you load plugins, they may expose settings via a new GUI menu and/or add a button in the left hand side of the world window.
+<div align='center'>
+  <img src="https://placehold.it/800x400?text=insert%20general%20sidebar%20crop/zoom-in" width="80%">
+</div>
 
-### Eye UI Overview
+  1. **Detection and mapping mode** - you can select `2d` or `3d` detection and mapping mode. Read more about the differences here.
+  1. **Detect eye0** and **Detect eye1** - these toggle buttons will launch eye processes in a new `Eye` window. If you have 2 eye cameras connected you can toggle both `eye0` and `eye1` to the on state. If you only have 1 eye camera, you will only be able to work with `eye0`. Your selection will be saved for the next time that you open `Pupil Capture`.
+  1. **Open plugin** - select a plugin from the drop down list. Plugins will add a new sub-menu to the GUI and (optionally) a hot key. Read more about Pupil Capture plugins here.
+
+
+### Eye Window
 The `Eye` window displays a real-time video of your eye. You will primarily use the `eye` window GUI to configure pupil detection algorithm parameters and camera settings.  
 
-<!--  @NAT
-  remove the collapsed sidebar image
-  the images should be as Follow
-  1. Expanded general menu
-  2. Expanded Camera Settings menu
-  3. Expanded Pupil Detector 2D menu
-  4. Expanded Pupil Detector 3D menu
--->
-<table>
-  <tr>
-    <th><p align='center'>General menu</p></th>
-    <th><p align='center'>Camera settings menu</p></th>    
-    <th><p align='center'>Pupil detector 2D menu</p></th>
-    <th><p align='center'>Pupil detector 3D menu</p></th>       
-  </tr>
-  <tr>
-    <td width="25%">
-      <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/eye-ui/eye-ui.png" width="100%">
-    </td>
-    <td width="25%">
-      <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/eye-ui/eye-ui-general.png" width="100%">
-    </td>
-    <td width="25%">
-      <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/eye-ui/eye-ui-camset.png" width="100%">
-    </td>
-    <td width="25%">
-      <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/eye-ui/eye-ui-camset.png" width="100%">
-    </td>    
-  </tr>
-  <tr>
-    <td valign="top">
-      <small>`general` menu - change display mode and configure settings specific to the eye.</small>
-    </td>
-    <td valign="top">
-      <small>`camera settings` - configure camera parameters.</small>
-    </td>
-    <td valign="top">
-      <small>`pupil detector 2d` - configure pupil detector parameters.</small>
-    </td>
-    <td valign="top">
-      <small>`pupil detector 3d` - configure pupil detector 3d parameters (only loaded if detection mode is set to 3d).</small>
-    </td>
-  </tr>  
-</table>
-
-Still have questions? Read more about the [Pupil Capture environment](Pupil-Capture#environment).
-
-<!--
-Need to label and add additional parts
--->
+<div align='center'>
+  <img src="https://placehold.it/600x400?text=Insert%20Eye%20Callout" width="80%">
+</div>
 
 ## Pupil Headset
-sssssssssssssssss
+Insert text here.
 
-### Pupil Hardware Overview
-
-<table>
-<tr>
-  <td width="33.333%">
-    <img src="https://placehold.it/600x400" width="100%">
-  </td>
-</tr>
-<tr>
-  <td>
-  Pupil
-  </td>
-</tr>
-</table>
+<img src="https://placehold.it/600x400?text=Insert%20Headset%20Rendering" width="100%">
 
 ### Additional parts
 

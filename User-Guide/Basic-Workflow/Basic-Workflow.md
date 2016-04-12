@@ -63,7 +63,9 @@ The `Eye` window displays a real-time video of your eye. You will primarily use 
 ## Pupil Headset
 Insert text here.
 
-<img src="https://placehold.it/600x400?text=Insert%20Headset%20Rendering" width="100%">
+<div align='center'>
+  <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/headset/pupil-headset.png" width="80%">
+</div>
 
 ### Additional parts
 
@@ -117,7 +119,7 @@ Before calibration make sure to properly adjust the headset to get good eye dete
 <table>
 <tr align="center">
   <td width='33.33%'>
-    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/headset/world.gif" width="33.333%">
+    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/headset/eye-screw.png" width="50%">
   </td>
   <tr align="center">
   <td>

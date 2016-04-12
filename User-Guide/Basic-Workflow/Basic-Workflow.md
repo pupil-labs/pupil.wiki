@@ -53,8 +53,12 @@ Let's take a closer look at the `General` sub-menu.
 The `Eye` window displays a real-time video of your eye. You will primarily use the `eye` window GUI to configure pupil detection algorithm parameters and camera settings.  
 
 <div align='center'>
-  <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/eye-callout.png" width="80%">
+  <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/eye-callout.png" width="100%">
 </div>
+
+1. **Graph** -
+1. **Sidebar** -
+1. **Pupil diameter** -
 
 ## Pupil Headset
 Insert text here.

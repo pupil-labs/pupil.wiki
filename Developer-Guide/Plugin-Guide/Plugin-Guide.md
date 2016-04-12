@@ -1,6 +1,5 @@
 ## Using Plugins
-
-# World Process Plugins in Pupil Capture
+### World Process Plugins in Pupil Capture
 Pupil Capture's World process can load plugins for easy integration of new features. Plugins have full access to: 
   + World image frame
   + Events
@@ -13,7 +12,7 @@ Pupil Capture's World process can load plugins for easy integration of new featu
 
 Plugins can create their own UI elements, and even spawn their own OpenGL windows.
 
-# Pupil Player Plugins
+### Pupil Player Plugins
 Pupil Player uses an identical plugin structure. Little (often no work) needs to be done to use a Player Plugin in Capture and vice versa. But, it is important to keep in mind that plugins run in Pupil Capture may require more speed for real-time workflows, as opposed to plugins in Pupil Player.
 
 ## Make your own plugin

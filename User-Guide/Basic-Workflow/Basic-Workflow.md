@@ -315,20 +315,6 @@ Quick steps:
 * The elapsed recording time will appear next to the 'R' button.
 * Stop recording: Press the `r` key on your keyboard or press the circular 'R' button in the left hand side of the world window.
 
-
-### Recording the Eye Video(s)
-You can turn on the `Record eye` switch in the `Recorder` sub-menu. The eye video will be saved in the same directory as the world video and all other data.
-
-
-<!--
-add another screenshot with eye recording in the world window - (wait for WRP)
--->
-
-
-<p align="center">
-    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/record/world-ui-record.png" width="200">
-</p>
-
 <!--
 replace with walkthrough from WP
 -->
@@ -349,14 +335,6 @@ The default `recordings` directory will have the following hierarchy.
     * 002
     * 003
 
-#### Can I change where recordings are saved?
-The location or `Path to recordings` and `Session name` can be changed within the `Recorder` sub-menu in the GUI.
-
-**Note** -- you must supply an existing and valid path for your `Path to recordings`.
-
-Read more about [recording](Pupil-Capture#recording).
-
-==========
 
 ## Start Pupil Player
 Now that you have recorded some data, you can play back the video and visualize gaze data, marker data, and more.

@@ -31,17 +31,17 @@ The `World` window is the main control center for `Pupil Capture`. It  displays 
 
 Let's get familiar with the `World` window.
 
-<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/record/v0.7.4-world-handshake.png" width="100%">
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/call-out-01.png" width="100%">
 
-  1. **Sidebar** - The main GUI for the `World` window is a sidebar. Click the `<|` icons to expand sidebar and sub-menus and  `|||` to collapse. The sidebar is scrollable. Plugins will launch new sub-menus in the sidebar.
-  1. **Hot keys** - this area contains clickable buttons for plugins. Letters correspond to keyboard shortcut keys. Example: `C` to start calibrating and `R` to start/stop recording.
   1. **Graphs** - this area contains performance graphs. You can monitor `CPU` and `FPS` as well as the `Confidence` of the pupil detection algorithm.  
+  1. **Sidebar** - The main GUI for the `World` window is a sidebar. Click the `<|` icons to expand sidebar and sub-menus and  `|||` to collapse. The sidebar is scrollable. Plugins will launch new sub-menus in the sidebar.
   1. **Gaze dot** - the red dot shows where you are looking within the `world` FOV.
+  1. **Hot keys** - this area contains clickable buttons for plugins. Letters correspond to keyboard shortcut keys. Example: `C` to start calibrating and `R` to start/stop recording.
 
 Let's take a closer look at the `General` sub-menu.
 
 <div align='center'>
-  <img src="https://placehold.it/800x400?text=insert%20general%20sidebar%20crop/zoom-in" width="80%">
+  <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/call-out-04.png" width="100%">
 </div>
 
   1. **Detection and mapping mode** - you can select `2d` or `3d` detection and mapping mode. Read more about the differences here.

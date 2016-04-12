@@ -1,4 +1,4 @@
-## Using Plugins
+## Plugins Basics
 ### World Process Plugins in Pupil Capture
 Pupil Capture's World process can load plugins for easy integration of new features. Plugins have full access to: 
   + World image frame
@@ -16,40 +16,41 @@ Plugins can create their own UI elements, and even spawn their own OpenGL window
 Pupil Player uses an identical plugin structure. Little (often no work) needs to be done to use a Player Plugin in Capture and vice versa. But, it is important to keep in mind that plugins run in Pupil Capture may require more speed for real-time workflows, as opposed to plugins in Pupil Player.
 
 ## Make your own plugin
-The following general steps are required if you want to make your own plugin and use it within Pupil:
+These general steps are required if you want to make your own plugin and use it within Pupil:
   + Fork the pupil repository (if you haven't done this already) and create a branch for your plugin. Try to make commits granular so that it can be merged easily with the official branch if so desired.
   + Create a new file
     + In `/capture` if your plugin only interacts with Pupil Capture's World process.
     + In `/player` if your plugin only interacts with Pupil Player.
     + In `/shared_modules` if your plugin is used in both `Pupil Capture` and `Pupil Player`
-  + Inherit from the `Plugin` class template. You can find the base class along with docs in [plugin.py](https://github.com/pupil-labs/pupil/tree/master/pupil_src/shared_modules/plugin.py). A good example to base your plugin on is [display_recent_gaze.py](https://github.com/pupil-labs/pupil/tree/master/pupil_src/shared_modules/display_recent_gaze.py)
+  + Inherit from the `Plugin` class template. You can find the base class along with docs in [plugin.py](https://github.com/pupil-labs/pupil/tree/master/pupil_src/shared_modules/plugin.py). (A good example to reference while developing your plugin is [display_recent_gaze.py](https://github.com/pupil-labs/pupil/tree/master/pupil_src/shared_modules/display_recent_gaze.py))
   + Write your plugin
 
 
 ## Load your Plugin automatically
-With Pupil v0.6 we introduce a plugin auto-loader. It works when running from source and running from application bundle! There is no need to put your plugin into the directories mentioned above. Instead:
+With Pupil v0.6 we introduce a plugin auto-loader. It works when running from either source or application bundle! There is no need to put your plugin into the directories mentioned above. Instead:
 
- + Create a folder in `~/capture_settings` (or `~/player_settings`) called `plugins`
- + move your plugin source code file into this folder.
- + If you plugin is complex and defined by multiple files inside a directory, move this directory into the `plugins` dir. *1
- + On start-up Pupil will search this folder and import and add all user plugins into the plugin drop-down menu. 
+ + In `~/capture_settings` or `~/player_settings` (depending on the plugin application) create a folder called `plugins`
+ + Move your plugin source code file into `plugins`
+ + If your plugin is defined by multiple files inside a directory, move this directory into the `plugins` dir <sup>1</sup>
+ + On start-up Pupil will search this folder, and import and add all user plugins into the plugin drop-down menu 
 
-*1 If your plugin is contained in a directory, make sure to include an `__init__.py` file similar to this:
+<sup>1</sup> If your plugin is contained in a directory, make sure to include an `__init__.py` file similar to this:
 
 ```python
 from my_custom_plugin_code_module import My_Custom_Plugin_Class
 ```
 
 ## Load your Plugin manually
-This is the `old` way of loading plugins. This is how we include our plugins and load them. This method is more flexible but thats about it.
+This is the "old" way of loading plugins. This method gives more flexibility but thats about it.
 
    + Pupil Player
-     + Import your plugin
-     + Add your plugin to the `user_launchable_plugins` list in [`player/main.py`](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/main.py).
+     + Import your plugin in `player/main.py`
+     + Add your plugin to the `user_launchable_plugins` list in [`player/main.py`](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/main.py)
    + Pupil Capture - World Process
-     + Import your plugin
-     + Add your plugin to the `user_launchable_plugins` list in [`capture/world.py`](https://github.com/pupil-labs/pupil/blob/master/pupil_src/capture/world.py).
-  + Select plugin from the "Open plugin" in the main window that launches to use your plugin.
+     + Import your plugin in `capture/world.py`
+     + Add your plugin to the `user_launchable_plugins` list in [`capture/world.py`](https://github.com/pupil-labs/pupil/blob/master/pupil_src/capture/world.py)
+ 
+   + Select your plugin from the "Open plugin" in the main window to begin using it
 
 
 ===============

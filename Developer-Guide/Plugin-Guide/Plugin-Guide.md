@@ -76,21 +76,21 @@ Another way to start plugin development, is to use an existing plugin as a templ
 renaming it to, for example, `open_cv_threshold.py`.
 
 
-Now you could give a new name to the [class name](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/vis_circle.py#L22):
+Now you could give a new name to the class name:
 
 ```python
 class Open_Cv_Threshold(Plugin):
 ```
 
 
-Rename its `super` [reference](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/vis_circle.py#L25):
+Rename its `super` reference:
 
 ```python
 super(Open_Cv_Threshold, self).__init__(g_pool)
 ```
 
 
-Describe [what your new plugin will do](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/vis_circle.py#L22-L24) for yourself in the future and for future generations:
+Describe what your new plugin will do for yourself in the future and for future generations:
 
 ```python
 class Open_Cv_Threshold(Plugin):
@@ -100,22 +100,22 @@ class Open_Cv_Threshold(Plugin):
 ```
 
 
-Rename its reference in the [persistence method](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/vis_circle.py#L88-L89):
+Rename its reference in the persistence method:
 
 ```python
- def clone(self):
-return Open_Cv_Threshold(**self.get_init_dict())
+def clone(self):
+    return Open_Cv_Threshold(**self.get_init_dict())
 ```
 
 
-It is good to rename its [menu caption](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/vis_circle.py#L54) as well:
+It is good to rename its menu caption as well:
 
 ```python
 self.menu = ui.Scrolling_Menu('Threshold')
 ```
 
 
-Lets determine its [execution order](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/vis_circle.py#L26) in relation to the other plugins:
+Lets determine its execution order in relation to the other plugins:
 
 ```python
 self.order = .8
@@ -155,22 +155,22 @@ recorder.py                      | .9
 show_calibration.py              | NA
 
 (describe why some plugins does not require an order, and why ordering is important)
+
 (describe if a plugin have an inherited order)
 
-You can allow (not_unique) or not (unique) [multiple instances](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/vis_circle.py#L27) of this same plugin:
+You can allow or disallow [multiple instances](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/vis_circle.py#L27) of the Custom Plugin through the `uniqueness` attribute:
 
 ```python
-self.uniqueness = "unique"
+self.uniqueness = "by_class"
 ```
-(present the string variables that can be used in the uniqueness attribute, maybe there is 
-[inconsistency](https://github.com/pupil-labs/pupil/blob/master/pupil_src/shared_modules/plugin.py#L190) right now)
+(uniqueness available [options](https://github.com/pupil-labs/pupil/blob/master/pupil_src/shared_modules/plugin.py))
 
 
 (describe how to safely remove unneeded parameters)
 
-Finally, lets implement what our new Plugin will do. Here we choose to apply an OpenCv threshold to the world image and give us proper feedback of the results, in real time. Good for OpenCv and related studies. It is possible by the [update method](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/vis_circle.py#L42):
+Finally, lets implement what our new Plugin will do. Here we choose to apply an OpenCv threshold to the world image and give us proper feedback of the results, in real time. Good for OpenCv and related studies. It is possible by means of the `update` method:
 
-(describe world frame structure; maybe linking to trusted OpenCv docs)
+(describe the world frame structure; maybe linking to trusted OpenCv docs)
 
 ```python
 def update(self,frame,events):

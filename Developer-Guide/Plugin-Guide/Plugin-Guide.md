@@ -158,7 +158,7 @@ show_calibration.py              | NA
 
 (describe if a plugin have an inherited order)
 
-You can allow or disallow [multiple instances](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/vis_circle.py#L27) of the Custom Plugin through the `uniqueness` attribute:
+You can allow or disallow multiple instances of the Custom Plugin through the `uniqueness` attribute:
 
 ```python
 self.uniqueness = "by_class"
@@ -166,7 +166,7 @@ self.uniqueness = "by_class"
 (uniqueness available [options](https://github.com/pupil-labs/pupil/blob/master/pupil_src/shared_modules/plugin.py))
 
 
-(describe how to safely remove unneeded parameters)
+(describe how to safely remove unneeded parameters/attributes)
 
 Finally, lets implement what our new Plugin will do. Here we choose to apply an OpenCv threshold to the world image and give us proper feedback of the results, in real time. Good for OpenCv and related studies. It is possible by means of the `update` method:
 

@@ -199,32 +199,14 @@ def update(self,frame,events):
    frame.img = cv2.merge(merge)
     
 ``` 
+(considering the update method, describe stuff inside the `events` dictionary)
 
-(describe events structure)
+<a name="plugin-integration" />
+
+## Plugin Integration
 
 (describe PyGlui menu integration, for example, with a slider to the threshold value and illustrate how achieve persistence of the parameter)
 
-<a name="plugin-integration" />
-### Using a Custom Plugin
-To run our new Player plugin all you need to do is to import and add it to the [plugins list](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/main.py#L116):
+(describe how to integrate the Custom Plugin visualization into the Video Exporter)
 
-```python
-from open_cv_threshold import Open_Cv_Threshold 
-
-...
-
-user_launchable_plugins = ..., Open_Cv_Threshold 
-```
-
-To export a video with the Custom Plugin visualization all you need to do is...
-
-(describe export integration) 
-
-If you want to close the plugin all you need to do is:
-
-```python
-self.alive = False # from within your Plugin
-# or
-your_plugin.alive = False # from outside
-```
-This will first call Open_Cv_Threshold.cleanup() and then destroy the class instance.
+(describe how to integrate new data produced by the Custom Plugin into Pupil's data export work-flow) 

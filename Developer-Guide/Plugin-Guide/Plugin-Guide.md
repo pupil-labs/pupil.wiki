@@ -1,5 +1,5 @@
-<a name="world-plugin" />
-## World Process Plugins
+## Plugins Basics
+### World Process Plugins in Pupil Capture
 Pupil Capture's World process can load plugins for easy integration of new features. Plugins have full access to: 
   + World image frame
   + Events
@@ -12,45 +12,45 @@ Pupil Capture's World process can load plugins for easy integration of new featu
 
 Plugins can create their own UI elements, and even spawn their own OpenGL windows.
 
-<a name="player-plugin" />
-## Pupil Player Plugins
+### Pupil Player Plugins
 Pupil Player uses an identical plugin structure. Little (often no work) needs to be done to use a Player Plugin in Capture and vice versa. But, it is important to keep in mind that plugins run in Pupil Capture may require more speed for real-time workflows, as opposed to plugins in Pupil Player.
 
 ## Make your own plugin
-The following general steps are required if you want to make your own plugin and use it within Pupil:
+These general steps are required if you want to make your own plugin and use it within Pupil:
   + Fork the pupil repository (if you haven't done this already) and create a branch for your plugin. Try to make commits granular so that it can be merged easily with the official branch if so desired.
   + Create a new file
     + In `/capture` if your plugin only interacts with Pupil Capture's World process.
     + In `/player` if your plugin only interacts with Pupil Player.
     + In `/shared_modules` if your plugin is used in both `Pupil Capture` and `Pupil Player`
-  + Inherit from the `Plugin` class template. You can find the base class along with docs in [plugin.py](https://github.com/pupil-labs/pupil/tree/master/pupil_src/shared_modules/plugin.py). A good example to base your plugin on is [display_recent_gaze.py](https://github.com/pupil-labs/pupil/tree/master/pupil_src/shared_modules/display_recent_gaze.py)
+  + Inherit from the `Plugin` class template. You can find the base class along with docs in [plugin.py](https://github.com/pupil-labs/pupil/tree/master/pupil_src/shared_modules/plugin.py). (A good example to reference while developing your plugin is [display_recent_gaze.py](https://github.com/pupil-labs/pupil/tree/master/pupil_src/shared_modules/display_recent_gaze.py))
   + Write your plugin
 
 
 ## Load your Plugin automatically
-With Pupil v0.6 we introduce a plugin auto-loader. It works when running from source and running from application bundle! There is no need to put your plugin into the directories mentioned above. Instead:
+With Pupil v0.6 we introduce a plugin auto-loader. It works when running from either source or application bundle! There is no need to put your plugin into the directories mentioned above. Instead:
 
- + Create a folder in `~/capture_settings` (or `~/player_settings`) called `plugins`
- + move your plugin source code file into this folder.
- + If you plugin is complex and defined by multiple files inside a directory, move this directory into the `plugins` dir. *1
- + On start-up Pupil will search this folder and import and add all user plugins into the plugin drop-down menu. 
+ + In `~/capture_settings` or `~/player_settings` (depending on the plugin application) create a folder called `plugins`
+ + Move your plugin source code file into `plugins`
+ + If your plugin is defined by multiple files inside a directory, move this directory into the `plugins` dir <sup>1</sup>
+ + On start-up Pupil will search this folder, and import and add all user plugins into the plugin drop-down menu 
 
-*1 If your plugin is contained in a directory, make sure to include an `__init__.py` file similar to this:
+<sup>1</sup> If your plugin is contained in a directory, make sure to include an `__init__.py` file similar to this:
 
 ```python
 from my_custom_plugin_code_module import My_Custom_Plugin_Class
 ```
 
 ## Load your Plugin manually
-This is the `old` way of loading plugins. This is how we include our plugins and load them. This method is more flexible but thats about it.
+This is the "old" way of loading plugins. This method gives more flexibility but thats about it.
 
    + Pupil Player
-     + Import your plugin
-     + Add your plugin to the `user_launchable_plugins` list in [`player/main.py`](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/main.py).
+     + Import your plugin in `player/main.py`
+     + Add your plugin to the `user_launchable_plugins` list in [`player/main.py`](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/main.py)
    + Pupil Capture - World Process
-     + Import your plugin
-     + Add your plugin to the `user_launchable_plugins` list in [`capture/world.py`](https://github.com/pupil-labs/pupil/blob/master/pupil_src/capture/world.py).
-  + Select plugin from the "Open plugin" in the main window that launches to use your plugin.
+     + Import your plugin in `capture/world.py`
+     + Add your plugin to the `user_launchable_plugins` list in [`capture/world.py`](https://github.com/pupil-labs/pupil/blob/master/pupil_src/capture/world.py)
+ 
+   + Select your plugin from the "Open plugin" in the main window to begin using it
 
 
 ===============
@@ -76,21 +76,21 @@ Another way to start plugin development, is to use an existing plugin as a templ
 renaming it to, for example, `open_cv_threshold.py`.
 
 
-Now you could give a new name to the [class name](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/vis_circle.py#L22):
+Now you could give a new name to the class name:
 
 ```python
 class Open_Cv_Threshold(Plugin):
 ```
 
 
-Rename its `super` [reference](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/vis_circle.py#L25):
+Rename its `super` reference:
 
 ```python
 super(Open_Cv_Threshold, self).__init__(g_pool)
 ```
 
 
-Describe [what your new plugin will do](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/vis_circle.py#L22-L24) for yourself in the future and for future generations:
+Describe what your new plugin will do for yourself in the future and for future generations:
 
 ```python
 class Open_Cv_Threshold(Plugin):
@@ -100,22 +100,22 @@ class Open_Cv_Threshold(Plugin):
 ```
 
 
-Rename its reference in the [persistence method](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/vis_circle.py#L88-L89):
+Rename its reference in the persistence method:
 
 ```python
- def clone(self):
-return Open_Cv_Threshold(**self.get_init_dict())
+def clone(self):
+    return Open_Cv_Threshold(**self.get_init_dict())
 ```
 
 
-It is good to rename its [menu caption](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/vis_circle.py#L54) as well:
+It is good to rename its menu caption as well:
 
 ```python
 self.menu = ui.Scrolling_Menu('Threshold')
 ```
 
 
-Lets determine its [execution order](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/vis_circle.py#L26) in relation to the other plugins:
+Lets determine its execution order in relation to the other plugins:
 
 ```python
 self.order = .8
@@ -155,22 +155,22 @@ recorder.py                      | .9
 show_calibration.py              | NA
 
 (describe why some plugins does not require an order, and why ordering is important)
+
 (describe if a plugin have an inherited order)
 
-You can allow (not_unique) or not (unique) [multiple instances](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/vis_circle.py#L27) of this same plugin:
+You can allow or disallow multiple instances of the Custom Plugin through the `uniqueness` attribute:
 
 ```python
-self.uniqueness = "unique"
+self.uniqueness = "by_class"
 ```
-(present the string variables that can be used in the uniqueness attribute, maybe there is 
-[inconsistency](https://github.com/pupil-labs/pupil/blob/master/pupil_src/shared_modules/plugin.py#L190) right now)
+(uniqueness available [options](https://github.com/pupil-labs/pupil/blob/master/pupil_src/shared_modules/plugin.py))
 
 
-(describe how to safely remove unneeded parameters)
+(describe how to safely remove unneeded parameters/attributes)
 
-Finally, lets implement what our new Plugin will do. Here we choose to apply an OpenCv threshold to the world image and give us proper feedback of the results, in real time. Good for OpenCv and related studies. It is possible by the [update method](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/vis_circle.py#L42):
+Finally, lets implement what our new Plugin will do. Here we choose to apply an OpenCv threshold to the world image and give us proper feedback of the results, in real time. Good for OpenCv and related studies. It is possible by means of the `update` method:
 
-(describe world frame structure; maybe linking to trusted OpenCv docs)
+(describe the world frame structure; maybe linking to trusted OpenCv docs)
 
 ```python
 def update(self,frame,events):
@@ -199,32 +199,14 @@ def update(self,frame,events):
    frame.img = cv2.merge(merge)
     
 ``` 
+(considering the update method, describe stuff inside the `events` dictionary)
 
-(describe events structure)
+<a name="plugin-integration" />
+
+## Plugin Integration
 
 (describe PyGlui menu integration, for example, with a slider to the threshold value and illustrate how achieve persistence of the parameter)
 
-<a name="plugin-integration" />
-### Using a Custom Plugin
-To run our new Player plugin all you need to do is to import and add it to the [plugins list](https://github.com/pupil-labs/pupil/blob/master/pupil_src/player/main.py#L116):
+(describe how to integrate the Custom Plugin visualization into the Video Exporter)
 
-```python
-from open_cv_threshold import Open_Cv_Threshold 
-
-...
-
-user_launchable_plugins = ..., Open_Cv_Threshold 
-```
-
-To export a video with the Custom Plugin visualization all you need to do is...
-
-(describe export integration) 
-
-If you want to close the plugin all you need to do is:
-
-```python
-self.alive = False # from within your Plugin
-# or
-your_plugin.alive = False # from outside
-```
-This will first call Open_Cv_Threshold.cleanup() and then destroy the class instance.
+(describe how to integrate new data produced by the Custom Plugin into Pupil's data export work-flow) 

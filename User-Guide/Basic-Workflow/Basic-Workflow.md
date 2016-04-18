@@ -288,7 +288,7 @@ need to replace calibrate screenshot with highlighted world win calibration
 
 <table>
   <tr>
-    <td width="50%"><img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/recording-directory/record-callout_6.png" width="100%"><p>Click `c` on the world screen or press `c` on the keyboard to start calibrate </p></td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/recording-directory/record-callout.png" width="100%"><p>Click `c` on the world screen or press `c` on the keyboard to start calibrate </p></td>
     <td width="50%"><img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/calibrate/calibrate-border.png" width="100%"><p>Follow the marker on the screen with your eyes and try to keep your head stationary</p></td>
   </tr>
 </table>

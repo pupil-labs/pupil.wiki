@@ -217,7 +217,7 @@ replace the ui with a drop-down showing ROI
 
 <table>
   <tr>
-    <td><img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/eye-ui/eye-ui-general.png" width="100%"></td>
+    <td><img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/eye-ui/pupil-detect-roi.png" width="100%"></td>
     <td><img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/pupil-detection/pupil-roi.png" width="100%"></td>
   </tr>
 </table>

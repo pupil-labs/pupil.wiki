@@ -343,15 +343,42 @@ Now that you have recorded some data, you can play back the video and visualize 
     <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/icon/pupil-player-pointer.png" width="15%">
 </p>
 
+
+### Player Window
+
+The `Player` window is the main control center for `Pupil Player`. It  displays the recorded video feed from pupil capture file.
+
+Let's get familiar with the `Player` window.
+
 <!--
-replace pupil player playback with latest img from walk-through from WRP
+replace pupil player playback with latest img from walk-through from WRP and do a callout
 -->
 
-![](https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/screenshots/v04_player_offline_surface_heatmap.png)
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/screenshots/v04_player_offline_surface_heatmap.png" width="100%">
+
+  1. **Graphs** -
+  1. **Sidebar** -
+  1. **Gaze dot** -
+  1. **Hot keys** -
+
+Let's take a closer look at the `General` sub-menu.
+
+<!--
+replace with player sub-menu
+-->
+
+<div align='center'>
+  <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/world-sidebar-callout.png" width="40%">
+</div>
+
+### Recording Export
+
+Insert text
 
 <p align="center">
     <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-player/recording-directory/recording_folder_exports_v07.png" width="100%">
 </p>
+
 
 For a detailed explanation of functionality see:
 

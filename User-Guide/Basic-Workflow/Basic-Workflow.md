@@ -7,7 +7,7 @@ This page serves as quick notes on a workflow with Pupil. For detailed informati
 ### Walkthrough Video
 
 <p align="center">
-  <a href="https://youtu.be/Fxll-vPFa90">
+  <a href="https://youtu.be/Fxll-vPFa90" target="_blank">
     <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/basic_workflow_video_poster_frame_v07.png" width="100%">
   </a>
 </p>

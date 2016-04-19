@@ -4,6 +4,8 @@ An example workflow for eye tracking with Pupil is summarized below.
 
 This page serves as quick notes on a workflow with Pupil. For detailed information on Pupil Capture and Pupil Player, check out the [user guide](https://github.com/pupil-labs/pupil/wiki/User-Guide "user guide").
 
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/basic_workflow_video_poster_frame_v07.png">
+
 ## Workflow Outline
 * Plug in cameras
 * Put on the Pupil headset
@@ -12,7 +14,7 @@ This page serves as quick notes on a workflow with Pupil. For detailed informati
 * [Check pupil detection](#pupil-detection)
 * [Calibrate](#calibrate)
 * [Record](#record)
-* [Playback and visualize with Pupil Player](#visualize)
+* [Play and visualize recording with Pupil Player](#visualize)
 
 ## Start Pupil Capture
 

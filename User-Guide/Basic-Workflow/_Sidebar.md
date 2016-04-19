@@ -5,7 +5,7 @@
 * [Pupil Headset](#pupil-headset)
   * [additional Parts](#additional-parts)
 * Setup
-  * [Start Capture & Environment Overview](#start-capture)
+  * [Start Capture & Environment Overview](#start-pupil-capture)
     * [World Window](#world-window)
     * [Eye Widnow](#eye-window)
   * [Adjust The Pupil Headset](#pupil-headset-adjustments)
@@ -17,6 +17,6 @@
   * [Screen Marker Calibration Method](#basic-workflow-using-the-screen-marker-calibration-method)
 * [Record](#record)
   * [Where Is The Reccoring Saved](#where-is-the-recording-saved)
-* [Start Player](#start-pupil-player)
+* [Start Pupil Player](#start-pupil-player)
   * [Player Window](#player-window)
   * [Where Are The Pupil Player Exports Saved](#where-are-the-pupil-player-exports-saved)

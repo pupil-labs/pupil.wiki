@@ -127,8 +127,8 @@ Here is an example workflow for using the `Offline Marker Detector` plugin to ge
 ## Export Video with Visualizations
 You can export video with visualizations with the `Export Launcher` plugin or apply visualizations to a whole directory (folder) of recordings using the `Batch Exporter`. By default the first visualization will be named `world_viz`. *Note* - Pupil Player will not overwrite your visualizations.  
 
-### Export Launcher
-To export a video, load the `Export Launcher` plugin. You can select the segment of the video you want to export by setting trim marks in the timeline slider or directly in the plugin GUI. You can specify the name of the export in the GUI. Click `new export` to start the export. The exporter will run in the background and you can see the progress bar of the export in the GUI. While exporting you can continue working with the video.
+### Export Video
+To export a video, load the `Export Video` plugin. You can select the segment of the video you want to export by setting trim marks in the timeline slider or directly in the plugin GUI. You can specify the name of the export in the GUI. Click `new export` to start the export. The exporter will run in the background and you can see the progress bar of the export in the GUI. While exporting you can continue working with the video.
 
 <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/pupil-player-export.png" width="100%">
 

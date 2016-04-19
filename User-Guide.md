@@ -11,10 +11,6 @@ Yes to both of the above? Continue to the Table of Contents!
 
 ## Table of Contents
 1. [[Basic Workflow]] - Quick-start for a typical workflow with Pupil
-  1. [Setup](Basic-Workflow#start-capture) 
-  1. [Calibrate](Basic-Workflow#calibrate)
-  1. [Record](Basic-Workflow#record)
-  1. [Visualize](Basic-Workflow#visualize)
 2. [[Environment]]
   2. [Lighting](Environment#lighting-conditions)
 3. [[Pupil Capture]] - Detailed discussion of Pupil Capture software 

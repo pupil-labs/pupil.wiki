@@ -307,27 +307,22 @@ The `Player` window is the main control center for `Pupil Player`. It  displays 
 
 Let's get familiar with the `Player` window.
 
-<!--
-replace pupil player playback with latest img from walk-through from WRP and do a callout
--->
-
 <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/screenshots/v04_player_offline_surface_heatmap.png" width="100%">
 
-  1. **Graphs** - copy from above
-  1. **Settings GUI** -
-  1. **Hot keys** - copy from above
-  1. **Plugin GUIs** -
+  1. **Graphs** - this area contains performance graphs. You can monitor `CPU` and `FPS` and pupil algorithm detection confidence. These graphs are the same as in the `World` window..
+  1. **Settings GUI Menu** - This is the main GUI for Pupil Player. You can use this menu primarily to launch plugins and control global settings.  
+  1. **Hot keys** - this area contains clickable buttons for plugins.
+  1. **Plugin GUIs** - Each Plugin spawns its own GUI window. You can control settings of each Plugin in the GUI window. For details on all plugins see documentation on [Pupil-player]() in the user guide.  
+  1. **Seek Bar and Trim Marks** - You can drag the playhead (large circle) to scrub through the video or `space` bar to play/pause. You can use the arrow keys to advance one frame at a time. Drag the small green circles at the end of the seek bar to set trim marks. Trim marks directly inform the section of video/data to export.
 
+### Where are Pupil Player exports saved?
 
-### Recording Export
+Exports are saved within a dedicated folder named `exports` within the original recording folder.
 
-Insert text
+Each export is contained within a folder within the `exports` folder. The numbers of the export correlate to the trim marks (frame start and frame end) for the export.  
 
-<p align="center">
+Below is an example of an export.
+
+<div align="center">
     <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-player/recording-directory/recording_folder_exports_v07.png" width="100%">
-</p>
-
-
-For a detailed explanation of functionality see:
-
-* [[Pupil Player]] - playback and visualization software.
+</div>

@@ -7,7 +7,7 @@ This page serves as quick notes on a workflow with Pupil. For detailed informati
 ### Walkthrough Video
 
 <p align="center">
-  <a href="https://youtu.be/Fxll-vPFa90" target="_blank">
+  <a href="https://youtu.be/Fxll-vPFa90">
     <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/basic_workflow_video_poster_frame_v07.png" width="100%">
   </a>
 </p>
@@ -18,7 +18,7 @@ Click the screenshot above to see a **video walkthrough**. Turn on closed captio
 * [Pupil Headset](#pupil-headset) - Get familiar with the Pupil eye tracking headset and additional parts
 * Plug in cameras
 * [Start Pupil Capture & Environment Overview](#start-pupil-capture)
-* [Adjustment the Pupil Headset](#pupil-headset-adjustments)
+* [Adjust the Pupil Headset](#pupil-headset-adjustments)
 * [Check pupil detection](#pupil-detection)
 * [Calibrate](#calibrate)
 * [Record](#record)
@@ -306,13 +306,15 @@ The `Player` window is the main control center for `Pupil Player`. It  displays 
 
 Let's get familiar with the `Player` window.
 
-<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/screenshots/v04_player_offline_surface_heatmap.png" width="100%">
+
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-player/pupil-player-callout.png" width="100%">
+
 
   1. **Graphs** - this area contains performance graphs. You can monitor `CPU` and `FPS` and pupil algorithm detection confidence. These graphs are the same as in the `World` window..
   1. **Settings GUI Menu** - This is the main GUI for Pupil Player. You can use this menu primarily to launch plugins and control global settings.  
-  1. **Hot keys** - this area contains clickable buttons for plugins.
   1. **Plugin GUIs** - Each Plugin spawns its own GUI window. You can control settings of each Plugin in the GUI window. For details on all plugins see documentation on [Pupil-player]() in the user guide.  
   1. **Seek Bar and Trim Marks** - You can drag the playhead (large circle) to scrub through the video or `space` bar to play/pause. You can use the arrow keys to advance one frame at a time. Drag the small green circles at the end of the seek bar to set trim marks. Trim marks directly inform the section of video/data to export.
+  1. **Hot keys** - this area contains clickable buttons for plugins.
 
 ### Where are Pupil Player exports saved?
 

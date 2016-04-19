@@ -15,14 +15,14 @@ This page serves as quick notes on a workflow with Pupil. For detailed informati
 Click the screenshot above to see a **video walkthrough**. Turn on closed captions `CC` to read annotations in the video. Or, continue reading steps below.
 
 ## Workflow Outline
-* [Pupil Headset](#Pupil-Headset) - Get familiar with the Pupil eye tracking headset and additional parts
+* [Pupil Headset](#pupil-headset) - Get familiar with the Pupil eye tracking headset and additional parts
 * Plug in cameras
-* [Start Pupil Capture](#Start-Pupil-Capture)
-* [Adjust the Pupil headset](#pupil-headset)
+* [Start Pupil Capture & Environment Overview](#start-pupil-capture)
+* [Adjustment the Pupil Headset](#pupil-headset-adjustments)
 * [Check pupil detection](#pupil-detection)
 * [Calibrate](#calibrate)
 * [Record](#record)
-* [Play and visualize recording with Pupil Player](#visualize)
+* [Start Pupil Player & Environment Overview](#start-pupil-player)
 
 ## Pupil Headset
 You should already be wearing the headset, with the headset plugged into your computer via USB. You can attach the clip on the cable to your collar to reduce cable strain and headset movement.
@@ -105,7 +105,7 @@ The `Eye` window displays a real-time video of your eye. You will primarily use 
 1. **Sidebar** - the main GUI for the `World` window is a sidebar. Click the `<|` icons to expand sidebar and sub-menus and  `|||` to collapse. The sidebar is scrollable. Plugins will launch new sub-menus in the sidebar.
 1. **Pupil diameter** - <font color="red">Red</font> circles are visualizations of `pupil min` and `pupil max` diameter. The <font color="#2fff00">Green</font> circle is a visualization of the current apparent pupil diameter. <font color="blue">Blue</font> number in the center is the current apparent pupil diameter in pixels.  
 
-### Pupil headset adjustments
+## Pupil headset adjustments
 Before you calibrate, make sure to properly adjust the headset to get optimal eye detection and world camera FOV.
 
 <table>
@@ -173,8 +173,14 @@ It is **very important** that your eye camera(s) are in focus. You will not achi
   </tr>
 </table>
 
+## Pupil Detection
+After focusing the eye camera, take a look at the Eye window. If the pupil is detected you will see a <font color='red'>red circle</font> around the edge of your pupil and a <font color='red'>red dot</font> at the center of your pupil.
 
-## Eye image mode
+If the algorithm's detection confidence is high, the red circle will be opaque. If confidence diminishes the circle will become more transparent.
+
+Try moving your head around a bit while looking at your eye to see that the pupil is robustly detected in various orientations.
+
+### Eye image mode
 There are three modes that you can select from the `General` menu: Camera Image, Region of Interest (ROI), and Algorithm. Here we will discuss Camera Image and Algorithm view mode.
 
 <table>
@@ -200,13 +206,6 @@ There are three modes that you can select from the `General` menu: Camera Image,
   </tr>
 </table>
 
-
-## Pupil Detection
-After focusing the eye camera, take a look at the Eye window. If the pupil is detected you will see a <font color='red'>red circle</font> around the edge of your pupil and a <font color='red'>red dot</font> at the center of your pupil.
-
-If the algorithm's detection confidence is high, the red circle will be opaque. If confidence diminishes the circle will become more transparent.
-
-Try moving your head around a bit while looking at your eye to see that the pupil is robustly detected in various orientations.
 
 
 ### Pupil detection algorithm settings

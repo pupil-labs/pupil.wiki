@@ -105,13 +105,18 @@ This plugin allows one to manually offset the gaze position. The offset values a
   + `y_offset` - the amount to offset the gaze position vertically
 
 ### Eye Video Overlay
-This plugin can be used to overlay the eye video on top of the world video. Note that the eye video is not recorded by default in Pupil Capture, so if you want to use this plugin, make sure to check `record eye video` in Pupil Capture. This plugin is **unique**, therefore you can only load one instance of this plugin. You can set the following parameters:
+This plugin can be used to overlay the eye video on top of the world video. Note that the eye video is not recorded by default in Pupil Capture, so if you want to use this plugin, make sure to check `record eye video` in Pupil Capture. This plugin is **unique**, therefore you can only load one instance of this plugin.
+
+ You can set the following parameters:
   + `opacity` - the opacity of the overlay eye video image. `1.0` is opaque and `0.0` is transparent.
-  + `mirror image` - you can mirror (flip) the image over the `Y` axis.
+  + `video scale` - use the slider to increase or decrease the size of the eye videos.
+  + `move overlay` - toggle `on` and then click and drag eye video to move around in the player window. Toggle `off` when done moving the video frames.
+  + `show` - show or hide eye video overlays.
+  + `horiz. and vert. flip` - flip eye videos vertically or horizontally
 
-  <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/pupil-player-eyeoverlay.png" width="100%">
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/pupil-player-eyeoverlay.png" width="100%">
 
-An example of the `Eye Video Overlay` plugin used in conjunction with visualization plugins `Scan Path`, `Vis Circle`, and `Vis Polyline`.
+Here is an example of the `Eye Video Overlay` with binocular eye videos.
 
 ###  Fixation Detector - Dispersion Duration
 This plugin detects fixation based on a dispersion threshold in terms of degrees of visual angle. This plugin is **unique**, therefore you can only load one instance of this plugin.

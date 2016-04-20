@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-player/basic_workflow_pupil_player_v07.png" width="100%">
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/player-marker-demo.png" width="100%">
 
 ## About
 Pupil Player is the second tool you will use after Pupil Capture. It is a media and data visualizer at its core. You will use it to look at Pupil Capture recordings. Visualize your data and export it.
@@ -131,7 +131,7 @@ Toggle `Show fixations` to show a visualization of fixations. The blue number is
 ## Offline Surface Tracker
 This plugin is an offline version of the [Surface Tracking](https://github.com/pupil-labs/pupil/wiki/Pupil-capture#surface-tracking) plugin for Pupil Capture. You can use this plugin to detect markers in the recording, define surfaces, edit surfaces, and create and export visualizations of gaze data within the defined surfaces.
 
-<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-player/basic_workflow_pupil_player_v07.png" width="100%">
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/player-marker-demo.png" width="100%">
 
 
 Here is an example workflow for using the `Offline Surface Detector` plugin to generate heatmap visualizations and export surface data reports:

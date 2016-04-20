@@ -158,6 +158,12 @@ Click press the `e` button or click `e` on your keyboard to start the export.
 
 <img src="https://placehold.it/800x600?text=insert-screenshot">
 
+### Exports directory
+All exports are saved within the `exports` sub-directory within your recording directory.
+A new directory will be created within the `exports` directory named with the `start` frame and `end` frame that is specified by the trim marks. 
+
+<img src="https://placehold.it/800x600?text=insert-screenshot-of-rec-dir-with-exports">
+
 
 ### Batch Exporter
 You can use this plugin to apply visualizations to an entire directory (folder) of recordings in one batch. You need to specify the following:

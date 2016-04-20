@@ -130,15 +130,14 @@ This plugin is an offline version of the [Surface Tracking](https://github.com/p
 
 <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-player/basic_workflow_pupil_player_v07.png" width="100%">
 
-Click the image above to link to a demo video for Pupil Player `Offline Marker Detector`.
 
-Here is an example workflow for using the `Offline Marker Detector` plugin to generate heatmap visualizations and export surface data reports:
-  + Load `Offline Marker Detector` plugin - if you already have surfaces defined, the load will take a few seconds because the plugin looks through the entire video and caches the detected surfaces.
+Here is an example workflow for using the `Offline Surface Detector` plugin to generate heatmap visualizations and export surface data reports:
+  + Load `Offline Surface Detector` plugin - if you already have surfaces defined, the load may take a few seconds because the plugin will look through the entire video and cache the detected surfaces.
   + Add surface - if you do not have any defined surfaces, you can click on the `Add surface` button when the markers you want to user are visible or just click the circular `A` button in the left hand side of the screen.
   + Surface name and size - In the `Marker Detector` GUI window, define the surface name and real world size. *Note* - defining size is important as it will affect how heatmaps are rendered.
   + Set trim marks - optional, but if you want to export data for a specific range, then you should set the trim marks.
   + Recalculate gaze distributions - click the `(Re)calculate gaze distributions` button after specifying surface sizes. You should now see heatmaps in the Player window (if gaze positions were within your defined surfaces).
-  + Export gaze and surface data - click the `Export gaze and surface data` button to export surface metric reports. Reports will be saved into your recordings folder.
+  + Export gaze and surface data - click `e` and all surface metrics reports will be exported and saved for your trim section within your `export` folder.
 
 ## Export
 You can export data by pressing `e` on your keyboard or the `e` hot key button in the Pupil Player window. All open plugins that have export capability will export. All exports are separated from your raw data and contained in the `exports` sub-directory. The exports directory lives within your recording directory.

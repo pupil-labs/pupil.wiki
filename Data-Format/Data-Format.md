@@ -3,32 +3,22 @@ Every time you click record in Pupil's capture software, a new recording is star
 * `world.mp4` Video stream of the world view
 * `world_timestamps.npy` 1d array of timestamps for each world video frame.
 * `info.csv` a file with meta data
-* `pupil_positions` python pickled pupil position data. This is used by Pupil Player.
-* additionally a few more files may be saved. More on this later.
+* `pupil_data` python pickled pupil data. This is used by Pupil Player.
+* Other files - depending on your hardware setup and plugins loaded in Pupil Capture, additional files are saved in your recording directory. More on this later.
 
 These files are stored in a newly created folder inside `your_pupil_recordings_dir/your_recording_name/ XXX` where `XXX` is an incrementing number. It will never overwrite previous recordings!
 
-## Open a recording in Pupil Player:
-Just drag the `XXX` folder onto the Pupil Player App icon to open! This will open your recording in Pupil Player.
+If you want to view the data, export videos, export raw data as `.csv` (and more) you can use [[Pupil Player]].
 
-This is how you do the same thing in Terminal:
-
-    pupil_player 'path_to_the_XXX_dir'
-
-If you are running from source if would be like this:
-    
-    cd pupil_src/player
-    python main.py 'path_to_the_XXX_dir'
-   
-## The Pupil Recording Data Format
-The data format for Pupil recordings is 100% open:
+## Pupil - Data Format
+The data format for Pupil recordings is 100% open. Sub-headings below provide details of each file and its data format.
 
 ### World Video Stream
 When using the setting `more CPU smaller file`:
-A mpeg4 compressed video stream of the world view in a .mp4 container. The video is compressed using ffmpeg's default settings. It gives a good balance between image quality and files size. The frame rate of this file is set to your capture frame rate. 
+A `mpeg4` compressed video stream of the world view in a `.mp4` container. The video is compressed using ffmpeg's default settings. It gives a good balance between image quality and files size. The frame rate of this file is set to your capture frame rate.
 
 When using the setting `less CPU bigger file`:
-A raw mjpeg stream from the world camera world view in a .mp4 container. The video is compressed by the camera itself. While the size is considerably bigger than above this will allow ultra low CPU recording. It plays with recent version of ffmpeg and vlc. The frame rate of this file is set to your capture frame rate. 
+A raw `mjpeg` stream from the world camera world view in a `.mp4` container. The video is compressed by the camera itself. While the file size is considerably larger than above, this will allow ultra low CPU while recording. It plays with recent version of ffmpeg and vlc player. The frame rate of this file is set to your capture frame rate.
 
 OpenCV has a capture module that can be used to extract still frames from the video:
 ```python
@@ -39,35 +29,42 @@ status, img2 = capture.read() # second frame...
 ```
 
 ### Coordinate Systems
-We use a normalized coordinate system with the origin `0,0` at the bottom left and `1,1` at the top right. 
+We use a normalized coordinate system with the origin `0,0` at the bottom left and `1,1` at the top right.
 
 * Normalized Space
 
-Origin `0,0` at the bottom left and `1,1` at the top right. This is the OpenGL convention and what we find to be an intuitive representation. This is the coordinate system we use most in Pupil. Vectors in this coordinate system are specified by a norm prefix or suffix in their variable name.
+  Origin `0,0` at the bottom left and `1,1` at the top right. This is the OpenGL convention and what we find to be an intuitive representation. This is the coordinate system we use most in Pupil. Vectors in this coordinate system are specified by a `norm` prefix or suffix in their variable name.
 
 * Image Coordinate System
 
-In some rare cases we use the image coordinate system. This is mainly for pixel access of the image arrays. Here one unit is a pixel and the origin is the top left and the bottom right is the maximum x,y.
-
+  In some rare cases we use the image coordinate system. This is mainly for pixel access of the image arrays. Here one unit is a pixel and the origin is the top left and the bottom right is the maximum x,y.
 
 ### Timestamps
-All data has timestamps that place them temporally. The timestamp is derived from CLOCK_MONOTONIC on Linux and MacOS.  This number is the time in seconds (floating point) since the epoch. Using this information together with the World Video timestamps we can correlate both data streams. The epoch is adjusted by pupil-sync to synchronize across processes and devices.
+All data has timestamps that place them temporally. The timestamp is derived from `CLOCK_MONOTONIC` on Linux and MacOS. This number is the time in seconds (floating point) since the epoch.
 
+The epoch is adjusted by `pupil sync` plugin to synchronize across processes and devices.
+
+Timestamps are recorded for each sensor separately. Eye and World cameras may be capturing at very different rates (e.g. 120hz eye camera and 30hz world camera), and correlation of eye and world (and other sensors) can be done after the fact by using the timestamps. For more information on this see <a name="synchronization">Synchronization</a> below.  
+
+### Pupil Data
+We store the **gaze positions**, **pupil positions**, and additional information within the `pupil_data` file. The `pupil_data` file is a pickled Python file.
 
 ### Pupil Positions
-Coordinates of the pupil center in the eye video are called the **pupil position**, that has x,y coordinates normalized as described in the coordinate system above. 
+Coordinates of the pupil center in the eye video are called the **pupil position**, that has x,y coordinates normalized as described in the coordinate system above. This is stored within a dictionary structure within the `pupil_data` file.
 
-### Gaze Positions 
-The **pupil position** get mapped into the world space and thus becomes the **gaze position**.  This is the current center of the subject visual attention -- or what you're looking at in the world. We store the **gaze positions** along with additional information in a dictionary structure in `pupil-data`.
+### Gaze Positions
+The **pupil position** get mapped into the world space and thus becomes the **gaze position**.  This is the current center of the subject visual attention -- or what you're looking at in the world. This is stored within a dictionary structure within the `pupil_data` file. 
 
 # Looking at the data
 
 ## Pupil Player
-Head over to Pupil Player to play Pupil recordings and export them is various formats. 
+Head over to [[Pupil Player]] to playback Pupil recordings, add visualizations, and export in various formats.
 
 ### Access to raw data
-Use 'Raw Data Exporter' to get .csv files that contain all the data we capture. During export a file explaining all field is created as well. Below a list of the data exported using v0.7.4 of Pupil Player with a recording made from Pupil Capture v0.7.4.
+Use the 'Raw Data Exporter' plugin to export `.csv` files that contain all the data captured with Pupil Capture.
 
+An informational file that explains all fields in the `.csv` will be exported with the `.csv` file for documentation.
+Below is a list of the data exported using `v0.7.4` of Pupil Player with a recording made from Pupil Capture `v0.7.4`.
 
 #### pupil_positions.csv
 
@@ -79,7 +76,7 @@ Use 'Raw Data Exporter' to get .csv files that contain all the data we capture. 
 * `norm_pos_y` - y position in the eye image frame in normalized coordinates
 * `diameter` - diameter of the pupil in image pixels as observed in the eye image frame (is not corrected for perspective)
 * `method` - string that indicates what detector was used to detect the pupil
- 
+
 optional fields depending on detector below:
 in 2d the pupil appears as an ellipse available in `3d c++` and `2d c++` detector:
 
@@ -130,8 +127,8 @@ data made available by the `3d c++` detector:
 You can read and inspect `pupil_data` with a couple lines of python code. TODO.
 
 
-## Synchronisation
-The Pupil capture software runs multiple processes. The world video feed and the eye video feed run and record at the frame rates set by their capture devices (cameras). This allows us to be more flexible. Instead of locking everything into one frame rate, we can capture every feed at specifically set rates. But this also means that we sometimes record world video frames with multiple gaze positions (higher eye-frame rate) or without any (no pupil detected or lower eye frame rate).
+## Synchronization
+Pupil Capture software runs multiple processes. The world video feed and the eye video feeds run and record at the frame rates set by their capture devices (cameras). This allows us to be more flexible. Instead of locking everything into one frame rate, we can capture every feed at specifically set rates. But, this also means that we sometimes record world video frames with multiple gaze positions (higher eye-frame rate) or without any (no pupil detected or lower eye frame rate).
 
 In `player_methods.py` you can find a function that takes timestamped data and correlates it with  timestamps form a different source.
 

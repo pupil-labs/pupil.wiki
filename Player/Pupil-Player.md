@@ -125,6 +125,9 @@ This plugin detects fixation based on a dispersion threshold in terms of degrees
 <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/player-fixation.png" width="100%">
 </p>
 
+Toggle `Show fixations` to show a visualization of fixations. The blue number is the number of the fixation (0 being the first fixation). You can export fixation reports for your current trim section by pressing `e` on your keyboard or the `e` hot key button in the left hand side of the window.  
+
+
 ## Offline Surface Tracker
 This plugin is an offline version of the [Surface Tracking](https://github.com/pupil-labs/pupil/wiki/Pupil-capture#surface-tracking) plugin for Pupil Capture. You can use this plugin to detect markers in the recording, define surfaces, edit surfaces, and create and export visualizations of gaze data within the defined surfaces.
 

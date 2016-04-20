@@ -143,14 +143,16 @@ Here is an example workflow for using the `Offline Surface Detector` plugin to g
   + Export gaze and surface data - click `e` and all surface metrics reports will be exported and saved for your trim section within your `export` folder.
 
 ## Export
-You can export data by pressing `e` on your keyboard or the `e` hot key button in the Pupil Player window. All open plugins that have export capability will export. All exports are separated from your raw data and contained in the `exports` sub-directory. The exports directory lives within your recording directory.
+You can export data and videos by pressing `e` on your keyboard or the `e` hot key button in the Pupil Player window.
+
+All open plugins that have export capability will export when you press `e`. All exports are separated from your raw data and contained in the `exports` sub-directory. The exports directory lives within your recording directory.
 
 ### Video Export Launcher
 To export a video, load the `Export Video` plugin. You can select the frame range to export by setting trim marks in the seek bar or directly in the plugin GUI.
 
 You can specify the name of the export in the GUI. Click press the `e` button or click `e` on your keyboard to start the export.
 
-The exporter will run in the background and you can see the progress bar of the export in the GUI. While exporting you can continue working with the video.
+The exporter will run in the background and you can see the progress bar of the export in the GUI. While exporting you can continue working with Pupil Player and even launch new exports.
 
 <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/pupil-player-export.png" width="100%">  
 

@@ -3,39 +3,42 @@
 ## About
 Pupil Player is the second tool you will use after Pupil Capture. It is a media and data visualizer at its core. You will use it to look at Pupil Capture recordings. Visualize your data and export it.
 
-Features like [marker tracking](https://github.com/pupil-labs/pupil/wiki/Pupil-capture#marker-tracking) found in Pupil Capture are also available in Pupil Player, so that you can do after-the-fact surface tracking and analysis.
+Features like [surface tracking](https://github.com/pupil-labs/pupil/wiki/Pupil-capture#marker-tracking) found in Pupil Capture are also available in Pupil Player.
 
 ## Starting Pupil Player
-If you use the bundle (as know as "downloaded ready-to-go app" or "stand alone application") just drag the recording directory (the triple digit one) onto the Player icon.
+Drag the recording directory (the triple digit one) directly onto the app icon **or** launch the application and drag + drop the recording directory into Pupil Player window.
 
 <p align="center">
     <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/icon/pupil-player-pointer.png" width="15%">
 </p>
 
-Check out [**this video**](http://youtu.be/qkqoo2oZyqI) for a demonstration of how to start the Pupil Player bundle.
-
-If you run from source do:
+Running from source?
 ```shell
 cd "path_to_pupil_dir/pupil_src/player"
 python main.py "path/to/recording_directory"
 ```
 
 ### Workflow
-Pupil Player is similar to a video player. You can load plugins to build visualizations. Here is an example workflow:
-  + Start Pupil Player - drag the recording folder onto the app or follow instructions above if running from source
-  + Load plugins - for example `Vis Circle`
-  + See your visualization - press the play button to check out the visualization
-  + Set trim marks - you can drag the small circles on the ends of the timeline to set where the export will start and stop (you can also set trim marks in the `Export Launcher` plugin).
-  + Export - Load the `Export Launcher` plugin and click `new export` -- this will enable you to save out videos. It will run in the background and export your video with the current visualization settings. (Please make sure that your exports have a good filename.)
+Pupil Player is similar to a video player. You can playback recordings and can load plugins to build visualizations.
 
-**Note** -- Pupil Player will **never** remove or overwrite any of your data gathered during capture.
+Here is an example workflow:
+  + Start Pupil Player
+  + Load a Plugins - From the `Settings` GUI menu load the `Vis Circle` plugin.
+  + Playback - press the play button or `space` bar on your keyboard to view the video playback with visualization overlay, or drag the playhead in the seek bar to scrub through the dataset.
+  + Set trim marks - you can drag the small circles on the ends of the seek bar. This will set the start and end frame for the exporter.
+  + Export Video & Raw Data - Load the `Video Export Launcher` plugin and the `Raw Data Exporter` plugin. Press `e` on your keyboard or the `e` button in the left hand side of the window to start the export.
+  + Check out exported data in the `exports` directory within your recording directory
+
+**Note** -- Pupil Player will **never** remove or overwrite any of your raw data gathered during capture. All exports are isolated within a sub-directory named `exports`.
 
 ## Plugin Overview
-Pupil Player uses the same Plugin framework found in Pupil Capture to add functionality. We implement all visualizations, marker tracking, and the exporter using this structure. Very little work (often no work) needs to be done to make a Capture Plugin work for the Pupil Player and vice versa.
+Pupil Player uses the same Plugin framework found in Pupil Capture to add functionality.
+
+We implement all visualizations, marker tracking, and the exporter using this structure. Very little work (often no work) needs to be done to make a Capture Plugin work for the Pupil Player and vice versa.
 
 There are two general types of plugins:
   + **Unique** - You can only launch one instance of this plugin.
-  + **Not unique** - You can launch multiple instances of this type of plugin. For example, you can load one `Vis Circle` plugin to render the gaze position with a translucent green circle, and another `Vis Circle` plugin to render the gaze circle with a green stroke of 3 pixels thickness. You can think of these types of plugins as "additive."
+  + **Not unique** - You can launch multiple instances of this type of plugin. For example, you can load one `Vis Circle` plugin to render the gaze position with a translucent green circle, and another `Vis Circle` plugin to render the gaze circle with a green stroke of 3 pixels thickness. You can think of these types of plugins as *additive*.
 
 In the following sections we provide a summary of plugins currently available and in Pupil Player.
 
@@ -43,28 +46,32 @@ In the following sections we provide a summary of plugins currently available an
 For the sake of clarity, we will call plugins with the `Vis` prefix **visualization** plugins. These plugins are simple plugins, are mostly additive ( or *not unique*), and directly operate on the gaze positions to produce visualizations. Other plugins like `Offline Marker Detector` also produces visualizations, but will be discussed elsewhere due to the extent of its features.    
 
 ### Vis Circle
-Visualize the gaze positions with a circle for each gaze position. This plugin is **not unique**, therefore you can add multiple instances of the plugin to build your visualization. You can set the following parameters:
+Visualize the gaze positions with a circle for each gaze position. This plugin is **not unique**, therefore you can add multiple instances of the plugin to build your visualization.
+
+You can set the following parameters:
+
   + `radius` - the radius of the circle around the gaze point.
   + `stroke width` - the thickness or width of the stoke in pixels.  
   + `fill` - toggle on for a circle with solid fill. Toggle off for a circle with only stroke.
   + `color` - define the `red`, `green`, `blue` values for color. `Alpha` defines the opacity of the stroke and fill.  
 
-  <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/pupil-player-vizcircle.png" width="100%">
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/pupil-player-vizcircle.png" width="100%">
 
 
-This image is an example of how you could use two instances of the `Vis Circle` Plugin. The first instance renders the gaze position as an opaque green circle with a radius of 40 pixels. The second instance renders the gaze position as a stroked red circle, with stroke width of 5 pixels and a radius of 40 pixels.
+Here we show an example of how you could use **2** instances of the `Vis Circle` Plugin. The first instance renders the gaze position as a filled yellow circle. The second instance renders the same gaze position as an orange stroke circle.
 
 ### Vis Cross
 Visualize the gaze positions with a cross for each gaze position. This plugin is **not unique**, therefore you can add multiple instances of the plugin to build your visualization. You can set the following parameters:
+
   + `inner offset length` - the distance in pixels to offset the interior cross endpoints from the gaze position. A value of `0` will make the crosshairs intersect the gaze position.  
   + `outer length` - The length of the cross lines in pixels from the gaze position. Note - equal values of `inner offset length` and `outer length` will result in a cross with no length, and therefore not rendered.
   + `stroke width` - the thickness or width of the stoke in pixels.  
   + `color` - define the `red`, `green`, `blue` values for color.
 
 
-  <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/pupil-player-vizcross.png" width="100%">
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/pupil-player-vizcross.png" width="100%">
 
-This image is an example of how you could use two instances of the `Vis Cross` Plugin. The first instance renders the gaze position as a red cross with that extends to the boundaries of the screen. The second instance renders the gaze position as a green cross, with a heavier stroke weight.
+Here we show an example of how you could use **2** instances of the `Vis Cross` Plugin. The first instance renders the gaze position as a red cross with that extends to the boundaries of the screen. The second instance renders the gaze position as a green cross, with a heavier stroke weight.
 
 ### Scan Path
 This plugin enables past gaze positions to stay visible for the duration of time specified by the user. This plugin is **unique**, therefore you can only load one instance of this plugin.
@@ -73,27 +80,24 @@ On its own, `Scan Path` does not render anything to the screen. It is designed t
 
 <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/pupil-player-scanpath.png" width="100%">
 
-An example showing `Scan Path` of 1 second duration with `Vis Circle`. Each green circle is a gaze position within the last 1 second of the recording.
+Here we show an example of `Scan Path` set with `0.4` seconds duration used with `Vis Circle`. Each green circle is a gaze position within the last `0.4` seconds of the recording.
 
 ### Vis Polyline
 Visualize the gaze positions with a polyline for each gaze position. This plugin is **not unique**, therefore you can add multiple instances of the plugin to build your visualization. You can set the following parameters:
   + `line thickness` - the thickness or width of the polyline stroke in pixels.  
   + `color` - define the `red`, `green`, `blue` values for color.
 
-  <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/pupil-player-vizpoly.png" width="100%">
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/pupil-player-vizpoly.png" width="100%">
 
-An example showing `Vis Polyline` used with `Vis Circle` and `Scan Path`. The polyline enables one to understand the sequence of the gaze positions over the duration specified in `Scan Path`.
+An example showing `Vis Polyline` used with `Vis Circle` and `Scan Path`. The polyline enables one to visualize the sequence of the gaze positions over the duration specified by `Scan Path`.
 
 ### Vis Light Points
 Visualize the gaze positions as a point of light for each gaze position. The `falloff` of the light from the gaze position is specified by the user. This plugin is **not unique**, therefore you can add multiple instances of the plugin to build your visualization. You can set the following parameters:
   + `falloff` - The distance (in pixels) at which the light begins to fall off (fade to black). A very low number will result in a very dark visualization with tiny white light points. A very large number will result in a visualization of the world view with little or no emphasis of the gaze positions.  
 
-  <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/pupil-player-vizlightpoints.png" width="100%">
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/pupil-player-vizlightpoints.png" width="100%">
 
-An example showing `Vis Light Points` with a falloff of 64.
-
-###  Filter Fixations
-A simple filter that removes gaze positions that are greater than a specified distance away from the the previous gaze position. This plugin is **unique**, therefore you can only load one instance of this plugin. `Filter Fixations` depends on `Scan Path`. You will see a warning if `Scan Path` is not loaded.    
+Here is an example demonstrating `Vis Light Points` with a falloff of 73.
 
 ### Manual Gaze Correction
 This plugin allows one to manually offset the gaze position. The offset values are between `-1` and `1`. This plugin is **unique**, therefore you can only load one instance of this plugin. You can set the following parameters:
@@ -101,16 +105,26 @@ This plugin allows one to manually offset the gaze position. The offset values a
   + `y_offset` - the amount to offset the gaze position vertically
 
 ### Eye Video Overlay
-This plugin can be used to overlay the eye video on top of the world video. Note that the eye video is not recorded by default in Pupil Capture, so if you want to use this plugin, make sure to check `record eye video` in Pupil Capture. This plugin is **unique**, therefore you can only load one instance of this plugin. You can set the following parameters:
+This plugin can be used to overlay the eye video on top of the world video. Note that the eye video is not recorded by default in Pupil Capture, so if you want to use this plugin, make sure to check `record eye video` in Pupil Capture. This plugin is **unique**, therefore you can only load one instance of this plugin.
+
+ You can set the following parameters:
   + `opacity` - the opacity of the overlay eye video image. `1.0` is opaque and `0.0` is transparent.
-  + `mirror image` - you can mirror (flip) the image over the `Y` axis.
+  + `video scale` - use the slider to increase or decrease the size of the eye videos.
+  + `move overlay` - toggle `on` and then click and drag eye video to move around in the player window. Toggle `off` when done moving the video frames.
+  + `show` - show or hide eye video overlays.
+  + `horiz. and vert. flip` - flip eye videos vertically or horizontally
 
-  <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/pupil-player-eyeoverlay.png" width="100%">
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/pupil-player-eyeoverlay.png" width="100%">
 
-An example of the `Eye Video Overlay` plugin used in conjunction with visualization plugins `Scan Path`, `Vis Circle`, and `Vis Polyline`.
+Here is an example of the `Eye Video Overlay` with binocular eye videos.
 
-## Offline Marker Detector
-This plugin is an offline version of the [Marker Tracking](https://github.com/pupil-labs/pupil/wiki/Pupil-capture#marker-tracking) plugin for Pupil Capture. You can use this plugin to detect markers in the recording, define surfaces, edit surfaces, and create and export visualizations of gaze data within the defined surfaces.
+###  Fixation Detector - Dispersion Duration
+This plugin detects fixation based on a dispersion threshold in terms of degrees of visual angle. This plugin is **unique**, therefore you can only load one instance of this plugin.
+
+<img src="https://placehold.it/800x600?text=insert-screenshot">
+
+## Offline Surface Tracker
+This plugin is an offline version of the [Surface Tracking](https://github.com/pupil-labs/pupil/wiki/Pupil-capture#surface-tracking) plugin for Pupil Capture. You can use this plugin to detect markers in the recording, define surfaces, edit surfaces, and create and export visualizations of gaze data within the defined surfaces.
 
 <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-player/basic_workflow_pupil_player_v07.png" width="100%">
 
@@ -124,13 +138,32 @@ Here is an example workflow for using the `Offline Marker Detector` plugin to ge
   + Recalculate gaze distributions - click the `(Re)calculate gaze distributions` button after specifying surface sizes. You should now see heatmaps in the Player window (if gaze positions were within your defined surfaces).
   + Export gaze and surface data - click the `Export gaze and surface data` button to export surface metric reports. Reports will be saved into your recordings folder.
 
-## Export Video with Visualizations
-You can export video with visualizations with the `Export Launcher` plugin or apply visualizations to a whole directory (folder) of recordings using the `Batch Exporter`. By default the first visualization will be named `world_viz`. *Note* - Pupil Player will not overwrite your visualizations.  
+## Export
+You can export data by pressing `e` on your keyboard or the `e` hot key button in the Pupil Player window. All open plugins that have export capability will export. All exports are separated from your raw data and contained in the `exports` sub-directory. The exports directory lives within your recording directory.
 
-### Export Launcher
-To export a video, load the `Export Launcher` plugin. You can select the segment of the video you want to export by setting trim marks in the timeline slider or directly in the plugin GUI. You can specify the name of the export in the GUI. Click `new export` to start the export. The exporter will run in the background and you can see the progress bar of the export in the GUI. While exporting you can continue working with the video.
+### Video Export Launcher
+To export a video, load the `Export Video` plugin. You can select the frame range to export by setting trim marks in the seek bar or directly in the plugin GUI.
 
-<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/pupil-player-export.png" width="100%">
+You can specify the name of the export in the GUI. Click press the `e` button or click `e` on your keyboard to start the export.
+
+The exporter will run in the background and you can see the progress bar of the export in the GUI. While exporting you can continue working with the video.
+
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/pupil-player-export.png" width="100%">  
+
+
+### Raw Data Exporter
+To export `.csv` files of your data, load the `Raw Data Exporter` plugin. You can select the frame range to export by setting trim marks in the seek bar or directly in the plugin GUI.
+
+Click press the `e` button or click `e` on your keyboard to start the export.
+
+<img src="https://placehold.it/800x600?text=insert-screenshot">
+
+### Exports directory
+All exports are saved within the `exports` sub-directory within your recording directory.
+A new directory will be created within the `exports` directory named with the `start` frame and `end` frame that is specified by the trim marks. 
+
+<img src="https://placehold.it/800x600?text=insert-screenshot-of-rec-dir-with-exports">
+
 
 ### Batch Exporter
 You can use this plugin to apply visualizations to an entire directory (folder) of recordings in one batch. You need to specify the following:

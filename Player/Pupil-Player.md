@@ -23,7 +23,7 @@ Pupil Player is similar to a video player. You can playback recordings and can l
 
 Here is an example workflow:
   + Start Pupil Player
-  + Load a Plugins - From the `Settings` GUI menu load the `Vis Circle` plugin.
+  + Opening a Plugin - From the `Settings` GUI menu load the `Vis Circle` plugin.
   + Playback - press the play button or `space` bar on your keyboard to view the video playback with visualization overlay, or drag the playhead in the seek bar to scrub through the dataset.
   + Set trim marks - you can drag the small circles on the ends of the seek bar. This will set the start and end frame for the exporter.
   + Export Video & Raw Data - Load the `Video Export Launcher` plugin and the `Raw Data Exporter` plugin. Press `e` on your keyboard or the `e` button in the left hand side of the window to start the export.

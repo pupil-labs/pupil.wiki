@@ -121,7 +121,9 @@ Here is an example of the `Eye Video Overlay` with binocular eye videos.
 ###  Fixation Detector - Dispersion Duration
 This plugin detects fixation based on a dispersion threshold in terms of degrees of visual angle. This plugin is **unique**, therefore you can only load one instance of this plugin.
 
-<img src="https://placehold.it/800x600?text=insert-screenshot">
+<p align="center">
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/player-fixation.png" width="100%">
+</p>
 
 ## Offline Surface Tracker
 This plugin is an offline version of the [Surface Tracking](https://github.com/pupil-labs/pupil/wiki/Pupil-capture#surface-tracking) plugin for Pupil Capture. You can use this plugin to detect markers in the recording, define surfaces, edit surfaces, and create and export visualizations of gaze data within the defined surfaces.
@@ -156,14 +158,17 @@ To export `.csv` files of your data, load the `Raw Data Exporter` plugin. You ca
 
 Click press the `e` button or click `e` on your keyboard to start the export.
 
-<img src="https://placehold.it/800x600?text=insert-screenshot">
+<p align="center">
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/player-rawexport.png" width="100%">
+</p>
 
 ### Exports directory
 All exports are saved within the `exports` sub-directory within your recording directory.
-A new directory will be created within the `exports` directory named with the `start` frame and `end` frame that is specified by the trim marks. 
+A new directory will be created within the `exports` directory named with the `start` frame and `end` frame that is specified by the trim marks.
 
-<img src="https://placehold.it/800x600?text=insert-screenshot-of-rec-dir-with-exports">
-
+<p align="center">
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-player/recording-directory/recording_folder_exports_v07.png" width="100%">
+</p>
 
 ### Batch Exporter
 You can use this plugin to apply visualizations to an entire directory (folder) of recordings in one batch. You need to specify the following:

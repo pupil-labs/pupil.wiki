@@ -117,7 +117,7 @@ If you open up a session folder you will see a collection of video(s) and data f
 
 <p align="center">
   <a href="https://www.youtube.com/watch?v=2a6awbn9Cao" target="_blank">
-    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/capture/pupil-sync.PNG" width="100%">
+    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/capture/pupil-sync-2.PNG" width="100%">
   </a>
 </p>
 

@@ -118,34 +118,19 @@ This plugin can be used to overlay the eye video on top of the world video. Note
 
 Here is an example of the `Eye Video Overlay` with binocular eye videos.
 
-###  Fixation Detector - Dispersion Duration
-This plugin detects fixation based on a dispersion threshold in terms of degrees of visual angle. This plugin is **unique**, therefore you can only load one instance of this plugin.
-
-<p align="center">
-<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/player-fixation.png" width="100%">
-</p>
-
-Toggle `Show fixations` to show a visualization of fixations. The blue number is the number of the fixation (0 being the first fixation). You can export fixation reports for your current trim section by pressing `e` on your keyboard or the `e` hot key button in the left hand side of the window.  
-
-
-## Offline Surface Tracker
-This plugin is an offline version of the [Surface Tracking](https://github.com/pupil-labs/pupil/wiki/Pupil-capture#surface-tracking) plugin for Pupil Capture. You can use this plugin to detect markers in the recording, define surfaces, edit surfaces, and create and export visualizations of gaze data within the defined surfaces.
-
-<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/player-marker-demo.png" width="100%">
-
-
-Here is an example workflow for using the `Offline Surface Detector` plugin to generate heatmap visualizations and export surface data reports:
-  + Load `Offline Surface Detector` plugin - if you already have surfaces defined, the load may take a few seconds because the plugin will look through the entire video and cache the detected surfaces.
-  + Add surface - if you do not have any defined surfaces, you can click on the `Add surface` button when the markers you want to user are visible or just click the circular `A` button in the left hand side of the screen.
-  + Surface name and size - In the `Marker Detector` GUI window, define the surface name and real world size. *Note* - defining size is important as it will affect how heatmaps are rendered.
-  + Set trim marks - optional, but if you want to export data for a specific range, then you should set the trim marks.
-  + Recalculate gaze distributions - click the `(Re)calculate gaze distributions` button after specifying surface sizes. You should now see heatmaps in the Player window (if gaze positions were within your defined surfaces).
-  + Export gaze and surface data - click `e` and all surface metrics reports will be exported and saved for your trim section within your `export` folder.
-
 ## Export
 You can export data and videos by pressing `e` on your keyboard or the `e` hot key button in the Pupil Player window.
 
 All open plugins that have export capability will export when you press `e`. All exports are separated from your raw data and contained in the `exports` sub-directory. The exports directory lives within your recording directory.
+
+### Exports directory
+All exports are saved within the `exports` sub-directory within your recording directory.
+A new directory will be created within the `exports` directory named with the `start` frame and `end` frame that is specified by the trim marks.
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-player/recording-directory/recording_folder_exports_v07.png" width="100%">
+</p>
+
 
 ### Video Export Launcher
 To export a video, load the `Export Video` plugin. You can select the frame range to export by setting trim marks in the seek bar or directly in the plugin GUI.
@@ -166,13 +151,28 @@ Click press the `e` button or click `e` on your keyboard to start the export.
 <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/player-rawexport.png" width="100%">
 </p>
 
-### Exports directory
-All exports are saved within the `exports` sub-directory within your recording directory.
-A new directory will be created within the `exports` directory named with the `start` frame and `end` frame that is specified by the trim marks.
+### Offline Surface Tracker
+This plugin is an offline version of the [Surface Tracking](https://github.com/pupil-labs/pupil/wiki/Pupil-capture#surface-tracking) plugin for Pupil Capture. You can use this plugin to detect markers in the recording, define surfaces, edit surfaces, and create and export visualizations of gaze data within the defined surfaces.
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-player/recording-directory/recording_folder_exports_v07.png" width="100%">
-</p>
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/player-marker-demo.png" width="100%">
+
+
+Here is an example workflow for using the `Offline Surface Detector` plugin to generate heatmap visualizations and export surface data reports:
+  + Load `Offline Surface Detector` plugin - if you already have surfaces defined, the load may take a few seconds because the plugin will look through the entire video and cache the detected surfaces.
+  + Add surface - if you do not have any defined surfaces, you can click on the `Add surface` button when the markers you want to user are visible or just click the circular `A` button in the left hand side of the screen.
+  + Surface name and size - In the `Marker Detector` GUI window, define the surface name and real world size. *Note* - defining size is important as it will affect how heatmaps are rendered.
+  + Set trim marks - optional, but if you want to export data for a specific range, then you should set the trim marks.
+  + Recalculate gaze distributions - click the `(Re)calculate gaze distributions` button after specifying surface sizes. You should now see heatmaps in the Player window (if gaze positions were within your defined surfaces).
+  + Export gaze and surface data - click `e` and all surface metrics reports will be exported and saved for your trim section within your `export` folder.
+
+###  Fixation Detector - Dispersion Duration
+  This plugin detects fixation based on a dispersion threshold in terms of degrees of visual angle. This plugin is **unique**, therefore you can only load one instance of this plugin.
+
+  <p align="center">
+  <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/player-fixation.png" width="100%">
+  </p>
+
+  Toggle `Show fixations` to show a visualization of fixations. The blue number is the number of the fixation (0 being the first fixation). You can export fixation reports for your current trim section by pressing `e` on your keyboard or the `e` hot key button in the left hand side of the window.
 
 ### Batch Exporter
 You can use this plugin to apply visualizations to an entire directory (folder) of recordings in one batch. You need to specify the following:

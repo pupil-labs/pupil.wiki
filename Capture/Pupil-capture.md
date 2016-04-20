@@ -83,7 +83,7 @@ This method is for special situations and far distances. Usually not required.
 1. Repeat until you have covered the subjects field of view (generally about 9 points should suffice)
 1. Press `c` on your keyboard or click the `C` button in the left hand side of the world window to stop calibration.
 
-## Calibration Results
+<!--- ## Calibration Results
 Loading the `Show Calibration` plugin from the `General` sub-menu will show an evaluation of the calibration quality. In a "good" calibration, the `Number of used samples` should be more than `180` and the `fraction of used data points` should be more that `0.75`.
 
 <div align="center">
@@ -91,6 +91,7 @@ Loading the `Show Calibration` plugin from the `General` sub-menu will show an e
 </div>
 
 The green outline show the calibrated area. Orange shows the sampled data points. Red shows outliers. Usually large outliers are blinks, other large outliers can often be attributed to subject error (not looking at the marker). Open image in another tab to see it at full resolution.
+--->
 
 ## Notes on calibration accuracy
 Using screen based 9 point calibration method, you should easily be able to archive tracking accuracy within the physiological limits (1-2 visual degrees).
@@ -113,6 +114,13 @@ If you open up a session folder you will see a collection of video(s) and data f
 
 ## Pupil Sync
 `pupil_sync` can help you to collect data from different devices and control an experiment with multiple actors (data generators and sensors) or use more than one Pupil device simultaneously:
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=2a6awbn9Cao" target="_blank">
+    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/capture/pupil-sync.PNG" width="100%">
+  </a>
+</p>
+
 
 * Load the `Pupil Sync` plugin from the `General` sub-menu in the GUI.
 * Once the plugin is active it will show all other local network pupil sync nodes in the GUI

@@ -103,8 +103,8 @@ Let's take a closer look at the `General` sub-menu.
 </div>
 
   1. **Detection and mapping mode** - you can select `2d` or `3d` detection and mapping mode. Read more about the differences here.
-  1. **Detect eye0** and **Detect eye1** - these toggle buttons will launch eye processes in a new `Eye` window. If you have **2** eye cameras connected you can toggle both `eye0` and `eye1` to the on state. If you only have **1** eye camera, you will only be able to work with `eye0`. Your selection will be saved for the next time that you open `Pupil Capture`.
-  1. **Open plugin** - select a plugin from the drop down list. Plugins will add a new sub-menu to the GUI and (optionally) a hot key. Read more about Pupil Capture plugins [here](https://github.com/pupil-labs/pupil/wiki/Plugin-Guide).
+  1. **Detect eye0** and **Detect eye1** - these toggled buttons launch eye processes (unless already running) in a new `Eye` window. If you have two eye cameras connected, you can toggle both `eye0` and `eye1` to the on state. If you only have one eye camera, the `eye0` process will display the camera feed and the `eye1` process will display a fake camera screen. Your selection will be saved for the next time `Pupil Capture` is opened.
+  1. **Open plugin** - select a plugin from the drop down list. A plugin sub-menu will be added to the GUI with (optional) hot key. Read more about Pupil Capture plugins [here](https://github.com/pupil-labs/pupil/wiki/Plugin-Guide).
 
 
 ### Eye Window

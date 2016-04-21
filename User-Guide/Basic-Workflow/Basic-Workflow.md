@@ -178,7 +178,7 @@ It is **very important** that your eye camera(s) are in focus. You will not achi
 
   <tr>
     <td valign="top">
-      <small>*Very important** - make sure the eye camera is in focus. If you can see details of your iris, then the focus is most likely good.</small>
+      <small><b>Very important</b> - make sure the eye camera is in focus. If you can see details of your iris, then the focus is most likely good.</small>
     </td>
     <td valign="top">
       <small>Set the focus for the distance at which you will be calibrating.</small>
@@ -232,7 +232,7 @@ Switch to `Algorithm` mode so that you can see a visualization of the pupil algo
   </tr>
 </table>
 
-* In the 'General' menu in the sidebar, switch the `Mode` to 'Algorithm`
+* In the `General` menu in the sidebar, switch the `Mode` to 'Algorithm`
   * Scroll down to the `Pupil Detector 2D` submenu
   * Adjust `Pupil min` and `Pupil max` sliders.
   * Red circles in the bottom left visualize `Pupil min` and `Pupil max` values.

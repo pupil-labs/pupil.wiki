@@ -44,7 +44,7 @@ You should already be wearing the headset, with the headset plugged into your co
   <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/headset/pupil-headset.png" width="80%">
 </div>
 
-Below is a drawing of a Pupil headset with high speed world camera and 120hz binocular eye cameras. Depending on your configuration, your headset might look different, but working principles are the same.    
+Above is a drawing of a Pupil headset with high speed world camera and 120hz binocular eye cameras. Depending on your configuration, your headset might look different, but working principles are the same.    
 
 ### Additional parts
 Depending on your configuration, some additional parts may be included with your Pupil headset.
@@ -60,7 +60,7 @@ Depending on your configuration, some additional parts may be included with your
 </tr>
 <tr>
   <td valign="top">
-    <small>Use the focus tool to twist the lens of the eye camera nad adjust the focal depth.</small>
+    <small>Use the focus tool to twist the lens of the eye camera and adjust the focal depth.</small>
   </td>
   <td valign="top">
     <small>All Pupil headsets come with 2 sets of nose pads. You can swap the nose pads to customize the fit.</small>
@@ -94,7 +94,7 @@ Let's get familiar with the `World` window.
   1. **Graphs** - this area contains performance graphs. You can monitor `CPU` and `FPS` as well as the `Confidence` of the pupil detection algorithm.  
   1. **Sidebar** - The main GUI for the `World` window is a sidebar. Click the `<|` icons to expand sidebar and sub-menus and  `|||` to collapse. The sidebar is scrollable. Plugins will launch new sub-menus in the sidebar.
   1. **Gaze dot** - the red dot shows where you are looking within the `world` FOV.
-  1. **Hot keys** - this area contains clickable buttons for plugins. Letters correspond to keyboard shortcut keys. Example: `C` to start calibrating and `R` to start/stop recording.
+  1. **Hot keys** - this area contains clickable buttons for plugins. Letters correspond to keyboard shortcuts. Example: press the `C` key to start calibrating or press the `R` key to start/stop recording.
 
 Let's take a closer look at the `General` sub-menu.
 

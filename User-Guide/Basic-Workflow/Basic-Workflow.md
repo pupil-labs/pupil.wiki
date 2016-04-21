@@ -60,7 +60,7 @@ Depending on your configuration, some additional parts may be included with your
 </tr>
 <tr>
   <td valign="top">
-    <small>Use the focus tool to twist the lens of the eye camera and adjust the focal depth.</small>
+    <small>The world camera comes with two lenses. The lens on the right magnifies the World view.</small>
   </td>
   <td valign="top">
     <small>All Pupil headsets come with 2 sets of nose pads. You can swap the nose pads to customize the fit.</small>
@@ -153,14 +153,14 @@ Before you calibrate, make sure to properly adjust the headset to get optimal ey
   </td>
   <tr align="center">
   <td>
-  <small>Tighten the set screw to fix the eye camera in place.</small>
+  <small>If the ball joint is lose, then tighten the screw along it.</small>
   </td>
   </tr>
 </tr>
 </table>
 
 ### Focus Cameras
-It is **very important** that your eye camera(s) are in focus. You will not achieve optimal eye tracking performance with poorly focused cameras. Pupil cameras can be focused manually.
+It is **very important** that your eye camera(s) are in focus. You will not achieve optimal eye tracking performance with poorly focused cameras. Pupil cameras are focused manually using the focus tool to twist the lens of the eye camera and adjusting the focal depth.
 
 <table>
   <tr>

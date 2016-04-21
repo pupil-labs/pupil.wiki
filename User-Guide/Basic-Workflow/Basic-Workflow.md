@@ -135,13 +135,13 @@ Before you calibrate, make sure to properly adjust the headset to get optimal ey
 </tr>
 <tr>
   <td valign="top">
-    <small>You can **slide** the eye camera arm can slide along the track.</small>
+    <small>You can <b>slide</b> the eye camera arm along the track.</small>
   </td>
   <td valign="top">
-    <small>You can **rotate** the eye camera about it's ball joint.</small>
+    <small>You can <b>rotate</b> the eye camera about its ball joint.</small>
   </td>
   <td valign="top">
-    <small>You can **rotate** the world camera to align with your FOV.</small>
+    <small>You can <b>rotate</b> the world camera to align with your FOV.</small>
   </td>
 </tr>  
 </table>

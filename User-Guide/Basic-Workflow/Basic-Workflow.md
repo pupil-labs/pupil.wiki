@@ -9,7 +9,7 @@ This page serves as quick notes on a workflow with Pupil. For detailed informati
 
 <p align="center">
   <a href="https://youtu.be/Fxll-vPFa90" target="_blank">
-    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/basic_workflow_video_poster_frame_v07.png" width="100%">
+    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/basic_workflow_video_capture_poster_frame_v07.png" width="100%">
   </a>
 </p>
 
@@ -20,7 +20,7 @@ Click the screenshot above to see a **video walkthrough** of Pupil Capture. Turn
 
 <p align="center">
   <a href="https://youtu.be/7vQuL29P9ow" target="_blank">
-    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/basic_workflow_player_poster_frame_v07.png" width="100%">
+    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/basic_workflow_video_player_poster_frame_v07.png" width="100%">
   </a>
 </p>
 

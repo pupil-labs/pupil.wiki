@@ -4,7 +4,7 @@ An example workflow for eye tracking with Pupil is summarized below.
 
 This page serves as quick notes on a workflow with Pupil. For detailed information on Pupil Capture and Pupil Player, check out the [user guide](https://github.com/pupil-labs/pupil/wiki/User-Guide "user guide").
 
-### Walkthrough Video
+### Pupil Capture Walkthrough Video
 
 
 <p align="center">
@@ -13,7 +13,19 @@ This page serves as quick notes on a workflow with Pupil. For detailed informati
   </a>
 </p>
 
-Click the screenshot above to see a **video walkthrough**. Turn on closed captions `CC` to read annotations in the video. Or, continue reading steps below.
+Click the screenshot above to see a **video walkthrough** of Pupil Capture. Turn on closed captions `CC` to read annotations in the video. Or, continue reading steps below.
+
+### Pupil Player Walkthrough Video
+
+
+<p align="center">
+  <a href="https://youtu.be/7vQuL29P9ow" target="_blank">
+    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/basic_workflow_player_poster_frame_v07.png" width="100%">
+  </a>
+</p>
+
+Click the screenshot above to see a **video walkthrough** of Pupil Player. Turn on closed captions `CC` to read annotations in the video. Or, continue reading steps below.
+
 
 ## Workflow Outline
 * [Pupil Headset](#pupil-headset) - Get familiar with the Pupil eye tracking headset and additional parts

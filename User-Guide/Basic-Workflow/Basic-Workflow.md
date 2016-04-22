@@ -60,7 +60,7 @@ Depending on your configuration, some additional parts may be included with your
 </tr>
 <tr>
   <td valign="top">
-    <small>The world camera comes with two lenses. The lens on the right magnifies the World view.</small>
+    <small>The world camera comes with two lenses. 60 degree FOV lens (shown on the left) and a wide angle 100 degree FOV lens (shown on the right).</small>
   </td>
   <td valign="top">
     <small>All Pupil headsets come with 2 sets of nose pads. You can swap the nose pads to customize the fit.</small>
@@ -232,7 +232,7 @@ Switch to `Algorithm` mode so that you can see a visualization of the pupil algo
   </tr>
 </table>
 
-* In the `General` menu in the sidebar, switch the `Mode` to 'Algorithm`
+* In the `General` menu in the sidebar, switch the `Mode` to `Algorithm`
   * Scroll down to the `Pupil Detector 2D` submenu
   * Adjust `Pupil min` and `Pupil max` sliders.
   * Red circles in the bottom left visualize `Pupil min` and `Pupil max` values.

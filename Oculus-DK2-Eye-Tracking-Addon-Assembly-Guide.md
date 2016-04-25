@@ -26,3 +26,10 @@ Route the USB cables thought the vent holes in the top of the Oculus DK2.
 
 Connect the eye tracking cup to the usb cable. Remove the old cup and insert the eye tracking cup in the DK2.
 
+### Connection and Camera
+
+Once you plug the usb cables into your computer: 
+* the right eye camera will show up with the name: "Pupil Cam 1 ID0"
+* the left eye camera will show up with the name: "Pupil Cam 1 ID1"
+
+Both cameras are fully UVC compliant and will work with OpenCVs video backend, Pupil Capture and libraries like libucv and pyuvc.

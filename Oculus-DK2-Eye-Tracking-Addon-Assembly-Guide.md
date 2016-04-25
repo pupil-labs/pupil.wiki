@@ -24,5 +24,5 @@ Route the USB cables thought the vent holes in the top of the Oculus DK2.
 
 [![step4](http://www.github.com/pupil-labs/pupil/wiki/media/hmd_assembly/step4.png)](https://youtu.be/bvdxMYtzVTE)
 
- Connect the eye tracking cup to the usb cable. Remove the old cup and insert the eye tracking cup in the DK2.
+Connect the eye tracking cup to the usb cable. Remove the old cup and insert the eye tracking cup in the DK2.
 

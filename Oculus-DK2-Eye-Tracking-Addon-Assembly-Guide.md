@@ -18,7 +18,9 @@ Install the LED ring and connect the LED power supply.
 
 ### Install cup in DK2
 
+[![step3](http://www.github.com/pupil-labs/pupil/wiki/media/hmd_assembly/step3.png)](https://youtu.be/5LqjfgbDydM)
   - Route the USB cables thought the vent holes in the top of the Oculus DK2.
+[![step4](http://www.github.com/pupil-labs/pupil/wiki/media/hmd_assembly/step4.png)](https://youtu.be/bvdxMYtzVTE)
   - Connect the eye tracking cup to the usb cable. 
   - Remove the old cup and insert the eye tracking cup in the DK2.
 

@@ -6,7 +6,7 @@ If this is the first time hearing about the **Pupil** project we recommend you v
 <table>
 <tr>
 	<td><a href="https://github.com/pupil-labs/pupil/wiki/Getting-Pupil-Hardware">Get Pupil Hardware</a></td>
-	<td><a href="https://github.com/pupil-labs/pupil/wiki/Getting-Started">Get Started</a></td>
+	<td><a href="https://github.com/pupil-labs/pupil/wiki/Getting-Started">Getting Started</a></td>
 	<td><a href="https://github.com/pupil-labs/pupil/wiki/User-Guide">User Docs</a></td>
 	<td><a href="https://github.com/pupil-labs/pupil/wiki/Developer-Guide">Developer Docs</a></td>
 	<td><a href="https://github.com/pupil-labs/pupil/wiki/Community">Community</a></td>

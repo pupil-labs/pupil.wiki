@@ -5,11 +5,11 @@ Pupil Capture is the software used with the Pupil Headset. The software reads th
 Pupil uses two cameras. One camera records a subject's eye movements -- we call this the `eye camera`. Another camera records the subject's field of vision -- we call this the `world camera`. In order to know what someone is looking at, we must find the parameters to a function that correlates these two streams of information.
 
 ## Before every calibration
-Make sure that the users pupil is properly tracked. Make sure that the world camera is in focus for the distance at which you want to calibrate, and that you can see the entire area you want to calibrate within the world cameras extents (FOV). 
+Make sure that the users pupil is properly tracked. Make sure that the world camera is in focus for the distance at which you want to calibrate, and that you can see the entire area you want to calibrate within the world cameras extents (FOV).
 
 ## Calibration Methods
 First select the calibration method you would like to use:
- 
+
 ![Calibration Methods](media/screenshots/v04_calibration_menu.png)
 
 ### Screen Marker Calibration
@@ -18,17 +18,17 @@ This is the default method, and a quick method to get started. It is best suited
 ![Screen marker calibration controls](media/screenshots/v04_calibration_screen_marker_controls.png)
 
 1. Select `Screen Marker Calibration`
-1. Select your `Monitor` (if more than 1 monitor) 
+1. Select your `Monitor` (if more than 1 monitor)
 1. Toggle `Use fullscreen` to use the entire extents of your monitor (recommended). You can adjust the scale of the pattern for a larger or smaller calibration target.
 1. Press `c` on your keyboard or click the blue circular `C` button in the left hand side of the world window to start calibration.
 1. Follow the marker on the screen with your eyes. Try to keep your head still during calibration.
 1. The calibration window will close when calibration is complete.
 1. Load the `Show Calibration` plugin from the `General` sub-menu to evaluate calibration quality.
 
-In the `Advanced` sub-menu you can set the `sample duration` -- the number of frames to sample the eye and marker position. You can also set parameters that are used to debug and detect the circular marker on the screen. 
-   
+In the `Advanced` sub-menu you can set the `sample duration` -- the number of frames to sample the eye and marker position. You can also set parameters that are used to debug and detect the circular marker on the screen.
+
 ### Manual Marker Calibration
-This method is done with an operator and a subject. It is suited for midrange distances and can accommodate a wide field of view. You need markers made of concentric circles, like the two shown below. 
+This method is done with an operator and a subject. It is suited for midrange distances and can accommodate a wide field of view. You need markers made of concentric circles, like the two shown below.
 
 ![Manual Calibration Marker](media/calibration-markers/manual_calibration_marker-01.png)
 ![Manual Calibration Stop Marker](media/calibration-markers/manual_calibration_marker-02.png)
@@ -47,7 +47,7 @@ This method is done with an operator and a subject. It is suited for midrange di
 1. Show the 'stop marker' or press `c` on your keyboard or click the blue circular `C` button in the left hand side of the world window to stop calibration.
 1. Load the `Show Calibration` plugin from the `General` sub-menu to evaluate calibration quality.
 
-You will notice that there are no standard controls, only an `Advanced` sub-menu to control detection parameters of the marker and to debug by showing edges of the detected marker in the world view. 
+You will notice that there are no standard controls, only an `Advanced` sub-menu to control detection parameters of the marker and to debug by showing edges of the detected marker in the world view.
 
 ### Natural Features Calibration
 This method is for special situations and far distances. Usually not required.
@@ -57,7 +57,7 @@ This method is for special situations and far distances. Usually not required.
 1. Select `Natural Features Calibration`
 1. Press `c` on your keyboard or click the blue circular `C` button in the left hand side of the world window to start calibration.
 1. Ask the subject (the person wearing the Pupil headset) to look a point in within their field of vision. Note -- pick a salient feature in the environment.
-1. Click on that point in the world window. 
+1. Click on that point in the world window.
 1. Data will be sampled.
 1. Repeat until you have covered the subjects field of view (generally about 9 points should suffice)
 1. Press `c` on your keyboard or click the blue circular `C` button in the left hand side of the world window to stop calibration.
@@ -71,103 +71,87 @@ Loading the `Show Calibration` plugin from the `General` sub-menu will show an e
 The green outline show the calibrated area. Orange shows the sampled data points. Red shows outliers. Usually large outliers are blinks, other large outliers can often be attributed to subject error (not looking at the marker). Open image in another tab to see it at full resolution.
 
 ## Notes on calibration accuracy
-Using screen based 9 point calibration method, you should easily be able to achieve tracking accuracy within the physiological limits (1-2 visual degrees). 
+Using screen based 9 point calibration method, you should easily be able to archive tracking accuracy within the physiological limits (1-2 visual degrees).
 
 * Any calibration is accurate only at its depth level relative to the eye (parallax error).
 * Any calibration is only accurate to the field of view (in the world video) that you calibrated. For example: If during your calibration you only looked at markers or natural features (depending on your calibration method) that are in the left half, you will not have good accuracy in the right half.
 
 ## Recording
-Press `r` on your keyboard or press the blue circular `R` button in the left hand side of the world window to start recording. You will see red text with the elapsed time of recording next to the `R` button. To stop recording, press `r` on your keyboard or press the `R` button on screen. 
+Press `r` on your keyboard or press the blue circular `R` button in the left hand side of the world window to start recording. You will see red text with the elapsed time of recording next to the `R` button. To stop recording, press `r` on your keyboard or press the `R` button on screen.
 
 ![Recorder](media/screenshots/v04_recorder_settings.png)
 
-You can set the folder or `Path to recordings` and the `Recording session name` in the `Recorder` sub-menu within the GUI. Note -- you must specify an existing folder, otherwise the `Path to recordings` will revert to the default path.  
- 
+You can set the folder or `Path to recordings` and the `Recording session name` in the `Recorder` sub-menu within the GUI. Note -- you must specify an existing folder, otherwise the `Path to recordings` will revert to the default path.
+
 ### What will be in the session folder?
 If you open up a session folder you will see a collection of video(s) and data files. Take a look at [[Data format]] to see exactly what you get.
+
+
+## Pupil Sync
+`pupil_sync` can help you to collect data from different devices and control an experiment with multiple actors (data generators and sensors) or use more than one Pupil device simultaneously:
+
+* Load the `Pupil Sync` plugin from the `General` sub-menu in the GUI.
+* Once the plugin is active it will show all other local network pupil sync nodes in the GUI
+* It will also auto-magically synchronise time up to 0.1ms.
+* Furthermore actions like starting and stopping a recording on one device will be mirrored instantly on all other devices.
+
+For this to work your network needs to allow `UDP` transport. If the nodes do not find each other, create a local wifi network and use that instead.
+
+Pupil sync can easily be integrated in your own app or device. Have a look at [pupil-helpers](https://github.com/pupil-labs/pupil-helpers/tree/master/pupil_sync) to get started.
+
 
 ## Pupil Broadcast Server
 `Pupil Server` is a plugin that is used to broadcast data over the network using the excellent library [Zero MQ](http://zeromq.org/).
 
-### Using Pupil Server
-Starting Pupil Server is easy.
 * Load the `Pupil Server` plugin from the `General` sub-menu in the GUI.
-* It will automatically begin broadcasting at the default `Address` specified. 
-* Change the address and port as desired. 
+* It will automatically begin broadcasting at the default `Address` specified.
+* Change the address and port as desired.
 
   ![Pupil Server settings](media/screenshots/v04_plugin_server_settings.png)
 * If you want to change the address, just type in the address after the `tcp://`
-
-### Look at Streaming Data
-If you want to see the data streaming from Pupil Server, you can just open up your browser (e.g. Chrome, Safari, Firefox) and paste the address into the navigation bar.  In Chrome this will automatically start a download of the stream.  Once you stop the stream, you can open up the download in a text editor to see the data.
 
 ### Receiving Data with your own app.
 ZeroMQ has bindings to many languages. Reading the stream using python goes like so:
 
 ```python
+"""
+Receive data from Pupil server broadcast over TCP
+test script to see what the stream looks like
+and for debugging
+"""
 import zmq
- 
+import json
+
 #network setup
 port = "5000"
 context = zmq.Context()
 socket = context.socket(zmq.SUB)
 socket.connect("tcp://127.0.0.1:"+port)
-#filter by messages by stating string 'STRING'. '' receives all messages
+
+# recv all messages
 socket.setsockopt(zmq.SUBSCRIBE, '')
- 
+# recv just pupil postions
+# socket.setsockopt(zmq.SUBSCRIBE, 'pupil_positions')
+# recv just gaze postions
+# socket.setsockopt(zmq.SUBSCRIBE, 'gaze_positions')
+
 while True:
-    msg = socket.recv()
-    print "raw msg:\n", msg
-    
-    items = msg.split("\n") 
-    msg_type = items.pop(0)
-    items = dict([i.split(':',1) for i in items[:-1] ])
-    
-    if msg_type == 'Pupil':
-        try:
-            print "Pupil:\nnorm_pos:\t%s\ndiameter:\t%s" %(items['norm_pos'], items['diameter'])
-        except KeyError:
-            pass
-    elif msg_type == 'Gaze':
-        try:
-            print "Gaze:\nnorm_pos:\t%s" %(items['norm_pos'])
-        except KeyError:
-            pass
-    else:
-        # process non gaze position events from plugins here
-        pass
+    topic,msg =  socket.recv_multipart()
+    msg = json.loads(msg)
+    print  "\n\n",topic,":\n",msg
+
 ```
 
 We have written some simple Python scripts that you can try using Pupil Server to have your gaze control a mouse. Or just print out streaming from Pupil Server. For more simple scripts, check out the [pupil-helpers repository](https://github.com/pupil-labs/pupil-helpers).
 
-### Message Format for Pupil Server 
-Messages from pupil server are broadcast as simple strings with newline delimiters.  This formatting happens in pupil_server.  See these lines of code as reference.  A raw message sent from Pupil server would look like this:
-
-```
-Pupil
-confidence:0.987423613318
-norm_gaze:(0.48188040534601928, 0.23421675688958787)
-apparent_pupil_size:68.2236785889
-norm_pupil:(0.43415510654449463, 0.5051534175872803)
-timestamp:311752.189135
-base:[{'diameter': 68.22367858886719, 'confidence': 0.98742361331807926, 'angle': 27.150636672973633, 'center': (277.85926818847656, 237.52635955810547), 'norm_pos': (0.43415510654449463, 0.5051534175872803), 'axes': (54.99845504760742, 68.22367858886719), 'major': 68.22367858886719, 'ellipse': ((59.85926818847656, 67.52635955810547), (54.99845504760742, 68.22367858886719), 27.150636672973633), 'roi_center': (59.85926818847656, 67.52635955810547), 'timestamp': 311752.189135336, 'id': 0, 'minor': 54.99845504760742}]
-```
-
-To obtain the previous message we **did not** include the following strings into the exclude list of the Pupil Server: `confidence`, `norm_gaze`, `apparent_pupil_size`, `norm_pupil`, `timestamp`, and `base`.   
-
-### Filtering messages broadcast by Pupil Server
-In general the pupil_server will stream any event and any message from the pupil server, a lot of stuff! This may not be desirable. This is why the `Pupil Server` class has an exclude list. You put stuff in there that you do not want streamed. 
-All you have to do is modify the `exclude_list` in the [pupil server plugin](https://github.com/pupil-labs/pupil/blob/master/pupil_src/shared_modules/pupil_server.py#L28).  The default `exclude_list` looks like this:
-
-```python
-self.exclude_list = ['ellipse','pos_in_roi','major','minor','axes','angle','center']
-```
+### Message Format for Pupil Server
+Messages from pupil server mirror all objects in the `events` dict that is used internally in pupil capture and player. The data is send per topic (`pupil_positions`, `gaze_positions` ...) and serialised using [json](https://docs.python.org/2/library/json.html). The example above tells it all.
 
 ## Marker Tracking
-The `Marker Tracking` plugin allows you to define surfaces within your environment and track surfaces in realtime using a 5x5 square marker. We were greatly inspired by the [ArUco marker tracking library](http://www.uco.es/investiga/grupos/ava/node/26). 
+The `Marker Tracking` plugin allows you to define surfaces within your environment and track surfaces in realtime using a 5x5 square marker. We were greatly inspired by the [ArUco marker tracking library](http://www.uco.es/investiga/grupos/ava/node/26).
 
-*  Markers - We use a 5x5 square marker. This is not the same marker that is used by ArUco (they use 7x7). 
-*  Using a 5x5 marker gives us 64 unique markers. 
+*  Markers - We use a 5x5 square marker. This is not the same marker that is used by ArUco (they use 7x7).
+*  Using a 5x5 marker gives us 64 unique markers.
 *  Why the 5x5 grid? The 5x5 grid allows us to make smaller markers that can still be detected. Markers can be printed on paper, stickers, or displayed on the screen.
 
 See the video linked below for an introduction and workflow.
@@ -175,7 +159,7 @@ See the video linked below for an introduction and workflow.
 **[Marker Tracking Intro Video](http://youtu.be/bmqDGE6a9kc)**
 
 ### Defining Surfaces with Markers
-A surface can be defined by one or more markers. Surfaces can be defined with Pupil Capture in real-time, or offline with Pupil Player. Below we provide an outline of steps. 
+A surface can be defined by one or more markers. Surfaces can be defined with Pupil Capture in real-time, or offline with Pupil Player. Below we provide an outline of steps.
 
 *  Generate markers with [this script](https://gist.github.com/willpatera/7908319#file-make_square_markers-py), or download the image below.
 

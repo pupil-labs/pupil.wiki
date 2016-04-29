@@ -1,25 +1,29 @@
-## Overview
+# Welcome to Pupil
 
-An example workflow for eye tracking with Pupil is summarized below.
+This guide will lead you through a basic workflow with Pupil hardware and software.
 
-This page serves as quick notes on a workflow with Pupil. For detailed information on Pupil Capture and Pupil Player, check out the [user guide](https://github.com/pupil-labs/pupil/wiki/User-Guide "user guide").
+To follow along with the guide you will need to download the latest version of Pupil Capture and Pupil Player. We release updates frequently, so always make sure you are running the most recent version.
 
-### Pupil Capture Walkthrough Video
+<a href="https://github.com/pupil-labs/pupil/releases/latest"><h4 align="center">Download Pupil Software</h4></a>
+
+You can get started by watching the walkthrough videos and reading the guide below. If you're looking for more than the basic workflow, jump to the [user guide](https://github.com/pupil-labs/pupil/wiki/User-Guide "user guide") for more details.
+
+## Pupil Capture Walkthrough Video
 
 
 <p align="center">
-  <a href="https://youtu.be/Fxll-vPFa90" target="_blank">
+  <a href="https://youtu.be/Fxll-vPFa90">
     <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/basic_workflow_video_capture_poster_frame_v07.png" width="100%">
   </a>
 </p>
 
 Click the screenshot above to see a **video walkthrough** of Pupil Capture. Turn on closed captions `CC` to read annotations in the video. Or, continue reading steps below.
 
-### Pupil Player Walkthrough Video
+## Pupil Player Walkthrough Video
 
 
 <p align="center">
-  <a href="https://youtu.be/7vQuL29P9ow" target="_blank">
+  <a href="https://youtu.be/7vQuL29P9ow">
     <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/basic_workflow_video_player_poster_frame_v07.png" width="100%">
   </a>
 </p>
@@ -28,6 +32,7 @@ Click the screenshot above to see a **video walkthrough** of Pupil Player. Turn 
 
 
 ## Workflow Outline
+* [Download Software](https://github.com/pupil-labs/pupil/releases/latest) - Always work with the most recent software release
 * [Pupil Headset](#pupil-headset) - Get familiar with the Pupil eye tracking headset and additional parts
 * Plug in cameras
 * [Start Pupil Capture & Environment Overview](#start-pupil-capture)

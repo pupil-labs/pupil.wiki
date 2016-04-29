@@ -10,7 +10,7 @@ Once you have a Pupil Headset all you need to do is install the Pupil bundled ap
 <br>
 <br>
 * Normal users -- [Get the latest Pupil App](https://github.com/pupil-labs/pupil/releases/latest).  
-* Developers, tinkerers, über-nerds! -- [run Pupil from the source]().
+* Developers, tinkerers, über-nerds! -- [run Pupil from the source][Developer-Setup].
 
 A quick note on operating systems -- If you have a choice we recommend the OS's in this order: Linux, Mac (10.8 and above), Windows. Pupil is equally well supported on Mac and Linux. Information on Windows can be found [here](https://github.com/pupil-labs/pupil/wiki/Dependencies-Installation-Windows#system-requirements).
 

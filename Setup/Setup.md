@@ -18,15 +18,6 @@ You're in development land now.  If you're running from the source, there will b
     cd /the_folder_where_Pupil_lives/pupil_src/capture
     python main.py
 
-## Update Pupil Software
-If you've got the **Pupil app bundle**, you can just go the the [release page][release-page] and download the most recent release.  No harm in having more than one release on your machine!  
-
-If you're **running from the source**, fire up your terminal and use `git` to update to the latest version with these commands.
-
-    cd your_pupil_folder
-    git stash (This command will delete changes you may have made to the code. Don't worry, your data folders will be safe!)
-    git clean -f -d 
-    git pull
 
 
 [release-page]: http://github.com/pupil-labs/pupil/releases

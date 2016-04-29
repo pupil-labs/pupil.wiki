@@ -10,14 +10,18 @@ Once you have a Pupil Headset all you need to do is install the Pupil bundled ap
 <br>
 <br>
 * Normal users -- [Get the latest Pupil App](https://github.com/pupil-labs/pupil/releases/latest).  
-* Developers, tinkerers, über-nerds! -- [run Pupil from the source](#run-from-source).
+* Developers, tinkerers, über-nerds! -- [run Pupil from the source]().
 
-A quick note on operating systems -- If you have a choice we recommend the OS's in this order: Linux, Mac (10.8 and above), Windows. Pupil is equally well supported on Mac and Linux. Getting Pupil running on Linux is the most convenient. Information on Windows can be found [here](https://github.com/pupil-labs/pupil/wiki/Dependencies-Installation-Windows#system-requirements).
+A quick note on operating systems -- If you have a choice we recommend the OS's in this order: Linux, Mac (10.8 and above), Windows. Pupil is equally well supported on Mac and Linux. Information on Windows can be found [here](https://github.com/pupil-labs/pupil/wiki/Dependencies-Installation-Windows#system-requirements).
 
-## Minimum Hardware Specs
+#### Minimum Hardware Specs
 We are able to make recordings with Pupil Capture on a 2012 11inch Macbook Air. This means that Pupil should run on any "i" type intel processor now.
 
+#### Updates
 We are always working on new features, fixing bugs, and making improvements so make sure to visit the [release page](https://github.com/pupil-labs/pupil/releases/latest) frequently to get the latest!
+
+## First Steps
+You can get started by watching the walkthrough videos and reading the guide below. If you're looking for more than the basic workflow, jump to the [user guide](https://github.com/pupil-labs/pupil/wiki/User-Guide "user guide") for more details.
 
 ## Pupil Capture Walkthrough Video
 

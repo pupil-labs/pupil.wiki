@@ -4,7 +4,7 @@ This guide will lead you through a basic workflow with Pupil hardware and softwa
 
 To follow along with the guide you will need to download the latest version of Pupil Capture and Pupil Player. We release updates frequently, so always make sure you are running the most recent version.
 
-<a href="https://github.com/pupil-labs/pupil/releases/latest"><h4 align="center">Download Pupil Software</h4></a>
+<h4 align="center"><a href="https://github.com/pupil-labs/pupil/releases/latest">Download Pupil Software</a></h4>
 
 You can get started by watching the walkthrough videos and reading the guide below. If you're looking for more than the basic workflow, jump to the [user guide](https://github.com/pupil-labs/pupil/wiki/User-Guide "user guide") for more details.
 

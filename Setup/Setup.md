@@ -1,31 +1,3 @@
-<img align="left" height="150" src="media/icons/Pupil_Logo_wiki-03.png"> 
-<br>
-<br>
-Once you have a Pupil Headset all you need to do is install the Pupil bundled app on a computer running Linux, MacOS, or Windows. There are two ways to get up and running with Pupil.
-<br>
-<br>
-<br>
-* Normal users -- [Get the Pupil App](#get-pupil-app).  
-* Developers, tinkerers, über-nerds! -- [run Pupil from the source](#run-from-source).
-
-A quick note on operating systems -- If you have a choice we recommend the OS's in this order: Linux, Mac (10.8 and above), Windows. Pupil is equally well supported on Mac and Linux. Getting Pupil running on Linux is the most convenient. Bundles are not supported on MacOS 10.7 - please upgrade to 10.8 or above. Information on Windows can be found [here](https://github.com/pupil-labs/pupil/wiki/Dependencies-Installation-Windows#system-requirements).
-
-## Minimum Hardware Specs
-We are able to make recordings with Pupil Capture on a 2010 11inch Macbook Air. The CPU of our test machine is a Intel Core2Duo SU9400 - this means that Pupil should run on any "i" type intel processor now.
-
-This test was done using Linux, we know that some internals on MacOS are slightly less efficient so you may need a little bit more steam if you run MacOS (any recent Mac will do fine though.) 
-
-
-<a name="get-pupil-app" />
-## Get the Pupil App
-If you want to use Pupil Software and don't need to make changes to the source code, you can download and run our latest standalone Pupil app bundles from our [release page][release-page]. Follow the instructions written on the release page. Its dead simple. *No need to read anything below this line.*
-
-We are always working on new features, fixing bugs, and making improvements so make sure to visit the [release page][release-page] frequently to get the latest!
-
-<a name="run-from-source" />
-## Running Pupil from Source
-Pupil is a prototype and will continue to be in active development. If you plan to make changes to Pupil, want to see how it works, [make a fork][fork], install all dependencies and run Pupil source directly with Python.
-
 ### Installing Dependencies
 * Linux [step-by-step instructions](Dependencies-Installation-Linux) or third party maintained [docker container](https://github.com/UCL-CATL/docker-pupil).
 * [MacOS](Dependencies-Installation-MacOS) step-by-step instructions for MacOS 10.8+

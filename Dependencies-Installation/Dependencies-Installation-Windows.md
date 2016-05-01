@@ -82,7 +82,7 @@ For networking install:
 There are some further python extensions that are specific to pupil:
 
 * [PyAV](https://github.com/pupil-labs/PyAV/releases/tag/v0.2.5-windows)
-* [pyglui](https://github.com/pupil-labs/pyglui/releases/tag/v0.6-windows) 
+* [pyglui](https://github.com/pupil-labs/pyglui/releases/tag/v0.8-windows) 
 * [pyvideoinput](https://github.com/pupil-labs/pyvideoinput/releases/tag/v0.1-windows)
 
 ### Setup GLFW. 

@@ -1,10 +1,10 @@
 [[Home]]
 
-* [[Pupil capture]]
-* [[Pupil Player]]
-* [[Data Format]]
-* [[Setup]]
-* [[Development Overview]]
-* [[Plugin Guide]]
+* [Get Pupil Hardware][1]
+* [Getting Started][2]
+* [User Docs][3]
 * [[Community]]
-* [[Getting Pupil Hardware]]
+
+[1][[Getting Pupil Hardware]]
+[2][[Getting Started]]
+[3][[Developer Guide]]

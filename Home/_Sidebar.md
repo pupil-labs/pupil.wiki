@@ -5,6 +5,6 @@
 * [User Docs][3]
 * [[Community]]
 
-[1][[Getting Pupil Hardware]]
-[2][[Getting Started]]
-[3][[Developer Guide]]
+[1]: [[Getting Pupil Hardware]]
+[2]: [[Getting Started]]
+[3]: [[Developer Guide]]

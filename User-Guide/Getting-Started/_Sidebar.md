@@ -1,7 +1,8 @@
-[[Home]] > [[User Guide]] > [[Basic Workflow]]
+[[Home]] > [[User Guide]] > [[Getting Started]]
 
 * [Overview](#top)
-  * [Walkthrough Video](#walkthrough-video)
+* [Walkthrough Videos](#first-steps)
+* [Workflow Outline](#workflow-outline)
 * [Pupil Headset](#pupil-headset)
   * [Additional Parts](#additional-parts)
 * [Start Capture & Environment Overview](#start-pupil-capture)

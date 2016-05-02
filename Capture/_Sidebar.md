@@ -1,4 +1,4 @@
-[[Home]] > [[User Guide]] >  [[Pupil Capture]]
+[[Home]]
 
 * [About](#about)
 * [Calibration](#calibration)

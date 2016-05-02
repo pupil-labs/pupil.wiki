@@ -1,4 +1,4 @@
-[[Home]] > [[Getting started]]
+[[Home]]
 
 * [About](#about)
 * [Calibration](#calibration)

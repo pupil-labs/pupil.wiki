@@ -8,16 +8,19 @@ Connect with the community, share ideas, solve problems and help make Pupil awes
 ## Contribute!
 [Fork the Pupil repository][fork] and start coding!
 
+## Github
+* Find a bug?  [Raise an issue][issue] in the GitHub project (`pupil-labs/pupil`).  
+* Have you made a new feature, improvement, edit, something cool that you want to share? Send us a [pull request][pull].  We check on the regular.  If we merge your feature(s) you'll be credited in the Pupil [[Contributors]] page.
+* Want to talk about ideas for a new feature, project, or general questions?  Head over to the [Pupil Labs Google Group][google-group].
 <a name="google-group" />
+
 ## Google Group
 [Pupil Google Group][google-group]
 
 A great place to discuss ideas for projects, to raise questions, search through old questions, and meet people in the community. Join the group for frequent updates and version release notifications (google login required).
 
-## Github
-* Find a bug?  [Raise an issue][issue] in the GitHub project (`pupil-labs/pupil`).  
-* Have you made a new feature, improvement, edit, something cool that you want to share? Send us a [pull request][pull].  We check on the regular.  If we merge your feature(s) you'll be credited in the Pupil [[Contributors]] page.
-* Want to talk about ideas for a new feature, project, or general questions?  Head over to the [Pupil Labs Google Group][google-group].
+## Gitter
+For quick questions and casual discussion, chat with the community on [gitter](https://gitter.im/pupil-labs/pupil?utm_source=share-link&utm_medium=link&utm_campaign=share-link).
 
 <a name="email" />
 ## Email

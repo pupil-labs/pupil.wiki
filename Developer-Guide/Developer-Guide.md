@@ -21,7 +21,6 @@ If you have questions, encounter any problems, or want to share progress -- writ
     1. [Inter Process Communication (IPC)](Development-Overview#wiki-inter-process-communication)
       1. [Pupil Queue](Development-Overview#wiki-pupil-queue)
       1. [Control: World -> Eye](Development-Overview#wiki-world-eye-control)
-      1. [Quit](Development-Overview#quit)
   1. [Timing and Data Conventions](Development-Overview#wiki-timing-conventions)
   1. [Git Conventions](Development-Overview#wiki-git-conventions)
     1. Branches

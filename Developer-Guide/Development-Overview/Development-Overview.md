@@ -35,7 +35,6 @@ IPC objects called `g_pool` connect the world and eye process.  There are three 
 ```python
     g_pool.pupil_queue = Queue() # a multiprocessing.queue
     g_pool.eye_rx, g_pool.eye_tx = Pipe(False) # a unidirectional multiprocessing.pipe
-    g_pool.quit = RawValue(c_bool,0) # a shared boolean value
 ```
 See where `g_pool` is created in the [source code][g-pool].
 
@@ -62,9 +61,6 @@ This dictionary is sent into the `pupil_queue`. The queue is emptied and read in
 #### Control: World -> Eye
 One directional `multiprocessing.pipe` named with ends -- `g_pool.eye_rx` and `g_pool.eye_tx` -- is used to send simple control tokens to the eye process.  Currently this is only used to start and stop recording of eye video.  
 
-<a name="quit" />
-#### Quit! 
-`g_pool.quit` is a `ctypes` boolean that tells the World process and Eye process to stop, clean up, and exit nicely.
 
 <a name="timing-conventions" />
 ## Timing & Data Conventions

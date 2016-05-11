@@ -49,6 +49,8 @@ This method is done with an operator and a subject. It is suited for midrange di
 
 You will notice that there are no standard controls, only an `Advanced` sub-menu to control detection parameters of the marker and to debug by showing edges of the detected marker in the world view.
 
+_Note_: v2.0 Markers can be [downloaded here](media/calibration-markers/v2.0_markers/pupil_calibration_marker.pdf).
+
 ### Natural Features Calibration
 This method is for special situations and far distances. Usually not required.
 

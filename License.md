@@ -21,7 +21,7 @@ If you have ideas and suggestions for improvements on the actual frame of the he
 All content of the documentation written by us is open source, according to [GNU Lesser General Public License (LGPL v3.0) license][license-link].
 
 ## Using Pupil in Your Research and Projects
-You can use Pupil in your noncommercial research, academic work, art projects and personal work. We only ask you to credit us appropriately. See [[Academic Citation]] for samples.  
+You can use Pupil in your research, academic work, commercial work, art projects and personal work. We only ask you to credit us appropriately. See [[Academic Citation]] for samples.  
 
 Pupil is developed and maintained by Pupil Labs. If you make a contribution to open source, we will include your name in our [[Contributors]] page.  For more information about the people behind the project, check out [Pupil Labs][pupil-labs].
 

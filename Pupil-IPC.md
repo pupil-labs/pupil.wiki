@@ -7,7 +7,7 @@ This page defines the message protocol for that is used by Pupil Capture and Pup
 
 
 ## The IPC Backbone
-Pupil Capture uses a ZMQ PUBSUB Proxy as its messaging bus. We call it the IPC Backbone. The IPC Backbone runs as a thread in the main process. (Note that the main process does not do any CPU heavy work. It only run the proxy, launches other processes and does a few other light tasks.)
+Starting with v0.8 Pupil Capture and the new App called Pupil Service use a ZMQ PUBSUB Proxy as its messaging bus. We call it the IPC Backbone. The IPC Backbone runs as a thread in the main process. (Note that the main process does not do any CPU heavy work. It only run the proxy, launches other processes and does a few other light tasks.)
 
 ### IPC Backbone use by Pupil Capture and Service 
 The IPC Backbone has a SUB and a PUB address. Both are bound to a random port on app launch and known to all components of the app. All processes and threads within the app use the IPC backbone to communicate.
@@ -149,3 +149,9 @@ When writing to the Backbone via REQREP we will get confirmations/replys for eve
 ### Delivery Guarantees in general
 We use TCP in zmq, it is generally a reliable transport. The app communicates to the IPC Backbone via localhost loopback, this is *very* reliable. I have not been able to produce a dropped message for network reasons on localhost. 
 However, unreliable, congested networks (wifi with many actors.) can cause problems when talking and listning to Pupil Capture/Service from a different machine. If using a unreliable network we will need to design our scripts and apps so that interfaces are able to deal with dropped messages.
+
+## Latency and Throughput
+TODO.
+
+## With great power comes great responsibility
+You can send a message anywhere in the app. Don't send something that crashes that anywhere.

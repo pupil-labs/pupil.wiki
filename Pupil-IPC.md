@@ -20,6 +20,7 @@ Example: The eye process sends pupil data onto the IPC Backbone. The gaze mapper
 Currently all messages on the IPC Backbone are multipart messages containing two messages frames:
 
 Frame 1 contains a string we call `topic`. Examples are : `pupil.0`, `gaze`, `logging.info`, notification.recording.has_started'
+
 Frame 2 contains a json encoded dictionary with key value pairs. This is the actual message. We choose json as the serialiser because due to its proliferation and decent speed.  
 
 ### Pupil and Gaze Messages

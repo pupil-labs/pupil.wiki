@@ -16,38 +16,85 @@ The IPC Backbone has a SUB and a PUB address. Both are bound to a random port on
 
 Example: The eye process sends pupil data onto the IPC Backbone. The gaze mappers in the world process receive this data, generate gaze data and publish it on the IPC Backbone. World, Launcher and Eye exchange control messages on the bus for coordination.
 
-### Connecting to the Backbone via Pupil Remote
+## Message Format
+
+
+## Connecting to the Backbone via Pupil Remote
 If you want to tap into the backbone you will not only need the IP address but also the session unique port. You can get these by talking to Pupil Remote:
 ```python
 import zmq
 ctx = zmq.Context()
 # The requester talks to Pupil remote and receives the session unique IPC SUB PORT
 requester = ctx.socket(zmq.REQ)
-# If you talk to a different machine use its IP.
-# The port defaults to 50020 but can be set in the GUI of Pupil Capture.
-requester.connect('tcp://localhost:50020') 
+ip = 'localhost' #If you talk to a different machine use its IP.
+port = 50020 #The port defaults to 50020 but can be set in the GUI of Pupil Capture.
+requester.connect('tcp://%s:%s'%(ip,port)) 
 requester.send('SUB_PORT')
-ipc_sub_port = requester.recv()
+sub_port = requester.recv()
 ```
 
 ### Reading from the Backbone
-subscribe to desired topics and receive all relevant messages (Meaning messages that match the topic, see ZMQ subscriptions for more details on matching.).
+Subscribe to desired topics and receive all relevant messages (Meaning messages who's topic prefix matches the subscription). Be aware that the IPC Backbone can carry a lot of data. Do not subscribe to the whole stream unless you know that your code can drink from a firehose. Otherwise you become `the snail`, see Delivery Guarantees REQREP.
 
+```python 
+#...continued from above
+subscriber = ctx.socket(zmq.SUB)
+subscriber.connect('tcp://%s:%s'%(ip,sub_port)) 
+subscriber.set(zmq.SUBSCRIBE, 'notify.') #receive all notifications
+subscriber.set(zmq.SUBSCRIBE, 'logging.error') #receive error notifications
+
+# we need a json serialiser 
+import json 
+
+while True:
+    topic,payload = subscriber.recv_multipart()
+    message = json.loads(payload)
+    print topic,':',message
+```
 
 ### Writing to the Backbone from outside 
+Just a we can receive any message on the IPC backbone we can also send messages. Pupil Remote acts as an intermediary for reliable transport:
 
+```python
+notification = {'subject':'recording.should_start', 'session_name':'my session'}
+topic = notification['subject']
+payload = json.dumps(notification)
+req.send_multipart((topic,payload))
+print req.recv()
+```
 
+We say reliable transport because pupil remove with confirm every notification we send with 'Notifaction received.'. When we get this message we have a guarantee that the notification is on the IPC Backbone.
+
+If we listen to the backbone using our subscriber from above, we will see the message again since we are subscribed to all notifications.
+
+Pupil remote have a few additional commands that are useful:
+```python
+#get the current Pupil time.
+req.send('t')
+current_pupil_time = float(req.recv())
+
+#set the pupil timebase to 1000, use this to align the pupil clock with your designed timebase
+req.send('T 1000')
+print req.recv() 
+```
 
 ### Writing to the Backbone directly
 
+##Delivery guarantees ZMQ
+ZMQ is a great abstraction for us. Its super fast, has a multitude of bindings and solves a lot of the nitty gritty networking problems we don't want to deal with. Since my writing with not do it any justice I recommend reading the ZMQ guide if you have the time. Below are some insights form the guide that a relevant for our use cases.
+ - Messages are guaranteed to be delivered whole or not at all.
+ - ZMQ will try to repair broken connections if the background for us. 
+ - It will deal with a lot of low level tcp handling so we don't have to.
+
 ### Delivery Guarantees PUBSUB
 ZMQ PUB SUB will make no guarantees for delivery. Reasons for dropped messages are:
- - `Async connect`: PUB sockets sending messages before connecting (connections are async). *1 
- - `The Late joiner`: SUB Sockets will only receive messages that have been sent after they connect.
- - `The Snail`: If SUB sockets do not consume delivered messages fast enough they start dropping them. *2
+ - `Async connect`: PUB sockets drop messages before are connection has been made (connections are async in the background). *1 
+ - `The Late joiner`: SUB Sockets will only receive messages that have been sent after they connect. *2
+ - `The Snail`: If SUB sockets do not consume delivered messages fast enough they start dropping them. *3
 
 *1 In Pupil we prevent this by waiting until a connection has been made. See zmq_tools.
-*2 In Pupil we pay close attention to be fast enough or to subscribe only to low volume topics. Dropping messages in this case is by design. It is better than stalling producers of data when queues fill up. 
+*2 Since caching all massages ever is not an option this is not really considered a problem of the transport.
+*3 In Pupil we pay close attention to be fast enough or to subscribe only to low volume topics. Dropping messages in this case is by design. It is better than stalling producers of data when queues fill up or running out of memory.
 
 
 ### Delivery Guarantees REQREP
@@ -56,6 +103,5 @@ When writing to the Backbone via REQREP we will get confirmations/replys for eve
 ### Delivery Guarantees in general
 We use TCP in zmq, it is generally a reliable transport. The app communicates to the IPC Backbone via localhost loopback, this is *very* reliable. I have not been able to produce a dropped message for network reasons on localhost. 
 However, unreliable, congested networks (wifi with many actors.) can cause problems when talking and listning to Pupil Capture/Service from a different machine. If using a unreliable network we will need to design our scripts and apps so that interfaces are able to deal with dropped messages.
-
 
 

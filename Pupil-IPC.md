@@ -17,7 +17,37 @@ The IPC Backbone has a SUB and a PUB address. Both are bound to a random port on
 Example: The eye process sends pupil data onto the IPC Backbone. The gaze mappers in the world process receive this data, generate gaze data and publish it on the IPC Backbone. World, Launcher and Eye exchange control messages on the bus for coordination.
 
 ## Message Format
+Currently all messages on the IPC Backbone are multipart messages containing two messages frames:
 
+Frame 1 contains a string we call `topic`. Examples are : `pupil.0`, `gaze`, `logging.info`, notification.recording.has_started'
+Frame 2 contains a json encoded dictionary with key value pairs. This is the actual message. We choose json as the serialiser because due to its proliferation and decent speed.  
+
+### Pupil and Gaze Messages
+This is high volume traffic. pupil data is send from the eye0 and eye1 process. gaze mappers receive this data and publish gaze messages.
+```python
+example here
+```
+
+
+### Notification Message
+Pupil uses special messages called `notifications` to coordinate all activities. Notifications are dictionaries with the required field `subject`. Subjects are grouped by categories `category.command_or_statement`. Example: `recording.should_stop`
+
+```python
+n = {'subject':'recording.should_start', 'session_name':'my session'}
+```
+The message topic is a combination of the keyword `notify` and the notification subject:
+```python
+topic = 'notify'+'.'+n['subject'] # notify.recording.should_start
+```
+You should also use this format for coordination with the app.
+
+### log Messages
+Pupil send all log messages onto the IPC as well. 
+The topic is `logging.log_level_name` (debug,info,warning,error,...) 
+The message is a dictionary that contains all attributes of the python logging.record instance.
+```python
+exmaple here
+```
 
 ## Connecting to the Backbone via Pupil Remote
 If you want to tap into the backbone you will not only need the IP address but also the session unique port. You can get these by talking to Pupil Remote:
@@ -73,12 +103,27 @@ Pupil remote have a few additional commands that are useful:
 req.send('t')
 current_pupil_time = float(req.recv())
 
-#set the pupil timebase to 1000, use this to align the pupil clock with your designed timebase
+#set the pupil timebase to 1000.
 req.send('T 1000')
 print req.recv() 
 ```
 
 ### Writing to the Backbone directly
+If you need to pump a lot of data onto the IPC backbone you can publish to the bus directly.
+
+```python
+requester.send('PUB_PORT')
+pub_port = requester.recv()
+publisher = ctx.socket(zmq.SUB)
+publisher.connect('tcp://%s:%s'%(ip,sub_port)) 
+from time import sleep
+sleep(1) # see Async connect in the paragraphs below
+notification = {'subject':'calibration.should_start'}
+topic = notification['subject']
+payload = json.dumps(notification)
+publisher.send_multipart((topic,payload))
+```
+It is generally recommended to use Pupil remote as an intermediary. Use this only if you need to send more than 30 messages a second or so.
 
 ##Delivery guarantees ZMQ
 ZMQ is a great abstraction for us. Its super fast, has a multitude of bindings and solves a lot of the nitty gritty networking problems we don't want to deal with. Since my writing with not do it any justice I recommend reading the ZMQ guide if you have the time. Below are some insights form the guide that a relevant for our use cases.
@@ -103,5 +148,4 @@ When writing to the Backbone via REQREP we will get confirmations/replys for eve
 ### Delivery Guarantees in general
 We use TCP in zmq, it is generally a reliable transport. The app communicates to the IPC Backbone via localhost loopback, this is *very* reliable. I have not been able to produce a dropped message for network reasons on localhost. 
 However, unreliable, congested networks (wifi with many actors.) can cause problems when talking and listning to Pupil Capture/Service from a different machine. If using a unreliable network we will need to design our scripts and apps so that interfaces are able to deal with dropped messages.
-
 

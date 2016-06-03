@@ -36,13 +36,13 @@ Pupil uses special messages called `notifications` to coordinate all activities.
 ```python
 n = {'subject':'recording.should_start', 'session_name':'my session'}
 ```
-The message topic is a combination of the keyword `notify` and the notification subject:
+The message topic is a combination of the keyword `notify.` and the notification subject:
 ```python
 topic = 'notify'+'.'+n['subject'] # notify.recording.should_start
 ```
-You should also use this format for coordination with the app.
+You should also use this format for coordination with the app. In stark contrast to gaze and pupil, the notify topic should not be used at high volume. If you find that you need to write more that 10 messages a second, its probably not a notification but other data, make a new topic instead.
 
-### log Messages
+### Logging Messages
 Pupil send all log messages onto the IPC as well. 
 The topic is `logging.log_level_name` (debug,info,warning,error,...) 
 The message is a dictionary that contains all attributes of the python logging.record instance.
@@ -84,7 +84,7 @@ while True:
 ```
 
 ### Writing to the Backbone from outside 
-Just a we can receive any message on the IPC backbone we can also send messages. Pupil Remote acts as an intermediary for reliable transport:
+Just a we can receive any message on the IPC backbone we can also send notification. Pupil Remote acts as an intermediary for reliable transport:
 
 ```python
 notification = {'subject':'recording.should_start', 'session_name':'my session'}
@@ -94,11 +94,11 @@ req.send_multipart((topic,payload))
 print req.recv()
 ```
 
-We say reliable transport because pupil remove with confirm every notification we send with 'Notifaction received.'. When we get this message we have a guarantee that the notification is on the IPC Backbone.
+We say reliable transport because pupil remote will confirm every notification we send with 'Notifaction received.'. When we get this message we have a guarantee that the notification is on the IPC Backbone.
 
 If we listen to the backbone using our subscriber from above, we will see the message again since we are subscribed to all notifications.
 
-Pupil remote have a few additional commands that are useful:
+Pupil remote has a few additional commands that are useful:
 ```python
 #get the current Pupil time.
 req.send('t')
@@ -108,9 +108,10 @@ current_pupil_time = float(req.recv())
 req.send('T 1000')
 print req.recv() 
 ```
+Pupil remote will only forward messages of the notify topic. If you need to send other topics see below.
 
 ### Writing to the Backbone directly
-If you need to pump a lot of data onto the IPC backbone you can publish to the bus directly.
+If you want to write messages other that notifications to onto the IPC backbone you can publish to the bus directly. Since this uses a PUB socket. Read up on Delivery Guarantees PUBSUB below.
 
 ```python
 requester.send('PUB_PORT')
@@ -124,7 +125,6 @@ topic = notification['subject']
 payload = json.dumps(notification)
 publisher.send_multipart((topic,payload))
 ```
-It is generally recommended to use Pupil remote as an intermediary. Use this only if you need to send more than 30 messages a second or so.
 
 ##Delivery guarantees ZMQ
 ZMQ is a great abstraction for us. Its super fast, has a multitude of bindings and solves a lot of the nitty gritty networking problems we don't want to deal with. Since my writing with not do it any justice I recommend reading the ZMQ guide if you have the time. Below are some insights form the guide that a relevant for our use cases.
@@ -149,4 +149,3 @@ When writing to the Backbone via REQREP we will get confirmations/replys for eve
 ### Delivery Guarantees in general
 We use TCP in zmq, it is generally a reliable transport. The app communicates to the IPC Backbone via localhost loopback, this is *very* reliable. I have not been able to produce a dropped message for network reasons on localhost. 
 However, unreliable, congested networks (wifi with many actors.) can cause problems when talking and listning to Pupil Capture/Service from a different machine. If using a unreliable network we will need to design our scripts and apps so that interfaces are able to deal with dropped messages.
-

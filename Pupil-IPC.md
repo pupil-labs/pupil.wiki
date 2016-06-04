@@ -111,7 +111,7 @@ print req.recv()
 Pupil remote will only forward messages of the notify topic. If you need to send other topics see below.
 
 ### Writing to the Backbone directly
-If you want to write messages other that notifications to onto the IPC backbone you can publish to the bus directly. Since this uses a PUB socket. Read up on Delivery Guarantees PUBSUB below.
+If you want to write messages other that notifications to onto the IPC backbone you can publish to the bus directly. Since this uses a PUB socket, you should read up on Delivery Guarantees PUBSUB below.
 
 ```python
 requester.send('PUB_PORT')

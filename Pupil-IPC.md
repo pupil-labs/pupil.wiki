@@ -51,7 +51,7 @@ exmaple here
 ```
 
 ## Connecting to the Backbone via Pupil Remote
-If you want to tap into the backbone you will not only need the IP address but also the session unique port. You can get these by talking to Pupil Remote:
+If you want to tap into the IPC backbone you will not only need the IP address but also the session unique port. You can get these by talking to 'Pupil Remote':
 ```python
 import zmq
 ctx = zmq.Context()
@@ -65,7 +65,7 @@ sub_port = requester.recv()
 ```
 
 ### Reading from the Backbone
-Subscribe to desired topics and receive all relevant messages (Meaning messages who's topic prefix matches the subscription). Be aware that the IPC Backbone can carry a lot of data. Do not subscribe to the whole stream unless you know that your code can drink from a firehose. Otherwise you become `the snail`, see Delivery Guarantees REQREP.
+Subscribe to desired topics and receive all relevant messages (Meaning messages who's topic prefix matches the subscription). Be aware that the IPC Backbone can carry a lot of data. Do not subscribe to the whole stream unless you know that your code can drink from a firehose. (Otherwise you become `the snail`, see Delivery Guarantees REQREP.)
 
 ```python 
 #...continued from above
@@ -94,9 +94,9 @@ req.send_multipart((topic,payload))
 print req.recv()
 ```
 
-We say reliable transport because pupil remote will confirm every notification we send with 'Notifaction received.'. When we get this message we have a guarantee that the notification is on the IPC Backbone.
+We say reliable transport because pupil remote will confirm every notification we send with 'Notification received.'. When we get this message we have a guarantee that the notification is on the IPC Backbone.
 
-If we listen to the backbone using our subscriber from above, we will see the message again since we are subscribed to all notifications.
+If we listen to the backbone using our subscriber from above, we will see the message again because we had subscribed to all notifications.
 
 Pupil remote has a few additional commands that are useful:
 ```python
@@ -111,7 +111,7 @@ print req.recv()
 Pupil remote will only forward messages of the notify topic. If you need to send other topics see below.
 
 ### Writing to the Backbone directly
-If you want to write messages other that notifications to onto the IPC backbone you can publish to the bus directly. Since this uses a PUB socket, you should read up on Delivery Guarantees PUBSUB below.
+If you want to write messages other that notifications to onto the IPC backbone you can publish to the bus directly. Because this uses a PUB socket, you should read up on Delivery Guarantees PUBSUB below.
 
 ```python
 requester.send('PUB_PORT')
@@ -139,12 +139,14 @@ ZMQ PUB SUB will make no guarantees for delivery. Reasons for dropped messages a
  - `The Snail`: If SUB sockets do not consume delivered messages fast enough they start dropping them. *3
 
 *1 In Pupil we prevent this by waiting until a connection has been made. See zmq_tools.
-*2 Since caching all massages ever is not an option this is not really considered a problem of the transport.
-*3 In Pupil we pay close attention to be fast enough or to subscribe only to low volume topics. Dropping messages in this case is by design. It is better than stalling producers of data when queues fill up or running out of memory.
+
+*2 Since caching all massages in the sender or proxy is not an option this is not really considered a problem of the transport.
+
+*3 In Pupil we pay close attention to be fast enough or to subscribe only to low volume topics. Dropping messages in this case is by design. It is better than stalling data producers or running out of memory.
 
 
 ### Delivery Guarantees REQREP
-When writing to the Backbone via REQREP we will get confirmations/replys for every message sent. REPREQ requires lockstep communication that is always initiated from the actor connecting to Pupil Capture/Service. It does not suffer the above issues. 
+When writing to the Backbone via REQREP we will get confirmations/replies for every message sent. Since REPREQ requires lockstep communication that is always initiated from the actor connecting to Pupil Capture/Service. It does not suffer the above issues. 
 
 ### Delivery Guarantees in general
 We use TCP in zmq, it is generally a reliable transport. The app communicates to the IPC Backbone via localhost loopback, this is *very* reliable. I have not been able to produce a dropped message for network reasons on localhost. 

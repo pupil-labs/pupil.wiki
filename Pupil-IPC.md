@@ -97,7 +97,7 @@ while True:
 ```
 
 ### Writing to the Backbone from outside 
-Just a we can receive any message on the IPC backbone we can also send notification. Pupil Remote acts as an intermediary for reliable transport:
+You can send notifications to the IPC Backbone for everybody to read as well. Pupil Remote acts as an intermediary for reliable transport:
 
 ```python
 notification = {'subject':'recording.should_start', 'session_name':'my session'}
@@ -121,7 +121,7 @@ current_pupil_time = float(req.recv())
 req.send('T 1000')
 print req.recv() 
 ```
-Pupil remote will only forward messages of the notify topic. If you need to send other topics see below.
+Pupil remote will only forward messages of the `notify` topic. If you need to send other topics see below.
 
 ### Writing to the Backbone directly
 If you want to write messages other that notifications to onto the IPC backbone you can publish to the bus directly. Because this uses a PUB socket, you should read up on Delivery Guarantees PUBSUB below.
@@ -166,7 +166,31 @@ We use TCP in zmq, it is generally a reliable transport. The app communicates to
 However, unreliable, congested networks (wifi with many actors.) can cause problems when talking and listning to Pupil Capture/Service from a different machine. If using a unreliable network we will need to design our scripts and apps so that interfaces are able to deal with dropped messages.
 
 ## Latency and Throughput
-TODO.
+Latency is bound by the latency of the network. On the same machine we can use the loopback interface and do a quick test to understand delay and jitter of Pupil Remote:
+```python
+for x in range(100):
+    sleep(0.003) #simulate spaced requests as in real world
+    t = time()
+    requester.send('t')
+    requester.recv()
+    ts.append(time()-t)
+print min(ts), sum(ts)/len(ts), max(ts) 
+>>>0.000266075134277 0.000597472190857 0.00339102745056
+```
+
+and when talking directly to the IPC backbone and waiting to the same message to appear to the subscriber:
+
+```python
+for x in range(100):
+    sleep(0.003)  #simulate spaced requests as in real world
+    t = time()
+    publisher.notify({'subject':'pingback_test'})
+    monitor.recv()
+    ts.append(time()-t)
+print min(ts), sum(ts)/len(ts) , max(ts)
+>>>0.000180959701538 0.000300960540771 0.000565052032471
+```
+
 
 ## With great power comes great responsibility
 You can send a message anywhere in the app. Don't send something that crashes that anywhere.

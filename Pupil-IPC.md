@@ -173,7 +173,7 @@ When writing to the Backbone via REQREP we will get confirmations/replies for ev
 We use TCP in zmq, it is generally a reliable transport. The app communicates to the IPC Backbone via localhost loopback, this is *very* reliable. I have not been able to produce a dropped message for network reasons on localhost. 
 However, unreliable, congested networks (wifi with many actors.) can cause problems when talking and listning to Pupil Capture/Service from a different machine. If using a unreliable network we will need to design our scripts and apps so that interfaces are able to deal with dropped messages.
 
-## Latency and Throughput
+## Latency
 Latency is bound by the latency of the network. On the same machine we can use the loopback interface and do a quick test to understand delay and jitter of Pupil Remote:
 ```python
 for x in range(100):
@@ -198,6 +198,13 @@ for x in range(100):
 print min(ts), sum(ts)/len(ts) , max(ts)
 >>>0.000180959701538 0.000300960540771 0.000565052032471
 ```
+
+###Throughput
+ZMQ is highly optimised for speed. 
+
+During a test we have run dual 120fps eye tracking with a dummy gaze mapper that turned every pupil datum into a gaze datum. This is effectively 480 messages/sec. The main process running the `IPC backbone proxi` showed a cpu load of `3%` on my macbook air. 
+
+Artificially increasing the pupil messages by a factor 100 increases the message load to  24.000 pupil messages/sec. At this rate the gaze mapper cannot keep up but the `IPC backbone proxi` runs at only `38%` cpu load.
 
 
 ## With great power comes great responsibility

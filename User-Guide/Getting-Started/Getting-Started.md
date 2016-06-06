@@ -156,7 +156,6 @@ If headset is plugged in and detected, `World` and `Eye` windows will open and d
 Below are the various windows we will interface with throughout the application. 
 <br>
 
-
 ### World Window
 
 The `World` window is the main control center for `Pupil Capture`. It  displays a real-time video feed of your field of view (FOV), camera controls for the world view, controls for plugins like calibration, recording, streaming, and more.

@@ -1,9 +1,6 @@
 # Intro
 
-This page outlines the way Pupil Capture and Pupil Service do their IPC and how to read and write to Pupil Capture and Service.
-
-This page defines the message protocol for that is used by Pupil Capture and Pupil Service
-
+This page outlines the way `Pupil Capture` and `Pupil Service` communicate via a message bus internally and how to read and write to this bus form another application on the same machine or on a remote machine.
 
 
 ## The IPC Backbone
@@ -199,12 +196,14 @@ print min(ts), sum(ts)/len(ts) , max(ts)
 >>>0.000180959701538 0.000300960540771 0.000565052032471
 ```
 
-###Throughput
-ZMQ is highly optimised for speed. 
 
+###Throughput
 During a test we have run dual 120fps eye tracking with a dummy gaze mapper that turned every pupil datum into a gaze datum. This is effectively 480 messages/sec. The main process running the `IPC backbone proxi` showed a cpu load of `3%` on my macbook air. 
 
 Artificially increasing the pupil messages by a factor 100 increases the message load to  24.000 pupil messages/sec. At this rate the gaze mapper cannot keep up but the `IPC backbone proxi` runs at only `38%` cpu load.
+
+It appears ZMQ is indeed highly optimised for speed. 
+
 
 
 ## With great power comes great responsibility

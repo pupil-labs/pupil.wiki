@@ -19,14 +19,17 @@ Example: The eye process sends pupil data onto the IPC Backbone. The gaze mapper
 ## Message Format
 Currently all messages on the IPC Backbone are multipart messages containing two messages frames:
 
-Frame 1 contains a string we call `topic`. Examples are : `pupil.0`, `gaze`, `logging.info`, notification.recording.has_started'
+ - `Frame 1` contains a string we call `topic`. Examples are : `pupil.0`, `logging.info`, `notification.recording.has_started`
 
-Frame 2 contains a json encoded dictionary with key value pairs. This is the actual message. We choose json as the serialiser due to its proliferation and decent speed.  
+ - `Frame 2` contains a json encoded dictionary with `key`:`value` pairs. This is the actual message. We choose json as the serialiser due to its proliferation and decent speed.  
 
 ### Pupil and Gaze Messages
-This is high volume traffic. pupil data is send from the eye0 and eye1 process. gaze mappers receive this data and publish gaze messages.
+Pupil data is send from the eye0 and eye1 process with topic `pupil.0`/`pupil.1`. gaze mappers receive this data and publish messages with topic `gaze`. Example `pupil` message: 
 ```python
-('pupil.0', {'diameter': 92.4450351347, 'confidence': 0.9986412066, 'projected_sphere': {'axes': [400.5235138265, 400.5235138265], 'angle': 90.0, 'center': [240.3164804152, 243.842873636]}, 'model_id': 1, 'timestamp': 123067.177618013, 'model_confidence': 0.8049109973, 'model_birth_timestamp': 123011.36560298, 'id': 0, 'phi': -1.8997389857, 'sphere': {'radius': 12.0, 'center': [-4.7747620402, 0.230271043, 37.1513768514]}, 'diameter_3d': 3.8605282008, 'ellipse': {'axes': [75.475922102, 92.4450351347], 'angle': -21.7620924999, 'center': [115.0446652426, 288.3183483897]}, 'norm_pos': [0.17975728940000002, 0.3993367742], 'theta': 1.7221210994, 'circle_3d': {'radius': 1.9302641004, 'center': [-8.606972898, 2.0392458162, 25.9245442521], 'normal': [-0.3193509048, 0.1507478978, -0.9355693833000001]}, 'method': '3d c++'})
+# message topic:
+'pupil.0'
+# message payload, a pupil datum dict:
+{'diameter': 92.4450351347, 'confidence': 0.9986412066, 'projected_sphere': {'axes': [400.5235138265, 400.5235138265], 'angle': 90.0, 'center': [240.3164804152, 243.842873636]}, 'model_id': 1, 'timestamp': 123067.177618013, 'model_confidence': 0.8049109973, 'model_birth_timestamp': 123011.36560298, 'id': 0, 'phi': -1.8997389857, 'sphere': {'radius': 12.0, 'center': [-4.7747620402, 0.230271043, 37.1513768514]}, 'diameter_3d': 3.8605282008, 'ellipse': {'axes': [75.475922102, 92.4450351347], 'angle': -21.7620924999, 'center': [115.0446652426, 288.3183483897]}, 'norm_pos': [0.17975728940000002, 0.3993367742], 'theta': 1.7221210994, 'circle_3d': {'radius': 1.9302641004, 'center': [-8.606972898, 2.0392458162, 25.9245442521], 'normal': [-0.3193509048, 0.1507478978, -0.9355693833000001]}, 'method': '3d c++'})
 ```
 
 
@@ -34,24 +37,30 @@ This is high volume traffic. pupil data is send from the eye0 and eye1 process. 
 Pupil uses special messages called `notifications` to coordinate all activities. Notifications are dictionaries with the required field `subject`. Subjects are grouped by categories `category.command_or_statement`. Example: `recording.should_stop`
 
 ```python
-n = {'subject':'recording.should_start', 'session_name':'my session'}
+# message topic:
+'notify.recording.should_start'
+# message payload, a notification dict
+{'subject':'recording.should_start', 'session_name':'my session'}
 ```
-The message topic is a combination of the keyword `notify.` and the notification subject:
+
+The message topic conruction in python:
 ```python
 topic = 'notify'+'.'+n['subject'] # notify.recording.should_start
 ```
-You should also use this format for coordination with the app. In stark contrast to gaze and pupil, the notify topic should not be used at high volume. If you find that you need to write more that 10 messages a second, its probably not a notification but other data, make a new topic instead.
 
-### Logging Messages
+You should use the `notification` format for coordination with the app. It is automatically made available to all plugins in their `on_notify` callback.
+
+In stark contrast to gaze and pupil, the notify topic should not be used at high volume. If you find that you need to write more that 10 messages a second, its probably not a notification but other data, make a custom topic instead.
+
+### Log Messages
 Pupil send all log messages onto the IPC as well. 
 The topic is `logging.log_level_name` (debug,info,warning,error,...) 
 The message is a dictionary that contains all attributes of the python logging.record instance.
 ```python
-('logging.warning', {'threadName': 'MainThread', 'name': 'eye', 'thread': 140735165432592L, 'created': 
-1465210820.609704, 'process': 14239, 'processName': 'eye0', 'args': [], 'module': 'eye', 'filename': 'eye.py', 
-'levelno': 30, 'msecs': 609.7040176392, 'pathname': '/Users/mkassner/Pupil/pupil_code/pupil_src/capture/eye.py', 
-'lineno': 299, 'exc_text': None, 'exc_info': None, 'funcName': 'eye', 'relativeCreated': 4107.3870658875, 
-'levelname': 'WARNING', 'msg': 'Process started.'})
+# message topic:
+'logging.warning' 
+# message payload, logging record attributes as dict:
+{'levelname': 'WARNING', 'msg': 'Process started.', 'threadName': 'MainThread', 'name': 'eye', 'thread': 140735165432592L, 'created': 1465210820.609704, 'process': 14239, 'processName': 'eye0', 'args': [], 'module': 'eye', 'filename': 'eye.py', 'levelno': 30, 'msecs': 609.7040176392, 'pathname': '/Users/mkassner/Pupil/pupil_code/pupil_src/capture/eye.py', 'lineno': 299, 'exc_text': None, 'exc_info': None, 'funcName': 'eye', 'relativeCreated': 4107.3870658875})
 ```
 
 ## Connecting to the Backbone via Pupil Remote
@@ -69,7 +78,7 @@ sub_port = requester.recv()
 ```
 
 ### Reading from the Backbone
-Subscribe to desired topics and receive all relevant messages (Meaning messages who's topic prefix matches the subscription). Be aware that the IPC Backbone can carry a lot of data. Do not subscribe to the whole stream unless you know that your code can drink from a firehose. (Otherwise you become `the snail`, see Delivery Guarantees REQREP.)
+Subscribe to desired topics and receive all relevant messages (Meaning messages who's topic prefix matches the subscription). Be aware that the IPC Backbone can carry a lot of data. Do not subscribe to the whole stream unless you know that your code can drink from a firehose. (If it can not, you become `the snail`, see Delivery Guarantees REQREP.)
 
 ```python 
 #...continued from above

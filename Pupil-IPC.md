@@ -46,8 +46,12 @@ You should also use this format for coordination with the app. In stark contrast
 Pupil send all log messages onto the IPC as well. 
 The topic is `logging.log_level_name` (debug,info,warning,error,...) 
 The message is a dictionary that contains all attributes of the python logging.record instance.
-```json
-('logging.warning', {'threadName': 'MainThread', 'name': 'eye', 'thread': 140735165432592L, 'created': 1465210820.609704, 'process': 14239, 'processName': 'eye0', 'args': [], 'module': 'eye', 'filename': 'eye.py', 'levelno': 30, 'msecs': 609.7040176392, 'pathname': '/Users/mkassner/Pupil/pupil_code/pupil_src/capture/eye.py', 'lineno': 299, 'exc_text': None, 'exc_info': None, 'funcName': 'eye', 'relativeCreated': 4107.3870658875, 'levelname': 'WARNING', 'msg': 'Process started.'})
+```python
+('logging.warning', {'threadName': 'MainThread', 'name': 'eye', 'thread': 140735165432592L, 'created': 
+1465210820.609704, 'process': 14239, 'processName': 'eye0', 'args': [], 'module': 'eye', 'filename': 'eye.py', 
+'levelno': 30, 'msecs': 609.7040176392, 'pathname': '/Users/mkassner/Pupil/pupil_code/pupil_src/capture/eye.py', 
+'lineno': 299, 'exc_text': None, 'exc_info': None, 'funcName': 'eye', 'relativeCreated': 4107.3870658875, 
+'levelname': 'WARNING', 'msg': 'Process started.'})
 ```
 
 ## Connecting to the Backbone via Pupil Remote

@@ -1,12 +1,14 @@
 # Intro
 
-This page outlines the way `Pupil Capture` and `Pupil Service` communicate via a message bus internally and how to read and write to this bus form another application on the same machine or on a remote machine.
+This page outlines the way `Pupil Capture` and `Pupil Service` communicate via a message bus internally and how to read and write to this bus from another application on the same machine or on a remote machine.
 
 
 ## The IPC Backbone
+
 Starting with `v0.8` `Pupil Capture` and a new App called `Pupil Service` use a [ZeroMQ](http://http://zeromq.org/) PUBSUB Proxy as its messaging bus. We call it the 'IPC Backbone'. The IPC Backbone runs as a thread in the main process. (Note that the main process does not do any CPU heavy work. It only run the proxy, launches other processes and does a few other light tasks.)
 
 ### IPC Backbone use by Pupil Capture and Service 
+
 The IPC Backbone has a `SUB` and a `PUB` address. Both are bound to a random port on app launch and known to all components of the app. All processes and threads within the app use the IPC backbone to communicate.
  - Using a `ZMQ PUB` socket other actors in the app connect to the `pub_port` of the Backbone and publish messages to the IPC Backbone.
  - Using a `ZMQ SUB` socket other actors connect to the `sub_port` of the Backbone to subscribe to parts of the message stream.
@@ -14,6 +16,7 @@ The IPC Backbone has a `SUB` and a `PUB` address. Both are bound to a random por
 Example: The eye process sends pupil data onto the IPC Backbone. The gaze mappers in the world process receive this data, generate gaze data and publish it on the IPC Backbone. World, Launcher and Eye exchange control messages on the bus for coordination.
 
 ## Message Format
+
 Currently all messages on the IPC Backbone are multipart messages containing two messages frames:
 
  - `Frame 1` contains a string we call `topic`. Examples are : `pupil.0`, `logging.info`, `notification.recording.has_started`
@@ -31,6 +34,7 @@ Pupil data is send from the eye0 and eye1 process with topic `pupil.0/1`. gaze m
 
 
 ### Notification Message
+
 Pupil uses special messages called `notifications` to coordinate all activities. Notifications are dictionaries with the required field `subject`. Subjects are grouped by categories `category.command_or_statement`. Example: `recording.should_stop`
 
 ```python
@@ -40,20 +44,20 @@ Pupil uses special messages called `notifications` to coordinate all activities.
 {'subject':'recording.should_start', 'session_name':'my session'}
 ```
 
-The message topic conruction in python:
+The message topic constuction in python:
 ```python
-topic = 'notify'+'.'+n['subject'] # notify.recording.should_start
+topic = 'notify'+'.'+notification['subject']
 ```
 
-You should use the `notification` format for coordination with the app. It is automatically made available to all plugins in their `on_notify` callback and used in all Pupil Apps.
+You should use the `notification` topic for coordination with the app. All notifications on the IPC Backbone are automatically made available to all plugins in their `on_notify` callback and used in all Pupil Apps.
 
-In stark contrast to gaze and pupil, the notify topic should not be used at high volume. If you find that you need to write more that 10 messages a second, its probably not a notification but other data, make a custom topic instead.
+In stark contrast to gaze and pupil, the notify topic should not be used at high volume. If you find that you need to write more that 10 messages a second, its probably not a notification but another kind of data, make a custom topic instead.
 
 ### Log Messages
+
 Pupil sends all log messages onto the IPC. 
 
-The topic is `logging.log_level_name` (debug,info,warning,error,...) 
-The message is a dictionary that contains all attributes of the python `logging.record` instance.
+The topic is `logging.log_level_name` (debug,info,warning,error,...). The message is a dictionary that contains all attributes of the python `logging.record` instance.
 
 ```python
 # message topic:
@@ -63,6 +67,7 @@ The message is a dictionary that contains all attributes of the python `logging.
 ```
 
 ## Connecting to the Backbone via Pupil Remote
+
 If you want to tap into the IPC backbone you will not only need the IP address but also the session unique port. You can get these by talking to 'Pupil Remote':
 ```python
 import zmq
@@ -77,6 +82,7 @@ sub_port = requester.recv()
 ```
 
 ### Reading from the Backbone
+
 Subscribe to desired topics and receive all relevant messages (Meaning messages who's topic prefix matches the subscription). Be aware that the IPC Backbone can carry a lot of data. Do not subscribe to the whole stream unless you know that your code can drink from a firehose. (If it can not, you become `the snail`, see Delivery Guarantees REQREP.)
 
 ```python 
@@ -100,6 +106,7 @@ while True:
 ```
 
 ### Writing to the Backbone from outside 
+
 You can send notifications to the IPC Backbone for everybody to read as well. Pupil Remote acts as an intermediary for reliable transport:
 
 ```python
@@ -127,6 +134,7 @@ print req.recv()
 Pupil remote will only forward messages of the `notify` topic. If you need to send other topics see below.
 
 ### Writing to the Backbone directly
+
 If you want to write messages other that notifications to onto the IPC backbone you can publish to the bus directly. Because this uses a PUB socket, you should read up on Delivery Guarantees PUBSUB below.
 
 ```python
@@ -156,9 +164,9 @@ ZMQ PUB SUB will make no guarantees for delivery. Reasons for dropped messages a
  - `The Late joiner`: SUB Sockets will only receive messages that have been sent after they connect. *2
  - `The Snail`: If SUB sockets do not consume delivered messages fast enough they start dropping them. *3
 
-*1 In Pupil we prevent this by waiting until a connection has been made. See zmq_tools.
+*1 In Pupil we prevent this by waiting until a connection has been made. See `shared_modules/zmq_tools.py`.
 
-*2 Since caching all massages in the sender or proxy is not an option this is not really considered a problem of the transport.
+*2 Caching all massages in the sender or proxy is not an option. This is not really considered a problem of the transport.
 
 *3 In Pupil we pay close attention to be fast enough or to subscribe only to low volume topics. Dropping messages in this case is by design. It is better than stalling data producers or running out of memory.
 
@@ -168,10 +176,10 @@ When writing to the Backbone via REQREP we will get confirmations/replies for ev
 
 ### Delivery Guarantees in general
 We use TCP in zmq, it is generally a reliable transport. The app communicates to the IPC Backbone via localhost loopback, this is *very* reliable. I have not been able to produce a dropped message for network reasons on localhost. 
-However, unreliable, congested networks (wifi with many actors.) can cause problems when talking and listning to Pupil Capture/Service from a different machine. If using a unreliable network we will need to design our scripts and apps so that interfaces are able to deal with dropped messages.
+However, unreliable, congested networks (wifi with many actors.) can cause problems when talking and listening to Pupil Capture/Service from a different machine. If using a unreliable network we will need to design our scripts and apps so that interfaces are able to deal with dropped messages.
 
 ## Latency
-Latency is bound by the latency of the network. On the same machine we can use the loopback interface and do a quick test to understand delay and jitter of Pupil Remote:
+Latency is bound by the latency of the network. On the same machine we can use the loopback interface (localhost) and do a quick test to understand delay and jitter of Pupil Remote requests ...
 ```python
 for x in range(100):
     sleep(0.003) #simulate spaced requests as in real world
@@ -183,13 +191,13 @@ print min(ts), sum(ts)/len(ts), max(ts)
 >>>0.000266075134277 0.000597472190857 0.00339102745056
 ```
 
-and when talking directly to the IPC backbone and waiting to the same message to appear to the subscriber:
+... and when talking directly to the IPC backbone and waiting to the same message to appear to the subscriber:
 
 ```python
 for x in range(100):
     sleep(0.003)  #simulate spaced requests as in real world
     t = time()
-    publisher.notify({'subject':'pingback_test'})
+    publisher.notify({'subject':'pingback_test'}) #notify is a method of the Msg_Dispatcher class in zmq_tools.py
     monitor.recv()
     ts.append(time()-t)
 print min(ts), sum(ts)/len(ts) , max(ts)
@@ -197,14 +205,12 @@ print min(ts), sum(ts)/len(ts) , max(ts)
 ```
 
 
-###Throughput
+### Throughput
 During a test we have run dual 120fps eye tracking with a dummy gaze mapper that turned every pupil datum into a gaze datum. This is effectively 480 messages/sec. The main process running the `IPC backbone proxi` showed a cpu load of `3%` on my macbook air. 
 
 Artificially increasing the pupil messages by a factor 100 increases the message load to  24.000 pupil messages/sec. At this rate the gaze mapper cannot keep up but the `IPC backbone proxi` runs at only `38%` cpu load.
 
 It appears ZMQ is indeed highly optimised for speed. 
 
-
-
-## With great power comes great responsibility
+## Final remarks
 You can send a message anywhere in the app. Don't send something that crashes that anywhere.

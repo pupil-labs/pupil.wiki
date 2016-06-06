@@ -153,6 +153,7 @@ If headset is plugged in and detected, `World` and `Eye` windows will open and d
 <br>
 
 ## 2. Intro to the UI
+Below are the various windows we will interface with throughout the application. 
 <br>
 
 

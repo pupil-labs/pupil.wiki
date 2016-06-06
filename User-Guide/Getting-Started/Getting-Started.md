@@ -141,7 +141,7 @@ You can get started by using the guide below, there is a video tutorial at the e
 
 After placing the headset on the head, download and install the Pupil Capture application bundle. Open the Pupil Capture app, you will be presented with 2 windows – World and Eye.
 <br>
-<br>
+
 
 
 ## 1. Start Pupil Capture
@@ -154,7 +154,7 @@ After placing the headset on the head, download and install the Pupil Capture ap
 If headset is plugged in and detected, `World` and `Eye` windows will open and display the real-time video.
 
 <br>
-<br><br>
+<br>
 
 ## 2. Intro to the UI
 <br>

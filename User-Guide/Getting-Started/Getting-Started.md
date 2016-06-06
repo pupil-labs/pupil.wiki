@@ -169,7 +169,6 @@ Let's get familiar with the `World` window.
 
 <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/world-callout.png" width="100%">
 <br>
-<br>
 <br><br>
   1. **Graphs** - this area contains performance graphs. You can monitor `CPU` and `FPS` as well as the `Confidence` of the pupil detection algorithm.  
   1. **Sidebar** - The main GUI for the `World` window is a sidebar. Click the `<|` icons to expand sidebar and sub-menus and  `|||` to collapse. The sidebar is scrollable. Plugins will launch new sub-menus in the sidebar.
@@ -182,7 +181,8 @@ Let's take a closer look at the `General` sub-menu.
 <div align='center'>
   <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/world-sidebar-callout.png" width="40%">
 </div>
-
+<br>
+<br>
   1. **Detection and mapping mode** - you can select `2d` or `3d` detection and mapping mode. Read more about the differences here (to come.).
   1. **Detect eye0** and **Detect eye1** - these toggled buttons launch and stop eye processes in a new `Eye` window. Your selection will be saved for the next time `Pupil Capture` is opened.
   1. **Open plugin** - select a plugin from the drop down list. A plugin sub-menu will be added to the GUI with (optional) hot key. Read more about Pupil Capture plugins [here](https://github.com/pupil-labs/pupil/wiki/Plugin-Guide).

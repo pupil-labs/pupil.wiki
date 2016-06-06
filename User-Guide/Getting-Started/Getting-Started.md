@@ -1,5 +1,6 @@
 # Welcome to Pupil
 
+
 This guide will lead you through a basic workflow with Pupil hardware and software.
 
 <img align="left" height="150" src="media/icons/Pupil_Logo_wiki-03.png">
@@ -29,12 +30,13 @@ You should already be wearing the headset, with the device plugged into your com
 <div align='center'>
   <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/headset/pupil-headset.png" width="80%">
 </div>
-Above is an illustration of a Pupil Headset with high speed world camera and 120hz binocular eye cameras. Depending on your configuration, your headset might look different, but working principles are the same.
-<br>
-<br>
-<br>
 
-## Additional parts
+Above is an illustration of a Pupil Headset with high speed world camera and 120hz binocular eye cameras. Depending on your configuration, your headset might look different, but working principles are the same.
+
+
+<br>
+### Additional parts
+
 <br>
 
 Depending on your configuration, some additional parts may be included with your Pupil headset.
@@ -136,7 +138,6 @@ You can get started by using the guide below, there is a video tutorial at the e
 
 <br>
 <br>
-## Start Pupil Capture
 
 After placing the headset on the head, download and install the Pupil Capture application bundle. Open the Pupil Capture app, you will be presented with 2 windows – World and Eye.
 <br>
@@ -159,7 +160,7 @@ If headset is plugged in and detected, `World` and `Eye` windows will open and d
 <br>
 
 
-## World Window
+### World Window
 <br>
 <br>
 
@@ -201,7 +202,7 @@ Let's take a closer look at the `General` sub-menu.
   1. **Graph** - this area contains performance graphs. You can monitor `CPU` and `FPS`.
   1. **Sidebar** - the main GUI for the `World` window is a sidebar. Click the `<|` icons to expand sidebar and sub-menus and  `|||` to collapse. The sidebar is scrollable. Plugins will launch new sub-menus in the sidebar.
   1. **Pupil diameter** - <font color="red">Red</font> circles are visualizations of `pupil min` and `pupil max` diameter. The <font color="#2fff00">Green</font> circle is a visualization of the current apparent pupil diameter. <font color="blue">Blue</font> number in the center is the current apparent pupil diameter in pixels.  
-# 2.Pupil Detection
+## 3.Pupil Detection
   After focusing the eye camera, take a look at the Eye window. If the pupil is detected you will see a <font color='red'>red circle</font> around the edge of your pupil and a <font color='red'>red dot</font> at the center of your pupil.
 
   If the algorithm's detection confidence is high, the red circle will be opaque. If confidence diminishes the circle will become more transparent.
@@ -399,7 +400,7 @@ Below is an example of an export.
 If after following the getting started steps you require a walkthrough, these can be found below.
 Click the screenshots to see a **video walkthrough** of Pupil Capture and Pupil Player.
 Turn on closed captions `CC` to read annotations in the video.
-## Pupil Capture
+### Pupil Capture
 <p align="center">
   <a href="https://youtu.be/Fxll-vPFa90">
     <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/basic_workflow_video_capture_poster_frame_v07.png" width="100%">

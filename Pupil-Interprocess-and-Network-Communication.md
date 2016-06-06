@@ -1,5 +1,3 @@
-# Intro
-
 This page outlines the way `Pupil Capture` and `Pupil Service` communicate via a message bus internally and how to read and write to this bus from another application on the same machine or on a remote machine.
 
 

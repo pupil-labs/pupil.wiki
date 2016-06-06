@@ -132,7 +132,6 @@ It is **very important** that your eye camera(s) are in focus. You will not achi
 
 
 # First Steps
-<br>
 
 You can get started by using the guide below, there is a video tutorial at the end if you are still having issues. If you are looking for more comprehensive guide, jump to the user guide for more details.
 

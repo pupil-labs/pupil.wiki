@@ -26,7 +26,7 @@ Frame 2 contains a json encoded dictionary with key value pairs. This is the act
 ### Pupil and Gaze Messages
 This is high volume traffic. pupil data is send from the eye0 and eye1 process. gaze mappers receive this data and publish gaze messages.
 ```python
-example here
+('pupil.0', {'diameter': 92.4450351347, 'confidence': 0.9986412066, 'projected_sphere': {'axes': [400.5235138265, 400.5235138265], 'angle': 90.0, 'center': [240.3164804152, 243.842873636]}, 'model_id': 1, 'timestamp': 123067.177618013, 'model_confidence': 0.8049109973, 'model_birth_timestamp': 123011.36560298, 'id': 0, 'phi': -1.8997389857, 'sphere': {'radius': 12.0, 'center': [-4.7747620402, 0.230271043, 37.1513768514]}, 'diameter_3d': 3.8605282008, 'ellipse': {'axes': [75.475922102, 92.4450351347], 'angle': -21.7620924999, 'center': [115.0446652426, 288.3183483897]}, 'norm_pos': [0.17975728940000002, 0.3993367742], 'theta': 1.7221210994, 'circle_3d': {'radius': 1.9302641004, 'center': [-8.606972898, 2.0392458162, 25.9245442521], 'normal': [-0.3193509048, 0.1507478978, -0.9355693833000001]}, 'method': '3d c++'})
 ```
 
 
@@ -46,8 +46,8 @@ You should also use this format for coordination with the app. In stark contrast
 Pupil send all log messages onto the IPC as well. 
 The topic is `logging.log_level_name` (debug,info,warning,error,...) 
 The message is a dictionary that contains all attributes of the python logging.record instance.
-```python
-exmaple here
+```json
+('logging.warning', {'threadName': 'MainThread', 'name': 'eye', 'thread': 140735165432592L, 'created': 1465210820.609704, 'process': 14239, 'processName': 'eye0', 'args': [], 'module': 'eye', 'filename': 'eye.py', 'levelno': 30, 'msecs': 609.7040176392, 'pathname': '/Users/mkassner/Pupil/pupil_code/pupil_src/capture/eye.py', 'lineno': 299, 'exc_text': None, 'exc_info': None, 'funcName': 'eye', 'relativeCreated': 4107.3870658875, 'levelname': 'WARNING', 'msg': 'Process started.'})
 ```
 
 ## Connecting to the Backbone via Pupil Remote

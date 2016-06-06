@@ -7,12 +7,12 @@ This page defines the message protocol for that is used by Pupil Capture and Pup
 
 
 ## The IPC Backbone
-Starting with v0.8 Pupil Capture and the new App called Pupil Service use a ZMQ PUBSUB Proxy as its messaging bus. We call it the IPC Backbone. The IPC Backbone runs as a thread in the main process. (Note that the main process does not do any CPU heavy work. It only run the proxy, launches other processes and does a few other light tasks.)
+Starting with `v0.8` `Pupil Capture` and a new App called `Pupil Service` use a [ZeroMQ](http://http://zeromq.org/) PUBSUB Proxy as its messaging bus. We call it the 'IPC Backbone'. The IPC Backbone runs as a thread in the main process. (Note that the main process does not do any CPU heavy work. It only run the proxy, launches other processes and does a few other light tasks.)
 
 ### IPC Backbone use by Pupil Capture and Service 
-The IPC Backbone has a SUB and a PUB address. Both are bound to a random port on app launch and known to all components of the app. All processes and threads within the app use the IPC backbone to communicate.
- - Using a ZMQ PUB socket other actors in the app connect to the PUB port and publish messages to the IPC Backbone.
- - Using a ZMQ SUB socket other actors connect to the SUB port to subscribe the parts of the message stream.
+The IPC Backbone has a `SUB` and a `PUB` address. Both are bound to a random port on app launch and known to all components of the app. All processes and threads within the app use the IPC backbone to communicate.
+ - Using a `ZMQ PUB` socket other actors in the app connect to the `pub_port` of the Backbone and publish messages to the IPC Backbone.
+ - Using a `ZMQ SUB` socket other actors connect to the `sub_port` of the Backbone to subscribe to parts of the message stream.
 
 Example: The eye process sends pupil data onto the IPC Backbone. The gaze mappers in the world process receive this data, generate gaze data and publish it on the IPC Backbone. World, Launcher and Eye exchange control messages on the bus for coordination.
 
@@ -21,7 +21,7 @@ Currently all messages on the IPC Backbone are multipart messages containing two
 
  - `Frame 1` contains a string we call `topic`. Examples are : `pupil.0`, `logging.info`, `notification.recording.has_started`
 
- - `Frame 2` contains a json encoded dictionary with `key`:`value` pairs. This is the actual message. We choose json as the serialiser due to its proliferation and decent speed.  
+ - `Frame 2` contains a [json](https://en.wikipedia.org/wiki/JSON) encoded dictionary with `key`:`value` pairs. This is the actual message. We choose json as the serialiser due to its proliferation (encoders exist for almost every language) and decent speed and human readability.  
 
 ### Pupil and Gaze Messages
 Pupil data is send from the eye0 and eye1 process with topic `pupil.0`/`pupil.1`. gaze mappers receive this data and publish messages with topic `gaze`. Example `pupil` message: 
@@ -48,14 +48,16 @@ The message topic conruction in python:
 topic = 'notify'+'.'+n['subject'] # notify.recording.should_start
 ```
 
-You should use the `notification` format for coordination with the app. It is automatically made available to all plugins in their `on_notify` callback.
+You should use the `notification` format for coordination with the app. It is automatically made available to all plugins in their `on_notify` callback and used in all Pupil Apps.
 
 In stark contrast to gaze and pupil, the notify topic should not be used at high volume. If you find that you need to write more that 10 messages a second, its probably not a notification but other data, make a custom topic instead.
 
 ### Log Messages
-Pupil send all log messages onto the IPC as well. 
+Pupil sends all log messages onto the IPC. 
+
 The topic is `logging.log_level_name` (debug,info,warning,error,...) 
-The message is a dictionary that contains all attributes of the python logging.record instance.
+The message is a dictionary that contains all attributes of the python `logging.record` instance.
+
 ```python
 # message topic:
 'logging.warning' 
@@ -84,8 +86,12 @@ Subscribe to desired topics and receive all relevant messages (Meaning messages 
 #...continued from above
 subscriber = ctx.socket(zmq.SUB)
 subscriber.connect('tcp://%s:%s'%(ip,sub_port)) 
-subscriber.set(zmq.SUBSCRIBE, 'notify.') #receive all notifications
-subscriber.set(zmq.SUBSCRIBE, 'logging.error') #receive error notifications
+subscriber.set(zmq.SUBSCRIBE, 'notify.') #receive all notification messages
+subscriber.set(zmq.SUBSCRIBE, 'logging.error') #receive logging error messages
+#subscriber.set(zmq.SUBSCRIBE, '') #receive everything (dont do this)
+# you can setup multiple subscriber sockets
+# Sockets can be polled or read in different threads.
+
 
 # we need a json serialiser 
 import json 
@@ -140,8 +146,10 @@ publisher.send_multipart((topic,payload))
 ```
 
 ##Delivery guarantees ZMQ
-ZMQ is a great abstraction for us. Its super fast, has a multitude of bindings and solves a lot of the nitty gritty networking problems we don't want to deal with. Since my writing with not do it any justice I recommend reading the ZMQ guide if you have the time. Below are some insights form the guide that a relevant for our use cases.
+ZMQ is a great abstraction for us. Its super fast, has a multitude of language bindings and solves a lot of the nitty gritty networking problems we don't want to deal with. Since this writing with not do ZMQ any justice I recommend reading the [ZMQ guide](http://zguide.zeromq.org/page:all) if you have the time. Below are some insights form the guide that a relevant for our use cases.
+
  - Messages are guaranteed to be delivered whole or not at all.
+ - Unlike bare TCP it is ok the connect before binding. 
  - ZMQ will try to repair broken connections if the background for us. 
  - It will deal with a lot of low level tcp handling so we don't have to.
 

@@ -287,41 +287,9 @@ Let's take a closer look at the `General` sub-menu.
 
 ## 4. Verify Successful Calibration
 
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
+<br>
 
-
-
-
-If the system has been calibrated correctly you will see a message "Calibration Successful"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+If the system has been calibrated correctly you will see a message "Calibration Successful". After calibration the red dot will point directly to the current gaze point. 
 
 
 ## 5. Record

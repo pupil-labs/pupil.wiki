@@ -24,7 +24,7 @@ Currently all messages on the IPC Backbone are multipart messages containing two
  - `Frame 2` contains a [json](https://en.wikipedia.org/wiki/JSON) encoded dictionary with `key`:`value` pairs. This is the actual message. We choose json as the serialiser due to its proliferation (encoders exist for almost every language) and decent speed and human readability.  
 
 ### Pupil and Gaze Messages
-Pupil data is send from the eye0 and eye1 process with topic `pupil.0`/`pupil.1`. gaze mappers receive this data and publish messages with topic `gaze`. Example `pupil` message: 
+Pupil data is send from the eye0 and eye1 process with topic `pupil.0/1`. gaze mappers receive this data and publish messages with topic `gaze`. Example `pupil` message: 
 ```python
 # message topic:
 'pupil.0'

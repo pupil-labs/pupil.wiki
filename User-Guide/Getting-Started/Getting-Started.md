@@ -135,8 +135,6 @@ It is **very important** that your eye camera(s) are in focus. You will not achi
 
 You can get started by using the guide below, there is a video tutorial at the end if you are still having issues. If you are looking for more comprehensive guide, jump to the user guide for more details.
 
-<br>
-<br>
 
 After placing the headset on the head, download and install the Pupil Capture application bundle. Open the Pupil Capture app, you will be presented with 2 windows – World and Eye.
 <br>
@@ -144,7 +142,6 @@ After placing the headset on the head, download and install the Pupil Capture ap
 
 
 ## 1. Start Pupil Capture
-<br>
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/icon/pupil-capture-pointer.png" width="15%">
@@ -167,11 +164,9 @@ Let's get familiar with the `World` window.
 
 <br>
 <br>
-<br>
-<br>
+
 
 <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/world-callout.png" width="100%">
-<br>
 <br>
 <br>
 
@@ -181,7 +176,8 @@ Let's get familiar with the `World` window.
   1. **Hot keys** - this area contains clickable buttons for plugins. Letters correspond to keyboard shortcuts. Example: press the `C` key to start calibrating or press the `R` key to start/stop recording.
 
 Let's take a closer look at the `General` sub-menu.
-
+<br>
+<br>
 <div align='center'>
   <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/world-sidebar-callout.png" width="40%">
 </div>

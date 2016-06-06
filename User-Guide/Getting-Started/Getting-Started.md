@@ -170,7 +170,7 @@ Let's get familiar with the `World` window.
 <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/world-callout.png" width="100%">
 <br>
 <br>
-
+<br><br>
   1. **Graphs** - this area contains performance graphs. You can monitor `CPU` and `FPS` as well as the `Confidence` of the pupil detection algorithm.  
   1. **Sidebar** - The main GUI for the `World` window is a sidebar. Click the `<|` icons to expand sidebar and sub-menus and  `|||` to collapse. The sidebar is scrollable. Plugins will launch new sub-menus in the sidebar.
   1. **Gaze dot** - the red dot shows where you are looking within the `world` FOV.

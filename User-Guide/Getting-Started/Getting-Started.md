@@ -4,7 +4,7 @@
 This guide will lead you through a basic workflow with Pupil hardware and software.
 
 <img align="left" height="150" src="media/icons/Pupil_Logo_wiki-03.png">
-<br>
+
 
 Once you have a Pupil Headset all you need to do is install the Pupil bundled apps on a computer running Linux, MacOS, or Windows. There are two ways to get up and running with Pupil.
 <br>

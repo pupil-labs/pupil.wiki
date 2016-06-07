@@ -100,6 +100,7 @@ Before you calibrate, make sure to properly adjust the headset to get optimal ey
   </tr>
 </tr>
 </table>
+<br>
 
 ### Focus Cameras
 It is **very important** that your eye camera(s) are in focus. You will not achieve optimal eye tracking performance with poorly focused cameras. Pupil cameras are focused manually using the focus tool to twist the lens of the eye camera and adjusting the focal depth.

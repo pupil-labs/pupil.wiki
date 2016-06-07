@@ -23,6 +23,7 @@ Windows <br>
 We are always working on new features, fixing bugs, and making improvements so make sure to visit the release page frequently to get the latest.
 
 
+<br>
 
 ### Introduction to the Pupil Headset
 
@@ -32,7 +33,6 @@ You should already be wearing the headset, with the device plugged into your com
 </div>
 
 Above is an illustration of a Pupil Headset with high speed world camera and 120hz binocular eye cameras. Depending on your configuration, your headset might look different, but working principles are the same.
-
 
 <br>
 ### Additional parts
@@ -57,6 +57,7 @@ Depending on your configuration, some additional parts may be included with your
   </td>
 </tr>  
 </table>
+<br>
 
 ## Pupil headset adjustments
 <br>

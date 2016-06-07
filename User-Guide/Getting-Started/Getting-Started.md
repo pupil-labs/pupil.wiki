@@ -255,7 +255,7 @@ Let's take a closer look at the `General` sub-menu.
 
   In order to know what someone is looking at -- their `gaze` -- we first need to find out how these two streams of information are correlated. This is what we call calibration.
 
-## 3. Screen Marker Calibration Method
+## 4. Screen Marker Calibration Method
   Go to the `World` window.
 
   <table>
@@ -281,14 +281,14 @@ Let's take a closer look at the `General` sub-menu.
   There are other calibration methods and lots more information about how calibration works -- read more on [calibration](Pupil-Capture#calibration).
 
 
-## 4. Verify Successful Calibration
+## 5. Verify Successful Calibration
 
 <br>
 
 If the system has been calibrated correctly you will see a message "Calibration Successful". After calibration the red dot will point directly to the current gaze point. 
 
 
-## 5. Record
+## 6. Record
 Once calibrated, you can start capturing data.
 
 This means that Pupil Capture will save the world video stream and all corresponding gaze data in a folder.
@@ -321,7 +321,7 @@ The default `recordings` directory will have the following hierarchy.
     * 003
     * ###
 
-## 6. Open Pupil Player
+## 7. Open Pupil Player
 Now that you have recorded some data, you can play back the video and visualize gaze data, marker data, and more.
 
 <p align="center">

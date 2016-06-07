@@ -194,7 +194,8 @@ Let's take a closer look at the `General` sub-menu.
 
   1. **Graph** - this area contains performance graphs. You can monitor `CPU` and `FPS`.
   1. **Sidebar** - the main GUI for the `World` window is a sidebar. Click the `<|` icons to expand sidebar and sub-menus and  `|||` to collapse. The sidebar is scrollable. Plugins will launch new sub-menus in the sidebar.
-  1. **Pupil diameter** - <font color="red">Red</font> circles are visualizations of `pupil min` and `pupil max` diameter. The <font color="#2fff00">Green</font> circle is a visualization of the current apparent pupil diameter. <font color="blue">Blue</font> number in the center is the current apparent pupil diameter in pixels.  
+  1. **Pupil diameter** - <font color="red">Red</font> circles are visualizations of `pupil min` and `pupil max` diameter. The <font color="#2fff00">Green</font> circle is a visualization of the current apparent pupil diameter. <font color="blue">Blue</font> number in the center is the current apparent pupil diameter in pixels. 
+<br>
 ## 3.Pupil Detection
   After focusing the eye camera, take a look at the Eye window. If the pupil is detected you will see a <font color='red'>red circle</font> around the edge of your pupil and a <font color='red'>red dot</font> at the center of your pupil.
 

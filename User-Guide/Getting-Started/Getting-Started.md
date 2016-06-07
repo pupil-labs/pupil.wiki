@@ -37,8 +37,6 @@ Above is an illustration of a Pupil Headset with high speed world camera and 120
 <br>
 ### Additional parts
 
-<br>
-
 Depending on your configuration, some additional parts may be included with your Pupil headset.
 
 <table>

@@ -255,7 +255,7 @@ Let's take a closer look at the `General` sub-menu.
 
   In order to know what someone is looking at -- their `gaze` -- we first need to find out how these two streams of information are correlated. This is what we call calibration.
 
-## 3. `Screen Marker` Calibration Method
+## 3. Screen Marker Calibration Method
   Go to the `World` window.
 
   <table>

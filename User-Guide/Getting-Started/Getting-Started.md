@@ -140,7 +140,7 @@ After placing the headset on the head, download and install the Pupil Capture ap
 
 
 
-## 1. Start Pupil Capture
+## 1. Start the Pupil Capture App
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/icon/pupil-capture-pointer.png" width="15%">

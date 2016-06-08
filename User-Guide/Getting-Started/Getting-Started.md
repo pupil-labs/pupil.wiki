@@ -132,10 +132,10 @@ It is **very important** that your eye camera(s) are in focus. You will not achi
 
 # First Steps
 
-You can get started by using the guide below, there is a video tutorial at the end if you are still having issues. If you are looking for more comprehensive guide, jump to the user guide for more details.
+You can get started by reading through the guide below. There are also [video tutorials](#walkthrough-videos) at the end of the guide. If you are looking to dive deeper into details head over to the [user guide](https://github.com/pupil-labs/pupil/wiki/User-Guide).
 
 
-After placing the headset on the head, download and install the Pupil Capture application bundle. Open the Pupil Capture app, you will be presented with 2 windows – World and Eye.
+After placing the headset on the head, download and install the Pupil Capture application bundle. Open the Pupil Capture app, you will be presented with 2 windows – `World` and `Eye`.
 <br>
 
 

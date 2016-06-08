@@ -357,7 +357,7 @@ Below is an example of an export.
     <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-player/recording-directory/recording_folder_exports_v07.png" width="100%">
 </div>
 
-## Optional Walkthrough Videos
+## Walkthrough Videos
 
 If after following the getting started steps you require a walkthrough, these can be found below.
 Click the screenshots to see a **video walkthrough** of Pupil Capture and Pupil Player.

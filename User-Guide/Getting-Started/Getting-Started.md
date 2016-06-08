@@ -197,14 +197,14 @@ Let's take a closer look at the `General` sub-menu.
   1. **Pupil diameter** - <font color="red">Red</font> circles are visualizations of `pupil min` and `pupil max` diameter. The <font color="#2fff00">Green</font> circle is a visualization of the current apparent pupil diameter. <font color="blue">Blue</font> number in the center is the current apparent pupil diameter in pixels. 
 
 
-## 3.Pupil Detection
-  After focusing the eye camera, take a look at the Eye window. If the pupil is detected you will see a <font color='red'>red circle</font> around the edge of your pupil and a <font color='red'>red dot</font> at the center of your pupil.
+## 3. Pupil Detection
+After focusing the eye camera, take a look at the Eye window. If the pupil is detected you will see a <font color='red'>red circle</font> around the edge of your pupil and a <font color='red'>red dot</font> at the center of your pupil.
 
-  If the algorithm's detection confidence is high, the red circle will be opaque. If confidence diminishes the circle will become more transparent.
+If the algorithm's detection confidence is high, the red circle will be opaque. If confidence diminishes the circle will become more transparent.
 
-  Try moving your head around a bit while looking at your eye to see that the pupil is robustly detected in various orientations.
+Try moving your head around a bit while looking at your eye to see that the pupil is robustly detected in various orientations.
 
-  ###Eye image mode
+### Eye image mode
   There are three modes that you can select from the `General` menu: Camera Image, Region of Interest (ROI), and Algorithm. Here we will discuss Camera Image and Algorithm view mode.
 
   <table>
@@ -231,8 +231,8 @@ Let's take a closer look at the `General` sub-menu.
   </table>
 
 
-###Pupil detection algorithm settings
-  Switch to `Algorithm` mode so that you can see a visualization of the pupil algorithm parameters set in the GUI.
+### Pupil detection algorithm settings
+Switch to `Algorithm` mode so that you can see a visualization of the pupil algorithm parameters set in the GUI.
 
   <table>
     <p align="center"></p>

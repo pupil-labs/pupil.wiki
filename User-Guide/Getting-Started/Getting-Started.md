@@ -59,7 +59,7 @@ Depending on your configuration, some additional parts may be included with your
 </table>
 <br>
 
-## Pupil headset adjustments
+## Pupil Headset Adjustments
 
 Before you calibrate, make sure to properly adjust the headset to get optimal eye detection and world camera FOV.
 

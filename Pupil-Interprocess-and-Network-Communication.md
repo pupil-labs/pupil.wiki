@@ -148,6 +148,9 @@ payload = json.dumps(notification)
 publisher.send_multipart((topic,payload))
 ```
 
+## A full example
+A full example can be found in `shared_modules/zmq-tools.py`.
+
 ##Delivery guarantees ZMQ
 ZMQ is a great abstraction for us. Its super fast, has a multitude of language bindings and solves a lot of the nitty gritty networking problems we don't want to deal with. Since this writing with not do ZMQ any justice I recommend reading the [ZMQ guide](http://zguide.zeromq.org/page:all) if you have the time. Below are some insights form the guide that a relevant for our use cases.
 

@@ -204,7 +204,7 @@ Let's take a closer look at the `General` sub-menu.
 
   Try moving your head around a bit while looking at your eye to see that the pupil is robustly detected in various orientations.
 
-  ### Eye image mode
+  ###Eye image mode
   There are three modes that you can select from the `General` menu: Camera Image, Region of Interest (ROI), and Algorithm. Here we will discuss Camera Image and Algorithm view mode.
 
   <table>
@@ -231,8 +231,7 @@ Let's take a closer look at the `General` sub-menu.
   </table>
 
 
-
-  ### Pupil detection algorithm settings
+###Pupil detection algorithm settings
   Switch to `Algorithm` mode so that you can see a visualization of the pupil algorithm parameters set in the GUI.
 
   <table>

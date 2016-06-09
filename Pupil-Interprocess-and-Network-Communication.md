@@ -21,7 +21,10 @@ Currently all messages on the IPC Backbone are multipart messages containing two
 
  - `Frame 2` contains a [json](https://en.wikipedia.org/wiki/JSON) encoded dictionary with `key`:`value` pairs. This is the actual message. We choose json as the serialiser due to its proliferation (encoders exist for almost every language) and decent speed and human readability.  
 
-### Pupil and Gaze Messages
+### Message Topics
+Messages can have any topic chooses by the user. Below a a list of Message types used by Pupil Capture.
+
+#### Pupil and Gaze Messages
 Pupil data is sent from the eye0 and eye1 process with topic `pupil.0/1`. Gaze mappers receive this data and publish messages with topic `gaze`. Example `pupil` message: 
 
 ```python
@@ -32,7 +35,7 @@ Pupil data is sent from the eye0 and eye1 process with topic `pupil.0/1`. Gaze m
 ```
 
 
-### Notification Message
+#### Notification Message
 
 Pupil uses special messages called `notifications` to coordinate all activities. Notifications are dictionaries with the required field `subject`. Subjects are grouped by categories `category.command_or_statement`. Example: `recording.should_stop`
 
@@ -52,7 +55,7 @@ You should use the `notification` topic for coordination with the app. All notif
 
 In stark contrast to gaze and pupil, the notify topic should not be used at high volume. If you find that you need to write more that 10 messages a second, its probably not a notification but another kind of data, make a custom topic instead.
 
-### Log Messages
+#### Log Messages
 
 Pupil sends all log messages onto the IPC. 
 

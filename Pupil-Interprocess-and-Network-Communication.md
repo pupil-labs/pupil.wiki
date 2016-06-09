@@ -22,7 +22,8 @@ Currently all messages on the IPC Backbone are multipart messages containing two
  - `Frame 2` contains a [json](https://en.wikipedia.org/wiki/JSON) encoded dictionary with `key`:`value` pairs. This is the actual message. We choose json as the serialiser due to its proliferation (encoders exist for almost every language) and decent speed and human readability.  
 
 ### Pupil and Gaze Messages
-Pupil data is sent from the eye0 and eye1 process with topic `pupil.0/1`. gaze mappers receive this data and publish messages with topic `gaze`. Example `pupil` message: 
+Pupil data is sent from the eye0 and eye1 process with topic `pupil.0/1`. Gaze mappers receive this data and publish messages with topic `gaze`. Example `pupil` message: 
+
 ```python
 # message topic:
 'pupil.0'
@@ -42,7 +43,7 @@ Pupil uses special messages called `notifications` to coordinate all activities.
 {'subject':'recording.should_start', 'session_name':'my session'}
 ```
 
-The message topic constuction in python:
+The message topic construction in python:
 ```python
 topic = 'notify'+'.'+notification['subject']
 ```
@@ -89,7 +90,7 @@ subscriber = ctx.socket(zmq.SUB)
 subscriber.connect('tcp://%s:%s'%(ip,sub_port)) 
 subscriber.set(zmq.SUBSCRIBE, 'notify.') #receive all notification messages
 subscriber.set(zmq.SUBSCRIBE, 'logging.error') #receive logging error messages
-#subscriber.set(zmq.SUBSCRIBE, '') #receive everything (dont do this)
+#subscriber.set(zmq.SUBSCRIBE, '') #receive everything (don't do this)
 # you can setup multiple subscriber sockets
 # Sockets can be polled or read in different threads.
 
@@ -151,8 +152,8 @@ publisher.send_multipart((topic,payload))
 ## A full example
 A full example can be found in `shared_modules/zmq-tools.py`.
 
-##Delivery guarantees ZMQ
-ZMQ is a great abstraction for us. Its super fast, has a multitude of language bindings and solves a lot of the nitty gritty networking problems we don't want to deal with. Since this writing with not do ZMQ any justice I recommend reading the [ZMQ guide](http://zguide.zeromq.org/page:all) if you have the time. Below are some insights form the guide that a relevant for our use cases.
+## Delivery guarantees ZMQ
+ZMQ is a great abstraction for us. Its super fast, has a multitude of language bindings and solves a lot of the nitty gritty networking problems we don't want to deal with. Our short description of ZMQ does not do ZMQ any justice, we recommend reading the [ZMQ guide](http://zguide.zeromq.org/page:all) if you have the time. Below are some insights form the guide that are relevant for our use cases.
 
  - Messages are guaranteed to be delivered whole or not at all.
  - Unlike bare TCP it is ok the connect before binding. 
@@ -177,6 +178,7 @@ When writing to the Backbone via REQREP we will get confirmations/replies for ev
 
 ### Delivery Guarantees in general
 We use TCP in zmq, it is generally a reliable transport. The app communicates to the IPC Backbone via localhost loopback, this is *very* reliable. I have not been able to produce a dropped message for network reasons on localhost. 
+
 However, unreliable, congested networks (wifi with many actors.) can cause problems when talking and listening to Pupil Capture/Service from a different machine. If using a unreliable network we will need to design our scripts and apps so that interfaces are able to deal with dropped messages.
 
 ## Latency
@@ -192,7 +194,7 @@ print min(ts), sum(ts)/len(ts), max(ts)
 >>>0.000266075134277 0.000597472190857 0.00339102745056
 ```
 
-... and when talking directly to the IPC backbone and waiting to the same message to appear to the subscriber:
+... and when talking directly to the IPC backbone and waiting for the same message to appear to the subscriber:
 
 ```python
 for x in range(100):
@@ -207,11 +209,11 @@ print min(ts), sum(ts)/len(ts) , max(ts)
 
 
 ### Throughput
-During a test we have run dual 120fps eye tracking with a dummy gaze mapper that turned every pupil datum into a gaze datum. This is effectively 480 messages/sec. The main process running the `IPC backbone proxi` showed a cpu load of `3%` on my macbook air. 
+During a test we have run dual 120fps eye tracking with a dummy gaze mapper that turned every pupil datum into a gaze datum. This is effectively 480 messages/sec. The main process running the `IPC backbone proxi` showed a cpu load of `3%` on a MacBook Air (late 2012). 
 
 Artificially increasing the pupil messages by a factor 100 increases the message load to  24.000 pupil messages/sec. At this rate the gaze mapper cannot keep up but the `IPC backbone proxi` runs at only `38%` cpu load.
 
-It appears ZMQ is indeed highly optimised for speed. 
+It appears ZMQ is indeed highly optimized for speed. 
 
 ## Final remarks
-You can send a message anywhere in the app. Don't send something that crashes that anywhere.
+You can send a message anywhere in the app. Don't send something that crashes anywhere.

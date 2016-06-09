@@ -113,7 +113,7 @@ notification = {'subject':'recording.should_start', 'session_name':'my session'}
 topic = notification['subject']
 payload = json.dumps(notification)
 req.send_multipart((topic,payload))
-print req.recv()
+print req.recv() //this should become subscriber.recv(),shouldn't it?
 ```
 
 We say reliable transport because pupil remote will confirm every notification we send with 'Notification received.'. When we get this message we have a guarantee that the notification is on the IPC Backbone.
@@ -134,7 +134,7 @@ Pupil remote will only forward messages of the `notify` topic. If you need to se
 
 ### Writing to the Backbone directly
 
-If you want to write messages other that notifications to onto the IPC backbone you can publish to the bus directly. Because this uses a PUB socket, you should read up on Delivery Guarantees PUBSUB below.
+If you want to write messages other than notifications onto the IPC backbone, you can publish to the bus directly. Because this uses a PUB socket, you should read up on Delivery Guarantees PUBSUB below.
 
 ```python
 requester.send('PUB_PORT')
@@ -157,7 +157,7 @@ ZMQ is a great abstraction for us. Its super fast, has a multitude of language b
 
  - Messages are guaranteed to be delivered whole or not at all.
  - Unlike bare TCP it is ok the connect before binding. 
- - ZMQ will try to repair broken connections if the background for us. 
+ - ZMQ will try to repair broken connections in the background for us. 
  - It will deal with a lot of low level tcp handling so we don't have to.
 
 ### Delivery Guarantees PUBSUB

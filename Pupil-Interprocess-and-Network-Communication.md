@@ -113,7 +113,7 @@ notification = {'subject':'recording.should_start', 'session_name':'my session'}
 topic = notification['subject']
 payload = json.dumps(notification)
 req.send_multipart((topic,payload))
-print req.recv() //this should become subscriber.recv(),shouldn't it?
+print req.recv()
 ```
 
 We say reliable transport because pupil remote will confirm every notification we send with 'Notification received.'. When we get this message we have a guarantee that the notification is on the IPC Backbone.

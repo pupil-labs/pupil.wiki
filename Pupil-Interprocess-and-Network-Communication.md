@@ -165,11 +165,12 @@ ZMQ is a great abstraction for us. Its super fast, has a multitude of language b
 
 ### Delivery Guarantees PUBSUB
 ZMQ PUB SUB will make no guarantees for delivery. Reasons for dropped messages are:
- - `Async connect`: PUB sockets drop messages before are connection has been made (connections are async in the background). *1 
+ - `Async connect`: PUB sockets drop messages before are connection has been made (connections are async in the background) and topics subscribed. *1 
  - `The Late joiner`: SUB Sockets will only receive messages that have been sent after they connect. *2
  - `The Snail`: If SUB sockets do not consume delivered messages fast enough they start dropping them. *3
+ - `fast close`: A PUB socket may loose packages if you close it right after sending. *1
 
-*1 In Pupil we prevent this by waiting until a connection has been made. See `shared_modules/zmq_tools.py`.
+*1 In Pupil we prevent this by using a `PUSH` socket as intermediary for notifications. See `shared_modules/zmq_tools.py`.
 
 *2 Caching all massages in the sender or proxy is not an option. This is not really considered a problem of the transport.
 

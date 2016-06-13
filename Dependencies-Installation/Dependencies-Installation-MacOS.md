@@ -1,7 +1,10 @@
 These instructions have been tested for MacOS 10.8, 10.9, and 10.10.  Use the linked websites and Terminal to execute the instructions.
 
 ## Install Apple Dev Tools
-* Install the latest [Apple Developer Command Line Tools][apple-clt] -- free, but requires Apple ID.
+trigger the install of the Command Line Tolls (CLT) by typing this in your terminal and letting MacOS install the tools required:
+```shell
+git
+```
 
 ## Install Homebrew
 [Homebrew][brew] describes itself as "the missing package manager for OSX."  It makes development on MacOS much easier, [plus it's open source][brew-github].  Install with the ruby script.  
@@ -51,7 +54,6 @@ PyOpenGL, ZMQ, ...
     pip install PyOpenGL
     pip install pyzmq
     pip install numexpr
-    pip install billiard
     pip install cython
     pip install psutil
     pip install https://github.com/zeromq/pyre/archive/master.zip
@@ -92,6 +94,5 @@ python setup.py install
 
 **That's it -- you're Done!**
  
-[apple-clt]: https://developer.apple.com/downloads/
 [brew]: http://brew.sh/
 [brew-github]: https://github.com/Homebrew/homebrew

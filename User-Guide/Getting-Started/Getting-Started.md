@@ -1,7 +1,6 @@
 # Welcome to Pupil
 
-
-This guide will lead you through a basic workflow with Pupil hardware and software.
+This guide will lead you through a basic workflow using Pupil hardware and software.
 
 <img align="left" height="150" src="media/icons/Pupil_Logo_wiki-03.png">
 
@@ -27,8 +26,11 @@ Download and install the Pupil Capture application bundle. Put on the Pupil head
 
 Work through the following steps to get familiar with a Pupil workflow. You can also check out [video tutorials](#walkthrough-videos) at the end of the guide. Dive deeper in the [user guide](https://github.com/pupil-labs/pupil/wiki/User-Guide).
 
+## 1. Pupil Hardware
 
-## 1. Start the Pupil Capture App
+Put on and plug in your Pupil headset. Headsets are adjustable and ship with with additional parts. For more information head over to the [Pupil Hardware Guide][[Pupil-Hardware]].
+
+## 2. Start the Pupil Capture App
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/icon/pupil-capture-pointer.png" width="15%">
@@ -36,7 +38,7 @@ Work through the following steps to get familiar with a Pupil workflow. You can 
 
 If headset is plugged in and detected, `World` and `Eye` windows will open and display the real-time video.
 
-## 2. Intro to the UI
+## 3. Intro to the UI
 Below are the two main windows we will interface with throughout the application.
 
 ### World Window
@@ -75,7 +77,7 @@ Let's take a closer look at the `General` sub-menu.
   1. **Pupil diameter** - Red circles are visualizations of `pupil min` and `pupil max` diameter. The Green circle is a visualization of the current apparent pupil diameter. Blue number in the center is the current apparent pupil diameter in pixels.
 
 
-## 3. Pupil Detection
+## 4. Pupil Detection
 After focusing the eye camera, take a look at the Eye window. If the pupil is detected you will see a red circle around the edge of your pupil and a red dot at the center of your pupil.
 
 If the algorithm's detection confidence is high, the red circle will be opaque. If confidence diminishes the circle will become more transparent.
@@ -128,7 +130,7 @@ Switch to `Algorithm` mode so that you can see a visualization of the pupil algo
 
   See [Pupil Capture](Pupil-Capture#pupil-detection) for more details about pupil detector settings and advanced options.
 
-## 4. Calibrate
+## 5. Calibrate
 
 Pupil calibration process uses at minimum two cameras. One camera that captures a subject's eye movements - Eye Camera - and another that records the subject's FOV - World Camera.
 
@@ -160,11 +162,11 @@ Steps
 There are other calibration methods and lots more information about how calibration works -- read more on [calibration](Pupil-Capture#calibration).
 
 
-## 5. Verify Successful Calibration
+## 6. Verify Successful Calibration
 If the system has been calibrated correctly you will see a message "Calibration Successful". After calibration the red dot will point directly to the current gaze point.
 
 
-## 6. Record
+## 7. Record
 If calibration is successful, start capturing data.
 
 This means that Pupil Capture will save the world video stream and all corresponding gaze data in a folder.

@@ -28,7 +28,7 @@ Work through the following steps to get familiar with a Pupil workflow. You can 
 
 ## 1. Pupil Hardware
 
-Put on and plug in your Pupil headset. Headsets are adjustable and ship with with additional parts. For more information head over to the [Pupil Hardware Guide][[Pupil-Hardware]].
+Put on and plug in your Pupil headset. Headsets are adjustable and ship with with additional parts. For more information head over to the [[Pupil-Hardware]] guide.
 
 ## 2. Start the Pupil Capture App
 

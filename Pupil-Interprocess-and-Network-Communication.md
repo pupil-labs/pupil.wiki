@@ -17,7 +17,7 @@ Example: The eye process sends pupil data onto the IPC Backbone. The gaze mapper
 
 Currently all messages on the IPC Backbone are multipart messages containing two messages frames:
 
- - `Frame 1` contains a string we call `topic`. Examples are : `pupil.0`, `logging.info`, `notification.recording.has_started`
+ - `Frame 1` contains a string we call `topic`. Examples are : `pupil.0`, `logging.info`, `notify.recording.has_started`
 
  - `Frame 2` contains a [json](https://en.wikipedia.org/wiki/JSON) encoded dictionary with `key`:`value` pairs. This is the actual message. We choose json as the serialiser due to its proliferation (encoders exist for almost every language) and decent speed and human readability.  
 
@@ -113,10 +113,10 @@ You can send notifications to the IPC Backbone for everybody to read as well. Pu
 
 ```python
 notification = {'subject':'recording.should_start', 'session_name':'my session'}
-topic = notification['subject']
+topic = 'notify.' + notification['subject']
 payload = json.dumps(notification)
-req.send_multipart((topic,payload))
-print req.recv()
+requester.send_multipart((topic,payload))
+print requester.recv()
 ```
 
 We say reliable transport because pupil remote will confirm every notification we send with 'Notification received.'. When we get this message we have a guarantee that the notification is on the IPC Backbone.

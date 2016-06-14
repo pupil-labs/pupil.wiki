@@ -22,123 +22,12 @@ Windows <br>
 
 We are always working on new features, fixing bugs, and making improvements so make sure to visit the release page frequently to get the latest.
 
-
-<br>
-
-### Introduction to the Pupil Headset
-
-You should already be wearing the headset, with the device plugged into your computer via the USB cable. The clip has been specially designed to attach onto your collar which reduces cable strain and enhances movability.
-<div align='center'>
-  <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/headset/pupil-headset.png" width="80%">
-</div>
-
-Above is an illustration of a Pupil Headset with high speed world camera and 120hz binocular eye cameras. Depending on your configuration, your headset might look different, but working principles are the same.
-
-<br>
-### Additional parts
-
-Depending on your configuration, some additional parts may be included with your Pupil headset.
-
-<table>
-<tr>
-  <td width="50%">
-    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/headset/pupil-parts-1.png" width="100%">
-  </td>
-  <td width="50%">
-    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/headset/pupil-parts-3.png" width="100%">
-  </td>
-</tr>
-<tr>
-  <td valign="top">
-    <small>The world camera comes with two lenses. 60 degree FOV lens (shown on the left) and a wide angle 100 degree FOV lens (shown on the right).</small>
-  </td>
-  <td valign="top">
-    <small>All Pupil headsets come with 2 sets of nose pads. You can swap the nose pads to customize the fit.</small>
-  </td>
-</tr>  
-</table>
-<br>
-
-## Pupil Headset Adjustments
-
-Before you calibrate, make sure to properly adjust the headset to get optimal eye detection and world camera FOV.
-
-<table>
-<tr>
-  <td width="33.333%">
-    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/headset/eyearm.gif" width="100%">
-  </td>
-  <td width="33.333%">
-    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/headset/eyerotate.gif" width="100%">
-  </td>
-  <td width="33.333%">
-    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/headset/world.gif" width="100%">
-  </td>
-</tr>
-<tr>
-  <td valign="top">
-    <small>You can <b>slide</b> the eye camera arm along the track.</small>
-  </td>
-  <td valign="top">
-    <small>You can <b>rotate</b> the eye camera about its ball joint.</small>
-  </td>
-  <td valign="top">
-    <small>You can <b>rotate</b> the world camera to align with your FOV.</small>
-  </td>
-</tr>  
-</table>
-
-<table>
-<tr align="center">
-  <td width='33.33%'>
-    <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/headset/eye-screw.png" width="50%">
-  </td>
-  <tr align="center">
-  <td>
-  <small>If the ball joint is loose, then tighten the screw to secure the ball joint socket.</small>
-  </td>
-  </tr>
-</tr>
-</table>
-<br>
-
-### Focus Cameras
-It is **very important** that your eye camera(s) are in focus. You will not achieve optimal eye tracking performance with poorly focused cameras. Pupil cameras are focused manually using the focus tool to twist the lens of the eye camera and adjusting the focal depth.
-
-<table>
-  <tr>
-    <th><p align='center'>Focus Eye Camera</p></th>
-    <th><p align='center'>Focus World Camera</p></th>       
-  </tr>
-  <tr>
-    <td width="50%">
-      <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/headset/pupil-parts-2.png" width="100%">
-    </td>
-    <td width="50%">
-      <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/headset/pupil-parts-4.png" width="100%">
-    </td>
-  </tr>
-
-  <tr>
-    <td valign="top">
-      <small><b>Very important</b> - make sure the eye camera is in focus. If you can see details of your iris, then the focus is most likely good.</small>
-    </td>
-    <td valign="top">
-      <small>Set the focus for the distance at which you will be calibrating.</small>
-    </td>
-  </tr>
-</table>
-
-
 # First Steps
 
 You can get started by reading through the guide below. There are also [video tutorials](#walkthrough-videos) at the end of the guide. If you are looking to dive deeper into details head over to the [user guide](https://github.com/pupil-labs/pupil/wiki/User-Guide).
 
 
-After placing the headset on the head, download and install the Pupil Capture application bundle. Open the Pupil Capture app, you will be presented with 2 windows – `World` and `Eye`.
-<br>
-
-
+Download and install the Pupil Capture application bundle. Put on the Pupil headset and plug it into your computer. Open the Pupil Capture app. You will be presented with 2 windows – `World` and `Eye`.
 
 ## 1. Start the Pupil Capture App
 
@@ -148,11 +37,8 @@ After placing the headset on the head, download and install the Pupil Capture ap
 
 If headset is plugged in and detected, `World` and `Eye` windows will open and display the real-time video.
 
-<br>
-<br>
-
 ## 2. Intro to the UI
-Below are the various windows we will interface with throughout the application. 
+Below are the various windows we will interface with throughout the application.
 <br>
 
 ### World Window
@@ -194,7 +80,7 @@ Let's take a closer look at the `General` sub-menu.
 
   1. **Graph** - this area contains performance graphs. You can monitor `CPU` and `FPS`.
   1. **Sidebar** - the main GUI for the `World` window is a sidebar. Click the `<|` icons to expand sidebar and sub-menus and  `|||` to collapse. The sidebar is scrollable. Plugins will launch new sub-menus in the sidebar.
-  1. **Pupil diameter** - <font color="red">Red</font> circles are visualizations of `pupil min` and `pupil max` diameter. The <font color="#2fff00">Green</font> circle is a visualization of the current apparent pupil diameter. <font color="blue">Blue</font> number in the center is the current apparent pupil diameter in pixels. 
+  1. **Pupil diameter** - <font color="red">Red</font> circles are visualizations of `pupil min` and `pupil max` diameter. The <font color="#2fff00">Green</font> circle is a visualization of the current apparent pupil diameter. <font color="blue">Blue</font> number in the center is the current apparent pupil diameter in pixels.
 
 
 ## 3. Pupil Detection
@@ -286,7 +172,7 @@ Pupil calibration process uses at minimum two cameras. One camera that captures 
 
 <br>
 
-If the system has been calibrated correctly you will see a message "Calibration Successful". After calibration the red dot will point directly to the current gaze point. 
+If the system has been calibrated correctly you will see a message "Calibration Successful". After calibration the red dot will point directly to the current gaze point.
 
 
 ## 6. Record

@@ -250,8 +250,9 @@ Switch to `Algorithm` mode so that you can see a visualization of the pupil algo
 
   See [Pupil Capture](Pupil-Capture#pupil-detection) for more details about pupil detector settings and advanced options.
 
-  ## Calibrate
-  Pupil calibration process uses at minimum two cameras. One camera that captures a subject's eye movements - Eye Camera - and another that records the subject's FOV - World Camera.
+## Calibrate
+
+Pupil calibration process uses at minimum two cameras. One camera that captures a subject's eye movements - Eye Camera - and another that records the subject's FOV - World Camera.
 
   In order to know what someone is looking at -- their `gaze` -- we first need to find out how these two streams of information are correlated. This is what we call calibration.
 

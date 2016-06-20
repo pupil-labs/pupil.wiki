@@ -8,7 +8,7 @@ This page will guide you through all steps needed to turn your Oculus DK2 into a
 
 Take the lens out of an existing Oculus lens cup.
 
-[![step1](http://www.github.com/pupil-labs/pupil/wiki/media/hmd_assembly/step1.png)](https://youtu.be/ztT9WkDhpow)
+[![step1](https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/hmd_assembly/step1.png)](https://youtu.be/ztT9WkDhpow)
 
 Remove the LED ring and insert the lens into the Pupil eye tracking cup.
 

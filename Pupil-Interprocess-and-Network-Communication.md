@@ -108,9 +108,8 @@ subscriber.set(zmq.SUBSCRIBE, 'logging.error') #receive logging error messages
 # you can setup multiple subscriber sockets
 # Sockets can be polled or read in different threads.
 
-
 # we need a serialiser 
-from zmq_tools import serializer
+import msgpack as serializer
 
 while True:
     topic,payload = subscriber.recv_multipart()

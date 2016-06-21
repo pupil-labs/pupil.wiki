@@ -29,7 +29,7 @@ import msgpack as serializer
 with
 
 ```
-import json as serializer # uncomment for json serialization
+import json as serializer
 ```
 
 ### Message Topics

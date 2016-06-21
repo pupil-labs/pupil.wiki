@@ -19,7 +19,18 @@ Currently all messages on the IPC Backbone are multipart messages containing two
 
  - `Frame 1` contains a string we call `topic`. Examples are : `pupil.0`, `logging.info`, `notify.recording.has_started`
 
- - `Frame 2` contains a [json](https://en.wikipedia.org/wiki/JSON) encoded dictionary with `key`:`value` pairs. This is the actual message. We choose json as the serialiser due to its proliferation (encoders exist for almost every language) and decent speed and human readability.  
+ - `Frame 2` contains a [`msgpack`](http://msgpack.org/) encoded dictionary with `key`:`value` pairs. This is the actual message. We choose `msgpack` as the serializer due to its efficient format (e.g. serialized pupil data is roughly 45% smaller with `msgpack` than with `json`) and because encoders exist for almost every language.
+
+ The serialization format can be changed to [`json`](http://www.json.org/) by replacing following line in `zmq_tools.py`:
+
+```
+import msgpack as serializer
+```
+with
+
+```
+import json as serializer # uncomment for json serialization
+```
 
 ### Message Topics
 Messages can have any topic chooses by the user. Below a a list of Message types used by Pupil Capture.
@@ -98,12 +109,12 @@ subscriber.set(zmq.SUBSCRIBE, 'logging.error') #receive logging error messages
 # Sockets can be polled or read in different threads.
 
 
-# we need a json serialiser 
-import json 
+# we need a serialiser 
+from zmq_tools import serializer
 
 while True:
     topic,payload = subscriber.recv_multipart()
-    message = json.loads(payload)
+    message = serializer.loads(payload)
     print topic,':',message
 ```
 
@@ -114,7 +125,7 @@ You can send notifications to the IPC Backbone for everybody to read as well. Pu
 ```python
 notification = {'subject':'recording.should_start', 'session_name':'my session'}
 topic = 'notify.' + notification['subject']
-payload = json.dumps(notification)
+payload = serializer.dumps(notification)
 requester.send_multipart((topic,payload))
 print requester.recv()
 ```
@@ -148,7 +159,7 @@ from time import sleep
 sleep(1) # see Async connect in the paragraphs below
 notification = {'subject':'calibration.should_start'}
 topic = notification['subject']
-payload = json.dumps(notification)
+payload = serializer.dumps(notification)
 publisher.send_multipart((topic,payload))
 ```
 

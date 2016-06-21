@@ -15,7 +15,50 @@ Plugins use notifications as primary communication channel to the IPC Backbone. 
 # Notification Overview
 
 ## Built-in Plugin
-<TODO>
+
+### Eye Process
+
+| Reacts to notifications | Emits notifications |
+| --- | --- |
+| `set_detection_mapping_mode`: Sets detection method | `eye_process.started`: Eye process started
+| `eye_process.should_stop`: Stops the eye process | `eye_process.stopped`: Eye process stopped
+| `recording.started`: Starts recording eye video
+| `recording.stopped`: Stops recording eye video
+
+### Main Process
+| Reacts to notifications: | Emits notifications |
+| --- | --- |
+| `launcher_process.should_stop`: Stops the launcher process ||
+| `eye_process.should_start`: Starts the eye process ||
+
+### Service Process (Pupil Service)
+| Reacts to notifications: | Emits notifications |
+| --- | --- |
+| `set_detection_mapping_mode`: Sets detection method | `eye_process.should_start` |
+| `start_plugin`: Starts given plugin with the given arguments | `eye_process.should_stop` |
+| `eye_process.started`: Sets the detection method eye process | `set_detection_mapping_mode` |
+| `service_process.should_stop`: Stops the service process | `service_process.started` |
+|| `service_process.stopped` |
+|| `launcher_process.should_stop` |
+
+### World Process (Pupil Capture)
+| Reacts to notifications: | Emits notifications |
+| --- | --- |
+| `set_detection_mapping_mode` | `eye_process.should_start`
+| `start_plugin` | `eye_process.should_stop`
+| `eye_process.started` | `set_detection_mapping_mode`
+| | `world_process.started``
+| | `world_process.stopped``
+| | `recording.should_stop``: Emits on camera failure
+| | `launcher_process.should_stop``
+
+### Recorder
+| Reacts to notifications: | Emits notifications |
+| --- | --- |
+| `recording.should_start`: Starts a new recording session | `recording.started`: New recording session started |
+| `recording.should_stop`: Stops current recording session | `recording.stopped`: Current recording session stopped |
+
+
 
 ## Community Plugins
 This is the place to document message behaviour for community plugins. Feel free to add your own documentation. Follow the style from aboves built-in plugin overview.

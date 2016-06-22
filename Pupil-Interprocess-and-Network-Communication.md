@@ -3,12 +3,12 @@ This page outlines the way `Pupil Capture` and `Pupil Service` communicate via a
 
 ## The IPC Backbone
 
-Starting with `v0.8` `Pupil Capture` and a new App called `Pupil Service` use a [ZeroMQ](http://http://zeromq.org/) PUBSUB Proxy as its messaging bus. We call it the 'IPC Backbone'. The IPC Backbone runs as a thread in the main process. (Note that the main process does not do any CPU heavy work. It only run the proxy, launches other processes and does a few other light tasks.)
+Starting with `v0.8` `Pupil Capture` and a new App called `Pupil Service` use a [ZeroMQ](http://http://zeromq.org/) PUBSUB Proxy as its messaging bus. We call it the `IPC Backbone`. The IPC Backbone runs as a thread in the main process. (Note that the main process does not do any CPU heavy work. It only run the proxy, launches other processes and does a few other light tasks.)
 
 ### IPC Backbone use by Pupil Capture and Service 
 
 The IPC Backbone has a `SUB` and a `PUB` address. Both are bound to a random port on app launch and known to all components of the app. All processes and threads within the app use the IPC backbone to communicate.
- - Using a `ZMQ PUB` socket other actors in the app connect to the `pub_port` of the Backbone and publish messages to the IPC Backbone.
+ - Using a `ZMQ PUB` socket other actors in the app connect to the `pub_port` of the Backbone and publish messages to the IPC Backbone. (For important low volume msgs a PUSH socket is also supported.)
  - Using a `ZMQ SUB` socket other actors connect to the `sub_port` of the Backbone to subscribe to parts of the message stream.
 
 Example: The eye process sends pupil data onto the IPC Backbone. The gaze mappers in the world process receive this data, generate gaze data and publish it on the IPC Backbone. World, Launcher and Eye exchange control messages on the bus for coordination.
@@ -21,16 +21,6 @@ Currently all messages on the IPC Backbone are multipart messages containing two
 
  - `Frame 2` contains a [`msgpack`](http://msgpack.org/) encoded dictionary with `key`:`value` pairs. This is the actual message. We choose `msgpack` as the serializer due to its efficient format (e.g. serialized pupil data is roughly 45% smaller with `msgpack` than with `json`) and because encoders exist for almost every language.
 
- The serialization format can be changed to [`json`](http://www.json.org/) by replacing following line in `zmq_tools.py`:
-
-```
-import msgpack as serializer
-```
-with
-
-```
-import json as serializer
-```
 
 ### Message Topics
 Messages can have any topic chooses by the user. Below a a list of Message types used by Pupil Capture.

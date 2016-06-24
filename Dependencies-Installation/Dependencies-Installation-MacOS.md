@@ -56,6 +56,7 @@ PyOpenGL, ZMQ, ...
     pip install numexpr
     pip install cython
     pip install psutil
+    pip install msgpack_python
     pip install https://github.com/zeromq/pyre/archive/master.zip
 
 ##Manual Packages

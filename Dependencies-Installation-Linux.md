@@ -44,6 +44,7 @@ Install packages with `pip`
     sudo pip install cython
     sudo pip install psutil
     sudo pip install pyzmq
+    pip install msgpack_python
     sudo pip install https://github.com/zeromq/pyre/archive/master.zip
 
 Install `PyAV`

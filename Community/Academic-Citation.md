@@ -103,7 +103,8 @@ You are also welcome to link to our code repositories:
 
 ## Citation List
 
-https://docs.google.com/spreadsheets/d/1ZD6HDbjzrtRNB4VB0b7GFMaXVGKZYeI0zBOBEEPwvBI/edit?ts=576a3b27#gid=0
+People's that cite Pupil
+[Here](https://docs.google.com/spreadsheets/d/1ZD6HDbjzrtRNB4VB0b7GFMaXVGKZYeI0zBOBEEPwvBI/edit?ts=576a3b27#gid=0)
 
 <!---
 ## Academic Papers Citing Pupil

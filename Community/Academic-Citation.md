@@ -16,9 +16,9 @@ Available on arxiv.org: [http://arxiv.org/abs/1405.0006](http://arxiv.org/abs/14
 
 ### BibTeX Style Citation
 
-``` 
+```
 @article{KassnerPateraBulling:2014,
-  author={Kassner, Moritz and Patera, William and Bulling, Andreas}, 
+  author={Kassner, Moritz and Patera, William and Bulling, Andreas},
   title={Pupil: An Open Source Platform for Pervasive Eye Tracking and Mobile Gaze-based Interaction},
   keywords={Eye Movement, Mobile Eye Tracking, Wearable Computing, Gaze-based Interaction},
   year={2014},
@@ -28,7 +28,7 @@ Available on arxiv.org: [http://arxiv.org/abs/1405.0006](http://arxiv.org/abs/14
   primaryClass  = "cs-cv",
   url = {http://arxiv.org/abs/1405.0006}
 }
-``` 
+```
 ---
 ## PETMEI Workshop Paper
 **Title**
@@ -45,7 +45,7 @@ Available on dl.acm.org: [http://dl.acm.org/citation.cfm?doid=2638728.2641695](h
 
 ### BibTeX Style Citation
 
-``` 
+```
 @inproceedings{Kassner:2014:POS:2638728.2641695,
  author = {Kassner, Moritz and Patera, William and Bulling, Andreas},
  title = {Pupil: An Open Source Platform for Pervasive Eye Tracking and Mobile Gaze-based Interaction},
@@ -62,8 +62,8 @@ Available on dl.acm.org: [http://dl.acm.org/citation.cfm?doid=2638728.2641695](h
  publisher = {ACM},
  address = {New York, NY, USA},
  keywords = {eye movement, gaze-based interaction, mobile eye tracking, wearable computing},
-} 
-``` 
+}
+```
 
 ---
 ## MIT Thesis
@@ -105,6 +105,8 @@ You are also welcome to link to our code repositories:
 
 People's that cite Pupil
 [here](https://docs.google.com/spreadsheets/d/1ZD6HDbjzrtRNB4VB0b7GFMaXVGKZYeI0zBOBEEPwvBI/edit?ts=576a3b27#gid=0)
+
+<iframe width="100%" src="https://docs.google.com/spreadsheets/d/1ZD6HDbjzrtRNB4VB0b7GFMaXVGKZYeI0zBOBEEPwvBI/pubhtml?gid=0&amp;single=true&amp;widget=true&amp;headers=false"></iframe>
 
 <!---
 ## Academic Papers Citing Pupil

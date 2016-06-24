@@ -101,6 +101,10 @@ You are also welcome to link to our code repositories:
 
 [Moritz Kassner & William Patera, Pupil Github Repository](github.com/pupil-labs/pupil)
 
+## Citation List
+
+<iframe width="100%" src="https://docs.google.com/spreadsheets/d/1ZD6HDbjzrtRNB4VB0b7GFMaXVGKZYeI0zBOBEEPwvBI/pubhtml?gid=0&amp;single=true&amp;widget=true&amp;headers=false"></iframe>
+
 <!---
 ## Academic Papers Citing Pupil
 Please let us know if you cite Pupil in your research.  We'd be happy to include it in this list.  

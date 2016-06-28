@@ -103,10 +103,9 @@ You are also welcome to link to our code repositories:
 
 ## Citation List
 
-People's that cite Pupil
+We have compiled a list of publications that cite one of the above two references
 [here](https://docs.google.com/spreadsheets/d/1ZD6HDbjzrtRNB4VB0b7GFMaXVGKZYeI0zBOBEEPwvBI/edit?ts=576a3b27#gid=0)
 
-<iframe width="100%" src="https://docs.google.com/spreadsheets/d/1ZD6HDbjzrtRNB4VB0b7GFMaXVGKZYeI0zBOBEEPwvBI/pubhtml?gid=0&amp;single=true&amp;widget=true&amp;headers=false"></iframe>
 
 <!---
 ## Academic Papers Citing Pupil

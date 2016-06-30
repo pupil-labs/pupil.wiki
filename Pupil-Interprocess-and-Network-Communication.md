@@ -69,6 +69,10 @@ The topic is `logging.log_level_name` (debug,info,warning,error,...). The messag
 {'levelname': 'WARNING', 'msg': 'Process started.', 'threadName': 'MainThread', 'name': 'eye', 'thread': 140735165432592L, 'created': 1465210820.609704, 'process': 14239, 'processName': 'eye0', 'args': [], 'module': 'eye', 'filename': 'eye.py', 'levelno': 30, 'msecs': 609.7040176392, 'pathname': '/Users/mkassner/Pupil/pupil_code/pupil_src/capture/eye.py', 'lineno': 299, 'exc_text': None, 'exc_info': None, 'funcName': 'eye', 'relativeCreated': 4107.3870658875})
 ```
 
+## Message Documentation
+Read up on how to get documentation for all messages here: [Message-Documentation](Message-Documentation)
+
+
 ## Connecting to the Backbone via Pupil Remote
 
 If you want to tap into the IPC backbone you will not only need the IP address but also the session unique port. You can get these by talking to 'Pupil Remote':

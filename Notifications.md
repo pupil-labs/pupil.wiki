@@ -40,7 +40,9 @@ requester.send_multipart([topic,payload])
 # wait and print responses
 while True:
     topic, payload = receiver.recv()
-    print payload.get('doc')
+    actor = payload.get('actor')
+    doc = payload.get('doc')
+    print '%s: %s'%(actor,doc)
 ```
 
 See [Pupil Interprocess and Network Communication](https://github.com/pupil-labs/pupil/wiki/Pupil-Interprocess-and-Network-Communication) on how to get the publish and subscription urls.

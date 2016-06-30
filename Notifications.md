@@ -17,23 +17,30 @@ Plugins use notifications as primary communication channel to the IPC Backbone. 
 You can use the following script to get an overview over the notification handling of the currently running actors:
 
 ```python
-import zmq
-from zmq_tools import Msg_Receiver, Msg_Dispatcher
+import zmq, msgpack
+from zmq_tools import Msg_Receiver
 ctx = zmq.Context()
+url = 'tcp://localhost'
 
-pub_url = ... # get publish url
-sub_url = ... # get subscription url
+# open Pupil Remote socket
+requester = ctx.socket(zmq.REQ)
+requester.connect('%s:%s'%(url,50020))
+requester.send('SUB_PORT')
+ipc_sub_port = requester.recv()
 
-# setup message dispatcher and receiver
-dispatcher = Msg_Dispatcher(ctx,pub_url)
-receiver = Msg_Receiver(ctx,sub_url,topics=('notify.notification.doc'))
+# setup message receiver
+sub_url = '%s:%s'%(url,ipc_sub_port)
+receiver = Msg_Receiver(ctx,sub_url,topics=('notify.notification.doc',))
 
-# noitfy() constructs topic from `subject` field
-dispatcher.notify({'subject':'notification.should_doc'})
+# construct message
+topic = 'notify.notification.should_doc'
+payload = msgpack.dumps({'subject':'notification.should_doc'})
+requester.send_multipart([topic,payload])
 
 # wait and print responses
 while True:
-    print receiver.recv()
+    topic, payload = receiver.recv()
+    print payload.get('doc')
 ```
 
 See [Pupil Interprocess and Network Communication](https://github.com/pupil-labs/pupil/wiki/Pupil-Interprocess-and-Network-Communication) on how to get the publish and subscription urls.

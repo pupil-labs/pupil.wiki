@@ -14,86 +14,26 @@ Plugins use notifications as primary communication channel to the IPC Backbone. 
 
 ## Notification Overview
 
-### Built-in Plugin
+You can use the following script to get an overview over the notification handling of the currently running actors:
 
+```python
+import zmq
+from zmq_tools import Msg_Receiver, Msg_Dispatcher
+ctx = zmq.Context()
 
-**Eye Process**
+# See https://github.com/pupil-labs/pupil/wiki/Pupil-Interprocess-and-Network-Communication
+# on how to get the following urls
+pub_url = ... # get pub url
+sub_url = ... # get sub url
 
-Reacts to notifications | Emits notifications
---- | ---
-`set_detection_mapping_mode`: Sets detection method | `eye_process.started`: Eye process started
-`eye_process.should_stop`: Stops the eye process | `eye_process.stopped`: Eye process stopped
-`recording.started`: Starts recording eye video | `pupil.<eye id>`: Pupil data
-`recording.stopped`: Stops recording eye video |
+# setup message dispatcher and receiver
+dispatcher = Msg_Dispatcher(ctx,pub_url)
+receiver = Msg_Receiver(ctx,sub_url,topics=('notify.notification.doc'))
 
+# noitfy() constructs topic from `subject` field
+dispatcher.notify({'subject':'notification.should_doc'})
 
-
-**Main Process**
-
-Reacts to notifications: | Emits notifications
---- | ---
-`launcher_process.should_stop`: Stops the launcher process |
-`eye_process.should_start`: Starts the eye process |
-
-
-
-**Service Process (Pupil Service)**
-
-Reacts to notifications: | Emits notifications
---- | ---
-`set_detection_mapping_mode`: Sets detection method | `eye_process.should_start`
-`start_plugin`: Starts given plugin with the given arguments | `eye_process.should_stop`
-`eye_process.started`: Sets the detection method eye process | `set_detection_mapping_mode`
-`service_process.should_stop`: Stops the service process | `service_process.started`
-|| `service_process.stopped`
-|| `launcher_process.should_stop`
-
-
-
-**World Process (Pupil Capture)**
-
-Reacts to notifications: | Emits notifications
---- | ---
-`set_detection_mapping_mode` | `eye_process.should_start`
-`start_plugin` | `eye_process.should_stop`
-`eye_process.started` | `set_detection_mapping_mode`
-|| `world_process.started`
-|| `world_process.stopped`
-|| `recording.should_stop`: Emits on camera failure
-|| `launcher_process.should_stop`
-
-
-
-**Recorder**
-
-Reacts to notifications: | Emits notifications
---- | ---
-`recording.should_start`: Starts a new recording session | `recording.started`: New recording session started
-`recording.should_stop`: Stops current recording session | `recording.stopped`: Current recording session stopped
-
-
-
-**Calibration Plugin**
-
-Reacts to notifications: | Emits notifications
---- | ---
-`calibration.should_start`: Starts the calibration procedure | `calibration.started`: Calibration procedure started
-`calibration.should_stop`: Stops the calibration procedure | `calibration.stopped`: Calibration procedure stopped
-
-Additionally the `HMD Calibration` plugin reacts to `calibration.add_ref_data`.
-
-
-
-**Pupil Remote**
-
-Reacts to notifications: | Emits notifications
---- | ---
-|| `recording.should_start`
-|| `recording.should_stop`
-|| `calibration.should_start`
-|| `calibration.should_stop`
-As part of the remote functionality, every notification received over the network will be pushed to the `IPC Backbone`.
-
-
-### Community Plugins
-This is the place to document message behaviour for community plugins. Feel free to add your own documentation. Follow the style from aboves built-in plugin overview.
+# wait and print responses
+while True:
+    print receiver.recv()
+```

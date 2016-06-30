@@ -44,3 +44,95 @@ while True:
     doc = payload.get('doc')
     print '%s: %s'%(actor,doc)
 ```
+
+Example output for `v0.8.1`:
+```markdown
+launcher: Starts eye processes. Hosts the IPC Backbone and Logging functions.
+
+    Reacts to notifications:
+       ``launcher_process.should_stop``: Stops the launcher process
+       ``eye_process.should_start``: Starts the eye process
+    
+eye0: reads eye video and detects the pupil.
+
+    Creates a window, gl context.
+    Grabs images from a capture.
+    Streams Pupil coordinates.
+
+    Reacts to notifications:
+       ``set_detection_mapping_mode``: Sets detection method
+       ``eye_process.should_stop``: Stops the eye process
+       ``recording.started``: Starts recording eye video
+       ``recording.stopped``: Stops recording eye video
+
+    Emits notifications:
+        ``eye_process.started``: Eye process started
+        ``eye_process.stopped``: Eye process stopped
+
+    Emits data:
+        ``pupil.<eye id>``: Pupil data for eye with id ``<eye id>``
+    
+capture: Reads world video and runs plugins.
+
+    Creates a window, gl context.
+    Grabs images from a capture.
+    Maps pupil to gaze data
+    Can run various plug-ins.
+
+    Reacts to notifications:
+        ``set_detection_mapping_mode``
+        ``eye_process.started``
+        ``start_plugin``
+
+    Emits notifications:
+        ``eye_process.should_start``
+        ``eye_process.should_stop``
+        ``set_detection_mapping_mode``
+        ``world_process.started``
+        ``world_process.stopped``
+        ``recording.should_stop``: Emits on camera failure
+        ``launcher_process.should_stop``
+
+    Emits data:
+        ``gaze``: Gaze data from current gaze mapping plugin.``
+        ``*``: any other plugin generated data in the events that it not [dt,pupil,gaze].
+    
+Pupil_Remote: send simple string messages to control application functions.
+
+        Emits notifications:
+            ``recording.should_start``
+            ``recording.should_stop``
+            ``calibration.should_start``
+            ``calibration.should_stop``
+            Any other notification received though the reqrepl port.
+        
+Screen_Marker_Calibration: Handles calibration notifications
+
+        Reacts to notifications:
+           ``calibration.should_start``: Starts the calibration procedure
+           ``calibration.should_stop``: Stops the calibration procedure
+
+        Emits notifications:
+            ``calibration.started``: Calibration procedure started
+            ``calibration.stopped``: Calibration procedure stopped
+            ``calibration.failed``: Calibration failed
+            ``calibration.successful``: Calibration succeeded
+
+        Args:
+            notification (dictionary): Notification dictionary
+        
+Recorder: Handles recorder notifications
+
+        Reacts to notifications:
+            ``recording.should_start``: Starts a new recording session
+            ``recording.should_stop``: Stops current recording session
+
+        Emits notifications:
+            ``recording.started``: New recording session started
+            ``recording.stopped``: Current recording session stopped
+
+        Args:
+            notification (dictionary): Notification dictionary
+        
+```
+

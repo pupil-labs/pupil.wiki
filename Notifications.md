@@ -21,10 +21,8 @@ import zmq
 from zmq_tools import Msg_Receiver, Msg_Dispatcher
 ctx = zmq.Context()
 
-# See https://github.com/pupil-labs/pupil/wiki/Pupil-Interprocess-and-Network-Communication
-# on how to get the following urls
-pub_url = ... # get pub url
-sub_url = ... # get sub url
+pub_url = ... # get publish url
+sub_url = ... # get subscription url
 
 # setup message dispatcher and receiver
 dispatcher = Msg_Dispatcher(ctx,pub_url)
@@ -37,3 +35,5 @@ dispatcher.notify({'subject':'notification.should_doc'})
 while True:
     print receiver.recv()
 ```
+
+See (Pupil Interprocess and Network Communication)[https://github.com/pupil-labs/pupil/wiki/Pupil-Interprocess-and-Network-Communication] on how to get the publish and subscription urls.

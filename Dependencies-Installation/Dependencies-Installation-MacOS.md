@@ -57,6 +57,7 @@ PyOpenGL, ZMQ, ...
     pip install cython
     pip install psutil
     pip install msgpack_python
+    pip install billiard
     pip install https://github.com/zeromq/pyre/archive/master.zip
 
 ##Manual Packages

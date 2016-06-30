@@ -1,10 +1,10 @@
 `v0.8` of the Pupil software introduces a consistent naming scheme for message topics. They are used to publish and subscribe to the [`IPC Backbone`](https://github.com/pupil-labs/pupil/wiki/Pupil-Interprocess-and-Network-Communication). Pre-defined message topics are `pupil`, `gaze`, `notify`, `delayed_notify`, `logging`. Notifications sent with the `notify_all()` function of the `Plugin` class will be published automatically as `notify.<notification subject>`.
 
 ## Message Reactor and Emitter Documentation
-From version `v0.8` on, every actor who either reacts to or emits messages is supposed to document its behaviour. Therefore every actor should react to `notify.notification.should_doc` by emitting a message with the topic `notify.notification.doc`. The answer's payload should be a serialized dictionary with the following format:
+From version `v0.8` on, every actor who either reacts to or emits messages is supposed to document its behaviour. Therefore every actor should react to `notify.meta.should_doc` by emitting a message with the topic `notify.meta.doc`. The answer's payload should be a serialized dictionary with the following format:
 ```
 {
-  'subject':'notification.doc',
+  'subject':'meta.doc',
   'actor': <actor name>,
   'doc': <string containing documentation>
 }
@@ -30,11 +30,11 @@ ipc_sub_port = requester.recv()
 
 # setup message receiver
 sub_url = '%s:%s'%(url,ipc_sub_port)
-receiver = Msg_Receiver(ctx,sub_url,topics=('notify.notification.doc',))
+receiver = Msg_Receiver(ctx,sub_url,topics=('notify.meta.doc',))
 
 # construct message
-topic = 'notify.notification.should_doc'
-payload = msgpack.dumps({'subject':'notification.should_doc'})
+topic = 'notify.meta.should_doc'
+payload = msgpack.dumps({'subject':'meta.should_doc'})
 requester.send_multipart([topic,payload])
 
 # wait and print responses

@@ -45,7 +45,7 @@ while True:
     print '%s: %s'%(actor,doc)
 ```
 
-Example output for `v0.8.1`:
+Example output for `v0.8`:
 ```markdown
 launcher: Starts eye processes. Hosts the IPC Backbone and Logging functions.
 

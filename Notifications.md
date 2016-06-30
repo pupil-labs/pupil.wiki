@@ -36,4 +36,4 @@ while True:
     print receiver.recv()
 ```
 
-See (Pupil Interprocess and Network Communication)[https://github.com/pupil-labs/pupil/wiki/Pupil-Interprocess-and-Network-Communication] on how to get the publish and subscription urls.
+See [Pupil Interprocess and Network Communication](https://github.com/pupil-labs/pupil/wiki/Pupil-Interprocess-and-Network-Communication) on how to get the publish and subscription urls.

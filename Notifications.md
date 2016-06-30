@@ -44,5 +44,3 @@ while True:
     doc = payload.get('doc')
     print '%s: %s'%(actor,doc)
 ```
-
-See [Pupil Interprocess and Network Communication](https://github.com/pupil-labs/pupil/wiki/Pupil-Interprocess-and-Network-Communication) on how to get the publish and subscription urls.

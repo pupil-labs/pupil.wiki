@@ -19,7 +19,7 @@ Currently all messages on the IPC Backbone are multipart messages containing two
 
  - `Frame 1` contains a string we call `topic`. Examples are : `pupil.0`, `logging.info`, `notify.recording.has_started`
 
- - `Frame 2` contains a [`msgpack`](http://msgpack.org/) encoded dictionary with `key`:`value` pairs. This is the actual message. We choose `msgpack` as the serializer due to its efficient format (e.g. serialized pupil data is roughly 45% smaller with `msgpack` than with `json`) and because encoders exist for almost every language.
+ - `Frame 2` contains a [`msgpack`](http://msgpack.org/) encoded dictionary with `key`:`value` pairs. This is the actual message. We choose `msgpack` as the serializer due to its efficient format (45% smaller than `json` 200% faster than `ujson`) and because encoders exist for almost every language.
 
 
 ### Message Topics

@@ -12,6 +12,19 @@ Install ffmpeg (we need a more recent version that the apt one.)
 curl https://gist.githubusercontent.com/mkassner/1caa1b45c19521c884d5/raw/b5ce332808b8e26406af0db78115761ea605441c/install_ffmpeg_ubuntu.sh | bash
 ```
 
+install [glfw3][glfw]
+
+    sudo apt-get install libxrandr-dev libxi-dev libxcursor-dev libxxf86vm-dev libxinerama-dev
+    cd ~/
+    git clone http://github.com/glfw/glfw
+    cd glfw/
+    git checkout tags/3.1.2
+    cmake -G "Unix Makefiles"  -DBUILD_SHARED_LIBS=TRUE
+    sudo make install
+    sudo ln -s /usr/local/lib/libglfw.so.3 /usr/lib/libglfw.so.3 
+    cd ../
+    sudo rm -r glfw
+
 
 Turbojpeg
 ```
@@ -44,43 +57,11 @@ Install packages with `pip`
     sudo pip install cython
     sudo pip install psutil
     sudo pip install pyzmq
-    pip install msgpack_python
+    sudo pip install msgpack_python
     sudo pip install https://github.com/zeromq/pyre/archive/master.zip
-
-Install `PyAV`
-```
-cd ~/
-git clone https://github.com/pupil-labs/PyAV
-cd PyAV
-sudo python setup.py install
-```
-
-install [glfw3][glfw]
-
-    sudo apt-get install libxrandr-dev libxi-dev libxcursor-dev libxxf86vm-dev libxinerama-dev
-    cd ~/
-    git clone http://github.com/glfw/glfw
-    cd glfw/
-    git checkout tags/3.1.2
-    cmake -G "Unix Makefiles"  -DBUILD_SHARED_LIBS=TRUE
-    sudo make install
-    sudo ln -s /usr/local/lib/libglfw.so.3 /usr/lib/libglfw.so.3 
-    cd ../
-    sudo rm -r glfw
-
-install pupil module `pyuvc`
-
-    cd ~/
-    git clone http://github.com/pupil-labs/pyuvc
-    cd pyuvc
-    sudo python setup.py install
-
-install pupil module `pyglui`
-
-    cd ~/
-    git clone http://github.com/pupil-labs/pyglui --recursive
-    cd pyglui
-    sudo python setup.py install
+    sudo pip install git+https://github.com/pupil-labs/PyAV
+    sudo pip install git+https://github.com/pupil-labs/pyuvc
+    sudo pip install git+https://github.com/pupil-labs/pyglui
 
 
 Finally, we install 3D eye model dependencies:
@@ -113,6 +94,4 @@ sudo apt-get install libboost-python-dev
 
 
 [opencv]: http://opencv.org/
-[atb]: http://anttweakbar.sourceforge.net/doc/
 [glfw]: http://www.glfw.org/
-[eye_size]: https://github.com/pupil-labs/pupil/blob/v0.3.6/pupil_src/capture/main.py#L103

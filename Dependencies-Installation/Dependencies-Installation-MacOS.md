@@ -20,11 +20,6 @@ Add Homebrew installed executables and Python scripts to your path.  Add the fol
     export PATH=/usr/local/bin:/usr/local/sbin:$PATH
     export PYTHONPATH=/usr/local/lib/python2.7/site-packages:$PYTHONPATH
 
-*Don't have a ~/.bash_profile?* No problem, create one.
-
-    cd ~/
-    touch .bash_profile 
-
 ## Dependencies with `brew`
 Let's get started! Its time to put `brew` to work! Just copy paste commands into your terminal and listen to your machine purr.
 
@@ -45,8 +40,16 @@ Let's get started! Its time to put `brew` to work! Just copy paste commands into
     brew install boost-python
     brew install ceres-solver
 
+## Install `libuvc`
 
- 
+```
+git clone https://github.com/pupil-labs/libuvc
+cd libuvc
+mkdir build
+cd build
+cmake ..
+make && make install
+```
 
 ## Python Packages with `pip` 
 PyOpenGL, ZMQ, ... 
@@ -59,40 +62,12 @@ PyOpenGL, ZMQ, ...
     pip install msgpack_python
     pip install billiard
     pip install https://github.com/zeromq/pyre/archive/master.zip
+    pip install git+https://github.com/zeromq/pyre
+    pip install git+https://github.com/pupil-labs/PyAV
+    pip install git+https://github.com/pupil-labs/pyuvc
+    pip install git+https://github.com/pupil-labs/pyglui
 
-##Manual Packages
 
-Install `PyAV`
-```
-cd ~/
-git clone https://github.com/pupil-labs/PyAV
-cd PyAV
-python setup.py install
-```
-
-Install `libuvc`
-```
-git clone https://github.com/pupil-labs/libuvc
-cd libuvc
-mkdir build
-cd build
-cmake ..
-make && make install
-```
-Install `pyuvc`
-```
-cd ~/
-git clone https://github.com/pupil-labs/pyuvc
-cd pyuvc
-python setup.py install
-```
-
-Install Pupil Labs UI module:
-```
-git clone https://github.com/pupil-labs/pyglui --recursive
-cd pyglui
-python setup.py install
-```
 
 **That's it -- you're Done!**
  

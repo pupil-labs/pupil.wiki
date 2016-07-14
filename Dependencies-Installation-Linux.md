@@ -58,7 +58,7 @@ Install packages with `pip`
     sudo pip install psutil
     sudo pip install pyzmq
     sudo pip install msgpack_python
-    sudo pip install https://github.com/zeromq/pyre/archive/master.zip
+    sudo pip install git+https://github.com/zeromq/pyre
     sudo pip install git+https://github.com/pupil-labs/PyAV
     sudo pip install git+https://github.com/pupil-labs/pyuvc
     sudo pip install git+https://github.com/pupil-labs/pyglui

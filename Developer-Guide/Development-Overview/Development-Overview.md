@@ -4,11 +4,11 @@ Overview of language, code structure, and general conventions
 ## Language
 Pupil is written in `Python`, but no "heavy lifting" is done in Python. High performance computer vision, media compression, display libraries, and custom functions are written in `C` and accessed through [ctypes][ctypes-pydoc]. Python plays the role of "glue" that sticks all the pieces together.
 
-We also like writing code in Python because it's *quick and easy* to move from initial idea to working proof-of-concept. If proof-of-concept code is slow, optimisation and performance enhancement can happen in iterations of code. See the [c_methods][cmethods] module, and the corresponding [methods.c][methods-c] file for an example of how to do image filtering in C using Python, Numpy, and ctypes.
+We also like writing code in Python because it's *quick and easy* to move from initial idea to working proof-of-concept. If proof-of-concept code is slow, optimisation and performance enhancement can happen in iterations of code.
 
 <a name="process-structure" />
 ## Process Structure
-When [Pupil Capture][capture] starts, two processes are spawned: **Eye** and **World**. Both processes grab image frames from a video capture stream but they have very different tasks.  
+When [Pupil Capture][capture] starts, in default settings two processes are spawned: **Eye** and **World**. Both processes grab image frames from a video capture stream but they have very different tasks.  
 
 <a name="eye-process" />
 ### Eye Process
@@ -30,19 +30,11 @@ This is the workhorse.
 Most, and preferably all coordination and control happens within the World process.
 
 <a name="ipc" />
-### Inter-Process-Communication
-IPC objects called `g_pool` connect the world and eye process.  There are three IPC objects:
-```python
-    g_pool.pupil_queue = Queue() # a multiprocessing.queue
-    g_pool.eye_rx, g_pool.eye_tx = Pipe(False) # a unidirectional multiprocessing.pipe
-```
-See where `g_pool` is created in the [source code][g-pool].
+TBA
 
-<a name="pupil-queue" />
-#### `pupil_queue`
-Python `Mulitprocessing.Queue` streams timestamped information from the eye process to the world process.
+#### Pupil Datum format
 
-The pupil detector plugins, run by the Eye process are required to return a result in the form of a Python dictionary with *at least* the following content:
+The pupil detector, run by the Eye process are required to return a result in the form of a Python dictionary with *at least* the following content:
 ```python
     result = {}
     result['timestamp'] = frame.timestamp
@@ -55,12 +47,11 @@ The pupil detector plugins, run by the Eye process are required to return a resu
     result['timestamp'] = frame.timestamp
     result['confidence'] = 0
 ```
-This dictionary is sent into the `pupil_queue`. The queue is emptied and read in the world process. Mapping from pupil position to gaze position happens here. The mapping function is supplied by a calibration plugin.
+This dictionary is sent on the IPC and read by gaze mapping plugins in the world process. Mapping from pupil position to gaze position happens here. The mapping plugin is initilized by a calibration plugin.
 
 <a name="world-eye-control" />
 #### Control: World -> Eye
-One directional `multiprocessing.pipe` named with ends -- `g_pool.eye_rx` and `g_pool.eye_tx` -- is used to send simple control tokens to the eye process.  Currently this is only used to start and stop recording of eye video.  
-
+Happens via notifications on the IPC.
 
 <a name="timing-conventions" />
 ## Timing & Data Conventions
@@ -71,42 +62,13 @@ For example: The pupil capture data format records the world video frames with t
 <a name="git-conventions" />
 ## Git Conventions
 We make changes almost daily and sometimes features will be temporarily broken in some development branches.  However, we try to keep the `master` branch as stable as possible and use other branches for feature development and experiments. Here's a breakdown of conventions we try to follow.
-* `tags` - when we've finished making a new feature, or refactored code, we make a tag following the [semantic versioning][semver] protocol.  Check out the [releases][releases]. 
+* `tags` - We make a tag following the [semantic versioning][semver] protocol.  Check out the [releases][releases]. 
 * `master` - this branch tries to be as stable as possible - incremental and tested features will be merged into the master.  Check out the [master branch][master-branch].  
 * `branches` - branches are named after features that are being developed. These branches are experimental and what could be called 'bleeding edge.'  This means features in these branches may not be fully functional, broken, or really cool... You're certainly welcome to check them out and improve on the work!  
 
 ### Pull requests
 
 If you've done something -- even if work-in-progress -- make a [pull request][pull] and write a short update to the [Pupil community](Community#google-group).
-
-For low complexity pull requests, you could use the interface of the GitHub site and promptly share your simple improvements. When you edit a file online at the Official Pupil Repository, a new branch will be created from our `master` (or another branch you have selected) into your fork and you will be asked to create a new pull request from this specific branch. Then, all the subsequent changes you do made at this branch will be auto synced with the pull request.
-
-For high complexity modifications, we recommend you to work locally using the following workflow:
-
-* Clone your fork.
-* Make sure [to configure][git-remote] the `remote` of your fork.
-* Make sure to be up to date with the `upstream`.
-* Create a clean branch for the modifications you will want to include in the pull request.
-* Test, add, commit and push your changes to the branch.
-* Go to the GitHub site and open a pull request to the synced branch (usually `master`).
-* Workflow example:
-
-```
-git clone http://github.com/<user-name-of-your-fork>/pupil
-git remote add upstream https://github.com/pupil-labs/pupil
-# create a temporary branch if don't want to mess up with your local work 
-# git checkout -b tmp-branch
-git pull upstream
-# here we create (and also switch to) the 'clean-branch' branch from the pupil 'upstream/master'.
-git checkout -b clean-branch upstream/master
-# git branch -D tmp-branch
-
-# Make some changes to the clean-branch and test them
-#
-# git add, commit, push and go to the site
- 
-```
-
 
 [git-remote]: https://help.github.com/articles/configuring-a-remote-for-a-fork/
 [semver]: http://semver.org/

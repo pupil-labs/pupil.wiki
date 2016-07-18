@@ -2,7 +2,7 @@ Overview of language, code structure, and general conventions
 
 <a name="language" />
 ## Language
-Pupil is written in `Python`, but no "heavy lifting" is done in Python. High performance computer vision, media compression, display libraries, and custom functions are written in `C` and accessed through [ctypes][ctypes-pydoc]. Python plays the role of "glue" that sticks all the pieces together.
+Pupil is written in `Python`, but no "heavy lifting" is done in Python. High performance computer vision, media compression, display libraries, and custom functions are written in external libraries or c/c++ and accessed though cython. Python plays the role of "glue" that sticks all the pieces together.
 
 We also like writing code in Python because it's *quick and easy* to move from initial idea to working proof-of-concept. If proof-of-concept code is slow, optimisation and performance enhancement can happen in iterations of code.
 

@@ -33,6 +33,7 @@ Let's get started! Its time to put `brew` to work! Just copy paste commands into
     brew install ffmpeg
     brew install opencv
     brew install glew
+    brew install billiard
     brew tap homebrew/versions
     brew install glfw3
     # dependencies for 2d_3d c++ detector

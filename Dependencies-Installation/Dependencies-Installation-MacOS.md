@@ -60,7 +60,6 @@ PyOpenGL, ZMQ, ...
     pip install cython
     pip install psutil
     pip install msgpack_python
-    pip install billiard
     pip install git+https://github.com/zeromq/pyre
     pip install git+https://github.com/pupil-labs/PyAV
     pip install git+https://github.com/pupil-labs/pyuvc

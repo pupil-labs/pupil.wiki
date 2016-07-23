@@ -1,4 +1,4 @@
-Every time you click record in Pupil's capture software, a new recording is started and you data is saved into a recording folder. It contains:
+Every time you click record in Pupil's capture software, a new recording is started and your data is saved into a recording folder. It contains:
 
 * `world.mp4` Video stream of the world view
 * `world_timestamps.npy` 1d array of timestamps for each world video frame.
@@ -18,7 +18,7 @@ When using the setting `more CPU smaller file`:
 A `mpeg4` compressed video stream of the world view in a `.mp4` container. The video is compressed using ffmpeg's default settings. It gives a good balance between image quality and files size. The frame rate of this file is set to your capture frame rate.
 
 When using the setting `less CPU bigger file`:
-A raw `mjpeg` stream from the world camera world view in a `.mp4` container. The video is compressed by the camera itself. While the file size is considerably larger than above, this will allow ultra low CPU while recording. It plays with recent version of ffmpeg and vlc player. The frame rate of this file is set to your capture frame rate.
+A raw `mjpeg` stream from the world camera world view in a `.mp4` container. The video is compressed by the camera itself. While the file size is considerably larger than above, this will allow ultra low CPU while recording. It plays with recent version of ffmpeg and vlc player. The "frame rate" setting in the Pupil Capture sidebar (Camera Settings > Sensor Settings) controls the frame rate of the videos.
 
 OpenCV has a capture module that can be used to extract still frames from the video:
 ```python
@@ -37,10 +37,10 @@ We use a normalized coordinate system with the origin `0,0` at the bottom left a
 
 * Image Coordinate System
 
-  In some rare cases we use the image coordinate system. This is mainly for pixel access of the image arrays. Here one unit is a pixel and the origin is the top left and the bottom right is the maximum x,y.
+  In some rare cases we use the image coordinate system. This is mainly for pixel access of the image arrays. Here a unit is one pixel, origin is "top left" and "bottom right" is the maximum x,y.
 
 ### Timestamps
-All data has timestamps that place them temporally. The timestamp is derived from `CLOCK_MONOTONIC` on Linux and MacOS. This number is the time in seconds (floating point) since the epoch.
+All indexed data, (for example, still frames from the world camera, still frames from the eye camera, gaze and pupil coordinates, and so on) has timestamps associated to for synchronization purposes. The timestamp is derived from `CLOCK_MONOTONIC` on Linux and MacOS. This number is the time in seconds (identified by the floating point position) since the epoch.
 
 The epoch is adjusted by `pupil sync` plugin to synchronize across processes and devices.
 
@@ -71,7 +71,7 @@ Below is a list of the data exported using `v0.7.4` of Pupil Player with a recor
 * `timestamp` - timestamp of the source image frame
 * `index` - associated_frame: closest world video frame
 * `id` - 0 or 1 for left/right eye
-* `confidence` - is an assessment by the pupil detector on how sure we can be on this measurement. A value of `0` indicates no confidence. `1` indicates perfect confidence. In our experience usefull data carries a confidence value greater than ~0.6. A `confidence` of exactly `0` means that we don't know anything. So you should ignore the position data.        * `norm_pos_x` - x position in the eye image frame in normalized coordinates
+* `confidence` - is an assessment by the pupil detector on how sure we can be on this measurement. A value of `0` indicates no confidence. `1` indicates perfect confidence. In our experience useful data carries a confidence value greater than ~0.6. A `confidence` of exactly `0` means that we don't know anything. So you should ignore the position data.        * `norm_pos_x` - x position in the eye image frame in normalized coordinates
 * `norm_pos_x` - x position in the eye image frame in normalized coordinates
 * `norm_pos_y` - y position in the eye image frame in normalized coordinates
 * `diameter` - diameter of the pupil in image pixels as observed in the eye image frame (is not corrected for perspective)
@@ -117,7 +117,7 @@ in 2d the pupil appears as an ellipse available in `3d c++` and `2D c++` detecto
 * `norm_pos_y` - y position in the world image frame in normalized coordinates
 * `base_data` - "timestamp-id timestamp-id ..." of pupil data that this gaze position is computed from
 #data made available by the 3d vector gaze mappers
-* `gaze_point_3d_x` - x position of the 3d gaze point (the point the sublejct lookes at) in the world camera coordinate system
+* `gaze_point_3d_x` - x position of the 3d gaze point (the point the subject looks at) in the world camera coordinate system
 * `gaze_point_3d_y` - y position of the 3d gaze point
 * `gaze_point_3d_z` - z position of the 3d gaze point
 * `eye_center0_3d_x` - x center of eye-ball 0 in the world camera coordinate system (of camera 0 for binocular systems or any eye camera for monocular system)
@@ -126,10 +126,10 @@ in 2d the pupil appears as an ellipse available in `3d c++` and `2D c++` detecto
 * `gaze_normal0_x` - x normal of the visual axis for eye 0 in the world camera coordinate system (of eye 0 for binocular systems or any eye for monocular system). The visual axis goes through the eye ball center and the object thats looked at.
 * `gaze_normal0_y` - y normal of the visual axis for eye 0
 * `gaze_normal0_z` - z normal of the visual axis for eye 0
-* `eye_center1_3d_x` - x center of eye-ball 1 in the world camera coordinate system (not avaible for monocular setups.)
+* `eye_center1_3d_x` - x center of eye-ball 1 in the world camera coordinate system (not available for monocular setups.)
 * `eye_center1_3d_y` - y center of eye-ball 1
 * `eye_center1_3d_z` - z center of eye-ball 1
-* `gaze_normal1_x` - x normal of the visual axis for eye 1 in the world camera coordinate system (not avaible for monocular setups.). The visual axis goes through the eye ball center and the object thats looked at.
+* `gaze_normal1_x` - x normal of the visual axis for eye 1 in the world camera coordinate system (not available for monocular setups.). The visual axis goes through the eye ball center and the object thats looked at.
 * `gaze_normal1_y` - y normal of the visual axis for eye 1
 * `gaze_normal1_z` - z normal of the visual axis for eye 1
 
@@ -154,7 +154,7 @@ def correlate_data(data,timestamps):
 
     this takes a data list and a timestamps list and makes a new list
     with the length of the number of timestamps.
-    Each slot contains a list that will have 0, 1 or more assosiated data points.
+    Each slot contains a list that will have 0, 1 or more associated data points.
 
     Finally we add an index field to the datum with the associated index
     '''
@@ -174,7 +174,7 @@ def correlate_data(data,timestamps):
             # or the time of the next frame: More appropriate for Sart Of Exposure Timestamps (HW timestamps).
             # ts = timestamps[frame_idx+1]
         except IndexError:
-            # we might loose a data point at the end but we dont care
+            # we might loose a data point at the end but we don't care
             break
 
         if datum['timestamp'] <= ts:

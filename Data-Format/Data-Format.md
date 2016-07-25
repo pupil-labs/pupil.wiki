@@ -42,9 +42,15 @@ We use a normalized coordinate system with the origin `0,0` at the bottom left a
 ### Timestamps
 All indexed data, (for example, still frames from the world camera, still frames from the eye camera, gaze and pupil coordinates, and so on) has timestamps associated to for synchronization purposes. The timestamp is derived from `CLOCK_MONOTONIC` on Linux and MacOS. 
 
-The time at which the clock starts counting is called EPOCH. In pupil the epoch is adjustable though `Pupil Remote` and `Pupil Timesync`.
+The time at which the clock starts counting is called PUPIL EPOCH. In pupil the epoch is adjustable through `Pupil Remote` and `Pupil Timesync`.
 
 Timestamps are recorded for each sensor separately. Eye and World cameras may be capturing at very different rates (e.g. 120hz eye camera and 30hz world camera), and correlation of eye and world (and other sensors) can be done after the fact by using the timestamps. For more information on this see <a name="synchronization">Synchronization</a> below.  
+
+Observations:
+
+- Timestamps in seconds since PUPIL EPOCH.
+- PUPIL EPOCH is usually the time since last boot.
+- In UNIX like, PUPIL EPOCH is usually **not** the Unix Epoch (00:00:00 UTC on 1 January 1970).
 
 ### Pupil Data
 We store the **gaze positions**, **pupil positions**, and additional information within the `pupil_data` file. The `pupil_data` file is a pickled Python file.

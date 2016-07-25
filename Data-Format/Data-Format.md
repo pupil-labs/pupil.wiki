@@ -40,9 +40,9 @@ We use a normalized coordinate system with the origin `0,0` at the bottom left a
   In some rare cases we use the image coordinate system. This is mainly for pixel access of the image arrays. Here a unit is one pixel, origin is "top left" and "bottom right" is the maximum x,y.
 
 ### Timestamps
-All indexed data, (for example, still frames from the world camera, still frames from the eye camera, gaze and pupil coordinates, and so on) has timestamps associated to for synchronization purposes. The timestamp is derived from `CLOCK_MONOTONIC` on Linux and MacOS. This number is the time in seconds (identified by the floating point position) since the epoch.
+All indexed data, (for example, still frames from the world camera, still frames from the eye camera, gaze and pupil coordinates, and so on) has timestamps associated to for synchronization purposes. The timestamp is derived from `CLOCK_MONOTONIC` on Linux and MacOS. 
 
-The epoch is adjusted by `pupil sync` plugin to synchronize across processes and devices.
+The time at which the clock starts counting is called EPOCH. In pupil the epoch is adjustable though `Pupil Remote` and `Pupil Timesync`.
 
 Timestamps are recorded for each sensor separately. Eye and World cameras may be capturing at very different rates (e.g. 120hz eye camera and 30hz world camera), and correlation of eye and world (and other sensors) can be done after the fact by using the timestamps. For more information on this see <a name="synchronization">Synchronization</a> below.  
 

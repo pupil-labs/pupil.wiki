@@ -20,6 +20,15 @@ A `mpeg4` compressed video stream of the world view in a `.mp4` container. The v
 When using the setting `less CPU bigger file`:
 A raw `mjpeg` stream from the world camera world view in a `.mp4` container. The video is compressed by the camera itself. While the file size is considerably larger than above, this will allow ultra low CPU while recording. It plays with recent version of ffmpeg and vlc player. The "frame rate" setting in the Pupil Capture sidebar (Camera Settings > Sensor Settings) controls the frame rate of the videos.
 
+You can compress the videos afterwards using ffmpeg like so:
+
+```
+cd your_recording
+ffmpeg -i world.mp4  -pix_fmt yuv420p  world.mp4 
+ffmpeg -i eye0.mp4  -pix_fmt yuv420p  eye0.mp4 
+ffmpeg -i eye1.mp4  -pix_fmt yuv420p  eye1.mp4 
+```
+
 OpenCV has a capture module that can be used to extract still frames from the video:
 ```python
 import cv2

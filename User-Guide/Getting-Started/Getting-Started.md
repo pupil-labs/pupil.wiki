@@ -24,11 +24,11 @@ We are always working on new features, fixing bugs, and making improvements so m
 # First Steps
 Download and install the Pupil Capture application bundle. Put on the Pupil headset and plug it into your computer. Open the Pupil Capture app. You will be presented with 2 windows – `World` and `Eye`.
 
-Work through the following steps to get familiar with a Pupil workflow. You can also check out [video tutorials](#walkthrough-videos) at the end of the guide. Dive deeper in the [user guide](https://github.com/pupil-labs/pupil/wiki/User-Guide).
+Work through the following steps to get familiar with the Pupil workflow. You can also check out [video tutorials](#walkthrough-videos) at the end of the guide. Dive deeper in the [user guide](https://github.com/pupil-labs/pupil/wiki/User-Guide).
 
 ## 1. Pupil Hardware
 
-Put on and plug in your Pupil headset. Headsets are adjustable and ship with with additional parts. For more information head over to the [[Pupil-Hardware]] guide.
+Put on and plug in your Pupil headset. Headsets are adjustable and shipped with additional parts. For more information head over to the [[Pupil-Hardware]] guide.
 
 ## 2. Start the Pupil Capture App
 
@@ -132,9 +132,7 @@ Switch to `Algorithm` mode so that you can see a visualization of the pupil algo
 
 ## 5. Calibrate
 
-Pupil calibration process uses at minimum two cameras. One camera that captures a subject's eye movements - Eye Camera - and another that records the subject's FOV - World Camera.
-
-In order to know what someone is looking at -- their `gaze` -- we first need to find out how these two streams of information are correlated. This is what we call calibration.
+Pupil calibration process uses at minimum two cameras. One camera that captures a subject's eye movements - Eye Camera - and another that records the subject's FOV - World Camera. In order to know what someone is looking at -- specifically where their `gaze` or fovea is regarding the word camera space -- we first need to find out how these two streams of information are correlated. This is what we call calibration.
 
 Steps
   1. Go to the `World` window.

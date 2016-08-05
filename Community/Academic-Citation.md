@@ -100,7 +100,7 @@ Kassner, M., & Patera, W. (2012). Pupil: Constructing the space of visual attent
 You are also welcome to link to our code repositories:
 [Moritz Kassner & William Patera, Pupil Github Repository](github.com/pupil-labs/pupil)
 
-<a href="#citation-list"></a>
+<a name="citation-list"></a>
 ## Papers that Cite Pupil
 
 We have compiled a list of publications that cite Pupil in this [spreadsheet](https://docs.google.com/spreadsheets/d/1ZD6HDbjzrtRNB4VB0b7GFMaXVGKZYeI0zBOBEEPwvBI/edit?ts=576a3b27#gid=0)

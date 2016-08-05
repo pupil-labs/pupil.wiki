@@ -1,4 +1,4 @@
-We have been asked a few times about how to cite Pupil in academic research. Please take a look at our papers below for citation options. If you're citing Pupil as a tool in your research, please cite the Pupil Technical Report available on arxiv.org.  
+We have been asked a few times about how to cite Pupil in academic research. Please take a look at our papers below for citation options. If you're citing Pupil as a tool in your research, please cite the Pupil Technical Report available on arxiv.org. Check out the [published papers that cite Pupil](#citation-list).  
 
 ## Pupil Technical Report
 
@@ -98,18 +98,9 @@ Kassner, M., & Patera, W. (2012). Pupil: Constructing the space of visual attent
 
 ## Link to Repository
 You are also welcome to link to our code repositories:
-
 [Moritz Kassner & William Patera, Pupil Github Repository](github.com/pupil-labs/pupil)
 
-## Citation List
+<a href="#citation-list"></a>
+## Papers that Cite Pupil
 
-We have compiled a list of publications that cite one of the above two references
-[here](https://docs.google.com/spreadsheets/d/1ZD6HDbjzrtRNB4VB0b7GFMaXVGKZYeI0zBOBEEPwvBI/edit?ts=576a3b27#gid=0)
-
-
-<!---
-## Academic Papers Citing Pupil
-Please let us know if you cite Pupil in your research.  We'd be happy to include it in this list.  
-
-* Swarts, Matthew, and Jin Noh. "Ultra Low Cost Eye Gaze Tracking for Virtual Environments." Virtual Augmented and Mixed Reality. Designing and Developing Augmented and Virtual Environments. Springer Berlin Heidelberg, 2013. 94-102.
--->
+We have compiled a list of publications that cite Pupil in this [spreadsheet](https://docs.google.com/spreadsheets/d/1ZD6HDbjzrtRNB4VB0b7GFMaXVGKZYeI0zBOBEEPwvBI/edit?ts=576a3b27#gid=0)

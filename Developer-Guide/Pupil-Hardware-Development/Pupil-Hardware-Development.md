@@ -18,26 +18,21 @@ The mounts are developed as part of the whole headset and carry the revision num
 
 <a name="cad-download" />
 ### Download Camera Mount CAD Files
-All files are hosted in a separate git repository 
 
-	https://code.google.com/p/pupil/source/browse/?repo=hardware
+All files are hosted in the `pupil-hardware-diy` repo [here](https://github.com/pupil-labs/pupil-hardware-diy)
 
-Or direct `git clone` the latest revision
+You can clone the latest revision
 
 ```git
-git clone http://code.google.com/p/pupil.hardware/ 
+git clone https://github.com/pupil-labs/pupil-hardware-diy.git 
 ```
-If you want an older version, just checkout an older version.  In this example we checkout `rev006` rev006 with the git version id of `6ad49c6066d5`
+
+Or, if you want an older version, just checkout an older version.  In this example we checkout `rev006` rev006 with the git version id of `6ad49c6066d5`
 
 ```git
-git clone http://code.google.com/p/pupil.hardware/ 
+git clone https://github.com/pupil-labs/pupil-hardware-diy.git 
 git checkout 6ad49c6066d5       
 ```
-Revision commits and their git ids are listed
-
-	https://code.google.com/p/pupil/source/list?repo=hardware
-
-
 
 
 

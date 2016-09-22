@@ -1,4 +1,9 @@
-We have been asked a few times about how to cite Pupil in academic research. Please take a look at our papers below for citation options. If you're citing Pupil as a tool in your research, please cite the Pupil Technical Report available on arxiv.org. Check out the [published papers that cite Pupil](#citation-list).  
+We have been asked a few times about how to cite Pupil in academic research. Please take a look at our papers below for citation options. If you're citing Pupil as a tool in your research, please cite the Pupil Technical Report available on arxiv.org.  
+
+<a name="citation-list"></a>
+## Papers that Cite Pupil
+
+We have compiled a list of publications that cite Pupil in this [spreadsheet](https://docs.google.com/spreadsheets/d/1ZD6HDbjzrtRNB4VB0b7GFMaXVGKZYeI0zBOBEEPwvBI/edit?ts=576a3b27#gid=0)
 
 ## Pupil Technical Report
 
@@ -99,8 +104,3 @@ Kassner, M., & Patera, W. (2012). Pupil: Constructing the space of visual attent
 ## Link to Repository
 You are also welcome to link to our code repositories:
 [Moritz Kassner & William Patera, Pupil Github Repository](github.com/pupil-labs/pupil)
-
-<a name="citation-list"></a>
-## Papers that Cite Pupil
-
-We have compiled a list of publications that cite Pupil in this [spreadsheet](https://docs.google.com/spreadsheets/d/1ZD6HDbjzrtRNB4VB0b7GFMaXVGKZYeI0zBOBEEPwvBI/edit?ts=576a3b27#gid=0)

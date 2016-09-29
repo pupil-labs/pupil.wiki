@@ -102,10 +102,10 @@ For this to work your network needs to allow `UDP` transport. If the nodes do no
 Pupil sync can easily be integrated in your own app or device. Have a look at [pupil-helpers](https://github.com/pupil-labs/pupil-helpers/tree/master/pupil_sync) to get started.
 
 
-## Pupil Broadcast Server
-`Pupil Server` is a plugin that is used to broadcast data over the network using the excellent library [Zero MQ](http://zeromq.org/).
+## Streaming Pupil Data over the network
+`Pupil Remote` is a plugin that is used to broadcast data over the network using the excellent library [Zero MQ](http://zeromq.org/).
 
-* Load the `Pupil Server` plugin from the `General` sub-menu in the GUI.
+* Load the `Pupil Remote` plugin from the `General` sub-menu in the GUI (it is loaded by default).
 * It will automatically begin broadcasting at the default `Address` specified.
 * Change the address and port as desired.
 

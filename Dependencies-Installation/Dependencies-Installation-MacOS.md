@@ -58,7 +58,7 @@ PyOpenGL, ZMQ, ...
     pip install pyzmq
     pip install numexpr
     pip install cython
-    pip install billiard
+    pip install billiard==3.3.0.23
     pip install psutil
     pip install msgpack_python
     pip install git+https://github.com/zeromq/pyre

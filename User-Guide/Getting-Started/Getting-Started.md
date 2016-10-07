@@ -12,23 +12,32 @@ Once you have a Pupil Headset all you need to do is install the Pupil bundled ap
 
 A quick note on operating systems -- If you have a choice we recommend the OS's in this order:
 <br>
-<br>
+
 Linux
 <br>
-Mac (10.8 and above)<br>
-Windows <br>
-<br>Pupil is equally well supported on Mac and Linux. Information on Windows can be found  [here](https://github.com/pupil-labs/pupil/wiki/Dependencies-Installation-Windows#system-requirements).
+Mac (10.8 and above)
+<br>
+Windows 
+<br>
+
+Pupil is equally well supported on Mac and Linux. Information on Windows can be found  [here](https://github.com/pupil-labs/pupil/wiki/Dependencies-Installation-Windows#system-requirements).
 
 We are always working on new features, fixing bugs, and making improvements so make sure to visit the release page frequently to get the latest.
+
+<br>
 
 # First Steps
 Download and install the Pupil Capture application bundle. Put on the Pupil headset and plug it into your computer. Open the Pupil Capture app. You will be presented with 2 windows – `World` and `Eye`.
 
 Work through the following steps to get familiar with the Pupil workflow. You can also check out [video tutorials](#walkthrough-videos) at the end of the guide. Dive deeper in the [user guide](https://github.com/pupil-labs/pupil/wiki/User-Guide).
 
+<br>
+
 ## 1. Pupil Hardware
 
 Put on and plug in your Pupil headset. Headsets are adjustable and shipped with additional parts. For more information head over to the [[Pupil-Hardware]] guide.
+
+<br>
 
 ## 2. Start the Pupil Capture App
 
@@ -38,13 +47,18 @@ Put on and plug in your Pupil headset. Headsets are adjustable and shipped with 
 
 If headset is plugged in and detected, `World` and `Eye` windows will open and display the real-time video.
 
+<br>
+
 ## 3. Intro to the UI
 Below are the two main windows we will interface with throughout the application.
+
+<br>
 
 ### World Window
 Let's get familiar with the `World` window.
 
 <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/world-callout.png" width="100%">
+
 The `World` window is the main control center for `Pupil Capture`. It  displays a real-time video feed of your field of view (FOV), camera controls for the world view, controls for plugins like calibration, recording, streaming, and more.
 
   1. **Graphs** - this area contains performance graphs. You can monitor `CPU` and `FPS` as well as the `Confidence` of the pupil detection algorithm.  
@@ -52,6 +66,7 @@ The `World` window is the main control center for `Pupil Capture`. It  displays 
   1. **Gaze dot** - the red dot shows where you are looking within the `world` FOV.
   1. **Hot keys** - this area contains clickable buttons for plugins. Letters correspond to keyboard shortcuts. Example: press the `C` key to start calibrating or press the `R` key to start/stop recording.
 
+<br>
 
 Let's take a closer look at the `General` sub-menu.
 <br>
@@ -60,10 +75,13 @@ Let's take a closer look at the `General` sub-menu.
   <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/world-sidebar-callout.png" width="40%">
 </div>
 
+<br>
 
   1. **Detection and mapping mode** - you can select `2d` or `3d` detection and mapping mode. We recommend 3d mode for almost all use cases.
   1. **Detect eye0** and **Detect eye1** - these toggled buttons launch and stop eye processes in a new `Eye` window. All settings you make will be saved for the next time `Pupil Capture` is opened.
   1. **Open plugin** - select a plugin from the drop down list. A plugin sub-menu will be added to the GUI with (optional) hot key. You can make your own plugins. Read more about that [here](https://github.com/pupil-labs/pupil/wiki/Plugin-Guide).
+
+<br>
 
 ### Eye Window
   The `Eye` window displays a real-time video of your eye. You will primarily use the `Eye` window GUI to configure pupil detection algorithm parameters and eye camera settings.  
@@ -76,6 +94,7 @@ Let's take a closer look at the `General` sub-menu.
   1. **Sidebar** - the main GUI for the `World` window is a sidebar. Click the `<|` icons to expand sidebar and sub-menus and  `|||` to collapse. The sidebar is scrollable. Plugins will launch new sub-menus in the sidebar.
   1. **Pupil diameter** - Red circles are visualizations of `pupil min` and `pupil max` diameter. The Green circle is a visualization of the current apparent pupil diameter. Blue number in the center is the current apparent pupil diameter in pixels.
 
+<br>
 
 ## 4. Pupil Detection
 After focusing the eye camera, take a look at the Eye window. If the pupil is detected you will see a red circle around the edge of your pupil and a red dot at the center of your pupil.
@@ -83,6 +102,8 @@ After focusing the eye camera, take a look at the Eye window. If the pupil is de
 If the algorithm's detection confidence is high, the red circle will be opaque. If confidence diminishes the circle will become more transparent.
 
 Try moving your head around a bit while looking at your eye to see that the pupil is robustly detected in various orientations.
+
+<br>
 
 ### Eye image mode
   There are three modes that you can select from the `General` menu: Camera Image, Region of Interest (ROI), and Algorithm. Here we will discuss Camera Image and Algorithm view mode.
@@ -110,6 +131,7 @@ Try moving your head around a bit while looking at your eye to see that the pupi
     </tr>
   </table>
 
+<br>
 
 ### Pupil detection algorithm settings
 Switch to `Algorithm` mode so that you can see a visualization of the pupil algorithm parameters set in the GUI.
@@ -130,6 +152,8 @@ Switch to `Algorithm` mode so that you can see a visualization of the pupil algo
 
   See [Pupil Capture](Pupil-Capture#pupil-detection) for more details about pupil detector settings and advanced options.
 
+<br>
+
 ## 5. Calibrate
 
 Pupil calibration process establishes the mapping from pupil to gaze coordinates. One or two cameras capture a subject's eye movements - Eye Camera - and another one records the subject's FOV - World Camera. In order to know what someone is looking at -- specifically where their `gaze` or fovea is regarding the word camera space -- we first need to find out how pupil and gaze positions are mapped. This is what we call calibration.
@@ -137,6 +161,8 @@ Pupil calibration process establishes the mapping from pupil to gaze coordinates
 Steps
   1. Go to the `World` window.
   1. In the `Calibration` sub-menu select `Screen Marker Calibration` as the method.
+
+<br>
 
 ### Screen Marker Calibration Method
 <table>
@@ -156,15 +182,19 @@ Steps
 
 There are other calibration methods and lots more information about how calibration works -- read more on [calibration](Pupil-Capture#calibration).
 
+<br>
 
 ## 6. Verify Successful Calibration
 If the system has been calibrated correctly you will see a message "Calibration Successful". After calibration the red dot will point directly to the current gaze point.
 
+<br>
 
 ## 7. Record
 If calibration is successful, start capturing data.
 
 This means that Pupil Capture will save the world video stream and all corresponding gaze data in a folder.
+
+<br>
 
 <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture-v07-world-recording.png" width="100%">
 
@@ -175,10 +205,14 @@ Steps
 
 See a video demonstration of how to set recordings path, session name, and start recording -- [here](http://youtu.be/VzIXFUqv99s).
 
+<br>
+
 ### Where is the recording saved?
 By default, each recording will live in its own unique data folder contained in the `recordings` folder.
 
-You can make as many recordings as you like.  
+You can make as many recordings as you like. 
+
+<br> 
 
 <p align="center">
     <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/recording-directory/recording_folder_v07.png" width="100%">
@@ -193,6 +227,8 @@ The default `recordings` directory will have the following hierarchy.
     * 003
     * ###
 
+<br>
+
 ### How recordings are saved?
 
 Pupil capture saves the video frames in a fixed frame rate container. This means that the raw output video (world.mp4) does not show the correct duration and the correct frame rate of the recording. This information can be found in `world_timestamps.npy`, which tells you exactly where each frame belongs in time.
@@ -201,8 +237,12 @@ However, if you export using Pupil Player, the video will be made such that the 
 
 Note: The real FPS during recordings may fluctuate due variations on light intensity (LUX, lumens) and other issues; it cannot be forced to be constant.
 
-## 7. Open Pupil Player
+<br>
+
+## 8. Open Pupil Player
 Now that you have recorded some data, you can play back the video and visualize gaze data, marker data, and more.
+
+<br>
 
 <p align="center">
     <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/icon/pupil-player-pointer.png" width="15%">
@@ -212,17 +252,19 @@ Now that you have recorded some data, you can play back the video and visualize 
 ### Player Window
 Let's get familiar with the Player window.
 
+<br>
 
 <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-player/pupil-player-callout.png" width="100%">
 
 The Player window is the main control center for `Pupil Player`. It displays the recorded video feed from pupil capture file.
-
 
 1. **Graphs** - this area contains performance graphs. You can monitor `CPU` and `FPS` and pupil algorithm detection confidence. These graphs are the same as in the `World` window..
 1. **Settings GUI Menu** - This is the main GUI for Pupil Player. You can use this menu primarily to launch plugins and control global settings.  
 1. **Plugin GUIs** - Each Plugin spawns its own GUI window. You can control settings of each Plugin in the GUI window. For details on all plugins see documentation on [Pupil-player]() in the user guide.  
 1. **Seek Bar and Trim Marks** - You can drag the playhead (large circle) to scrub through the video or `space` bar to play/pause. You can use the arrow keys to advance one frame at a time. Drag the small green circles at the end of the seek bar to set trim marks. Trim marks directly inform the section of video/data to export.
 1. **Hot keys** - this area contains clickable buttons for plugins.
+
+<br>
 
 ### Where are Pupil Player exports saved?
 
@@ -232,25 +274,33 @@ Each export is contained within a folder within the `exports` folder. The number
 
 Below is an example of an export.
 
+<br>
+
 <div align="center">
     <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-player/recording-directory/recording_folder_exports_v07.png" width="100%">
 </div>
+
+<br>
 
 ## Walkthrough Videos
 
 If after following the getting started steps you require a walkthrough, these can be found below.
 Click the screenshots to see a **video walkthrough** of Pupil Capture and Pupil Player.
 Turn on closed captions `CC` to read annotations in the video.
+
+<br>
+
 ### Pupil Capture
+
 <p align="center">
   <a href="https://youtu.be/Fxll-vPFa90">
     <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/basic_workflow_video_capture_poster_frame_v07.png" width="100%">
   </a>
 </p>
 
+<br>
 
 ### Pupil Player
-
 
 <p align="center">
   <a href="https://youtu.be/7vQuL29P9ow">

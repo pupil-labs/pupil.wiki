@@ -63,7 +63,7 @@ Let's take a closer look at the `General` sub-menu.
 
   1. **Detection and mapping mode** - you can select `2d` or `3d` detection and mapping mode. We recommend 3d mode for almost all use cases.
   1. **Detect eye0** and **Detect eye1** - these toggled buttons launch and stop eye processes in a new `Eye` window. All settings you make will be saved for the next time `Pupil Capture` is opened.
-  1. **Open plugin** - select a plugin from the drop down list. A plugin sub-menu will be added to the GUI with (optional) hot key. Read more about Pupil Capture plugins [here](https://github.com/pupil-labs/pupil/wiki/Plugin-Guide).
+  1. **Open plugin** - select a plugin from the drop down list. A plugin sub-menu will be added to the GUI with (optional) hot key. You can make your own plugins. Read more about that [here](https://github.com/pupil-labs/pupil/wiki/Plugin-Guide).
 
 ### Eye Window
   The `Eye` window displays a real-time video of your eye. You will primarily use the `Eye` window GUI to configure pupil detection algorithm parameters and eye camera settings.  

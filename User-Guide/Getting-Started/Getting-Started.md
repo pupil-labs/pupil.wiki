@@ -61,8 +61,8 @@ Let's take a closer look at the `General` sub-menu.
 </div>
 
 
-  1. **Detection and mapping mode** - you can select `2d` or `3d` detection and mapping mode. Read more about the differences here (to come.).
-  1. **Detect eye0** and **Detect eye1** - these toggled buttons launch and stop eye processes in a new `Eye` window. Your selection will be saved for the next time `Pupil Capture` is opened.
+  1. **Detection and mapping mode** - you can select `2d` or `3d` detection and mapping mode. We recommend 3d mode for almost all use cases.
+  1. **Detect eye0** and **Detect eye1** - these toggled buttons launch and stop eye processes in a new `Eye` window. All settings you make will be saved for the next time `Pupil Capture` is opened.
   1. **Open plugin** - select a plugin from the drop down list. A plugin sub-menu will be added to the GUI with (optional) hot key. Read more about Pupil Capture plugins [here](https://github.com/pupil-labs/pupil/wiki/Plugin-Guide).
 
 ### Eye Window
@@ -132,14 +132,11 @@ Switch to `Algorithm` mode so that you can see a visualization of the pupil algo
 
 ## 5. Calibrate
 
-Pupil calibration process uses at minimum two cameras. One camera that captures a subject's eye movements - Eye Camera - and another that records the subject's FOV - World Camera. In order to know what someone is looking at -- specifically where their `gaze` or fovea is regarding the word camera space -- we first need to find out how these two streams of information are correlated. This is what we call calibration.
+Pupil calibration process establishes the mapping from pupil to gaze coordinates. One or two cameras capture a subject's eye movements - Eye Camera - and another one records the subject's FOV - World Camera. In order to know what someone is looking at -- specifically where their `gaze` or fovea is regarding the word camera space -- we first need to find out how pupil and gaze positions are mapped. This is what we call calibration.
 
 Steps
   1. Go to the `World` window.
   1. In the `Calibration` sub-menu select `Screen Marker Calibration` as the method.
-  1. In the `Calibration>Controls` sub-menu:
-    1. Choose the `monitor` from the drop down menu (if you have more than one monitor).
-    1. Click `fullscreen` (recommended) to display the calibration animation in full screen mode.
 
 ### Screen Marker Calibration Method
 <table>

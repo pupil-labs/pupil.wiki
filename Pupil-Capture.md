@@ -10,12 +10,12 @@ Make sure that the users pupil is properly tracked. Make sure that the world cam
 ## Calibration Methods
 First select the calibration method you would like to use:
 
-![Calibration Methods](media/screenshots/v04_calibration_menu.png)
+![Calibration Methods](media/capture/calibration-method-v0.8.5.png)
 
 ### Screen Marker Calibration
 This is the default method, and a quick method to get started. It is best suited for close range eye-tracking in a narrow field of view.
 
-![Screen marker calibration controls](media/screenshots/v04_calibration_screen_marker_controls.png)
+![Screen marker calibration controls](media/capture/screen-marker-calib-v0.8.5.png)
 
 1. Select `Screen Marker Calibration`
 1. Select your `Monitor` (if more than 1 monitor)
@@ -35,7 +35,7 @@ This method is done with an operator and a subject. It is suited for midrange di
 
 [Download markers to print](media/calibration-markers/pupil_calibration_marker.pdf) or display on smartphone/tablet screen.
 
-![Manual Marker Calibration GUI](media/screenshots/v04_calibration_manual_marker_controls.png)
+![Manual Marker Calibration GUI](media/capture/manual-marker-calib-v0.8.5.png)
 
 1. Select `Manual Marker Calibration`
 1. Press `c` on your keyboard or click the blue circular `C` button in the left hand side of the world window to start calibration.
@@ -54,7 +54,7 @@ _Note_: v2.0 Markers can be [downloaded here](media/calibration-markers/v2.0_mar
 ### Natural Features Calibration
 This method is for special situations and far distances. Usually not required.
 
-![Natural Features Calibration GUI](media/screenshots/v04_calibration_natural_features_controls.png)
+![Natural Features Calibration GUI](media/capture/natural-features-v0.8.5.png)
 
 1. Select `Natural Features Calibration`
 1. Press `c` on your keyboard or click the blue circular `C` button in the left hand side of the world window to start calibration.
@@ -81,7 +81,7 @@ Using screen based 9 point calibration method, you should easily be able to achi
 ## Recording
 Press `r` on your keyboard or press the blue circular `R` button in the left hand side of the world window to start recording. You will see red text with the elapsed time of recording next to the `R` button. To stop recording, press `r` on your keyboard or press the `R` button on screen.
 
-![Recorder](media/screenshots/v04_recorder_settings.png)
+![Recorder](media/capture/recorder-v0.8.5.png)
 
 You can set the folder or `Path to recordings` and the `Recording session name` in the `Recorder` sub-menu within the GUI. Note -- you must specify an existing folder, otherwise the `Path to recordings` will revert to the default path.
 
@@ -109,7 +109,7 @@ Pupil sync can easily be integrated in your own app or device. Have a look at [p
 * It will automatically begin broadcasting at the default `Address` specified.
 * Change the address and port as desired.
 
-  ![Pupil Server settings](media/screenshots/v04_plugin_server_settings.png)
+  ![Pupil Server settings](media/capture/pupil-remote-v0.8.5.png)
 * If you want to change the address, just type in the address after the `tcp://`
 
 ### Receiving Data with your own app.

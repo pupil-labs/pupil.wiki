@@ -57,7 +57,8 @@ Below are the two main windows we will interface with throughout the application
 ### World Window
 Let's get familiar with the `World` window.
 
-<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/world-callout.png" width="100%">
+<img src="../../media/world-callout.png" width="100%">
+
 
 The `World` window is the main control center for `Pupil Capture`. It  displays a real-time video feed of your field of view (FOV), camera controls for the world view, controls for plugins like calibration, recording, streaming, and more.
 
@@ -71,8 +72,9 @@ The `World` window is the main control center for `Pupil Capture`. It  displays 
 Let's take a closer look at the `General` sub-menu.
 <br>
 <br>
+
 <div align='center'>
-  <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/world-sidebar-callout.png" width="40%">
+  <img src="../../media/world-sidebar-callout.png" width="30%">
 </div>
 
 <br>
@@ -167,7 +169,7 @@ Steps
 ### Screen Marker Calibration Method
 <table>
   <tr>
-    <td width="50%"><img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture/recording-directory/record-callout.png" width="100%"></td>
+    <td width="50%"><img src="../../media/record-callout.png" width="100%"></td>
     <td width="50%"><img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-hardware/calibrate/calibrate-border.png" width="100%"></td>
   </tr>
   <tr>
@@ -196,7 +198,7 @@ This means that Pupil Capture will save the world video stream and all correspon
 
 <br>
 
-<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-capture-v07-world-recording.png" width="100%">
+<img src="../../media/pupil-capture-v07-world-recording.png" width="100%">
 
 Steps
   * Start recording: Press the `r` key on your keyboard or press the circular 'R' button in the left hand side of the world window.
@@ -254,7 +256,7 @@ Let's get familiar with the Player window.
 
 <br>
 
-<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/basic-workflow/pupil-player/pupil-player-callout.png" width="100%">
+<img src="../../media/pupil-player-callout.png" width="100%">
 
 The Player window is the main control center for `Pupil Player`. It displays the recorded video feed from pupil capture file.
 

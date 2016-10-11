@@ -69,7 +69,7 @@ Before you calibrate, make sure to properly adjust the headset to get optimal ey
   </td>
   <tr align="center">
   <td>
-  <small>If the ball joint is loose, then tighten the screw to secure the ball joint socket.</small>
+  <small>Adjust the ball joint firmness by adjusting the socket screw.</small>
   </td>
   </tr>
 </tr>
@@ -95,7 +95,7 @@ It is **very important** that your eye camera(s) are in focus. You will not achi
 
   <tr>
     <td valign="top">
-      <small><b>Very important</b> - make sure the eye camera is in focus. If you can see details of your iris, then the focus is most likely good.</small>
+      <small><b>Very important</b> - make sure the eye camera is in focus. If you can see details of your iris, then the focus is most likely good. <b>Slide the eye camera arm</b> to adjust focus and/or use the lens adjuster tool.</small>
     </td>
     <td valign="top">
       <small>Set the focus for the distance at which you will be calibrating.</small>

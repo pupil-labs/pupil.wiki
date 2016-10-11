@@ -69,7 +69,7 @@ Before you calibrate, make sure to properly adjust the headset to get optimal ey
   </td>
   <tr align="center">
   <td>
-  <small>If the ball joint is loose, then tighten the screw to secure the ball joint socket.</small>
+  <small>Adjust the ball joint firmness by adjusting the socket screw.</small>
   </td>
   </tr>
 </tr>

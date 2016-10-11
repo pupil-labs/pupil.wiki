@@ -168,9 +168,13 @@ Here is an example workflow for using the `Offline Surface Detector` plugin to g
 ###  Fixation Detector - Dispersion Duration
   This plugin detects fixation based on a dispersion threshold in terms of degrees of visual angle. This plugin is **unique**, therefore you can only load one instance of this plugin.
 
-  <p align="center">
-  <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/player-fixation.png" width="100%">
-  </p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/player-2d-fixation.png" width="100%">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/player/player-3d-fixation.png" width="100%">
+</p>
 
   Toggle `Show fixations` to show a visualization of fixations. The blue number is the number of the fixation (0 being the first fixation). You can export fixation reports for your current trim section by pressing `e` on your keyboard or the `e` hot key button in the left hand side of the window.
 

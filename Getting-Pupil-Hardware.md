@@ -11,8 +11,6 @@ When you order Pupil hardware from Pupil Labs, you will receive tested and ready
 ##### [Introduction to the Pupil Headset](https://github.com/pupil-labs/pupil/wiki/Pupil-Hardware)
 
 <br>
-<br>
-<br>
 
 ## VR/AR Eye-Tracking Add-Ons
 
@@ -38,9 +36,6 @@ Add eye tracking powers to your Oculus Rift DK2 with our 120hz eye tracking add-
 
 ##### [Oculus DK2 Eye Tracking Addon Assembly Guide](https://github.com/pupil-labs/pupil/wiki/Oculus-DK2-Eye-Tracking-Addon-Assembly-Guide)
 
-<br>
-<br>
-<br>
 <br>
 
 ## DIY 

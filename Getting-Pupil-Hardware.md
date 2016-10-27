@@ -1,7 +1,6 @@
 <a name="get-pupil" />
 ## Pupil Mobile Eye Tracking Headset
 <img align="left" width="30%" src="media/headset/pupil_w120_e120.jpg" /> 
-
 Pupil Labs is based in Berlin and ships Pupil eye tracking headsets to individuals, universities, and corporate enterprises worldwide! 
 
 Go to the [Pupil store][website] for prices, versions, and specs. 

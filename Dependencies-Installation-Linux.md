@@ -44,6 +44,7 @@ Install packages with `pip`
     sudo pip install git+https://github.com/zeromq/pyre
     sudo pip install git+https://github.com/pupil-labs/PyAV
     sudo pip install git+https://github.com/pupil-labs/pyuvc
+    sudo pip install git+https://github.com/pupil-labs/pyndsi
     sudo pip install git+https://github.com/pupil-labs/pyglui
 
 

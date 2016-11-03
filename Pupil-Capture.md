@@ -88,6 +88,10 @@ You can set the folder or `Path to recordings` and the `Recording session name` 
 ### What will be in the session folder?
 If you open up a session folder you will see a collection of video(s) and data files. Take a look at [[Data format]] to see exactly what you get.
 
+## Open a plugin
+Click on the selector "Open Plugin" and select your plugin.
+
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/capture/open-plugin.png" width="35%">
 
 ## Pupil Sync
 `pupil_sync` can help you to collect data from different devices and control an experiment with multiple actors (data generators and sensors) or use more than one Pupil device simultaneously:

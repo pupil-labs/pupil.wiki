@@ -9,7 +9,7 @@ Let's get started! Its time for `apt-get`.  Just copy paste into the terminal an
 
 Install ffmpeg (we need a more recent version that the apt one.)
 ```
-curl https://gist.githubusercontent.com/mkassner/1caa1b45c19521c884d5/raw/b5ce332808b8e26406af0db78115761ea605441c/install_ffmpeg_ubuntu.sh | bash
+curl https://gist.githubusercontent.com/willpatera/f5f205d2311d92142490cda798d6e2b8/raw/04528390ee897f6126a2ef2d93daaedd7aeb7991/install_ffmpeg_ubuntu.sh | bash
 ```
 
 install [glfw3][glfw]

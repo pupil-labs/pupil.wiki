@@ -1,29 +1,12 @@
-These installation instructions are tested using **Ubuntu 14.04 or higher** running on many machines. Do not run Pupil on a VM unless you know what you are doing.
+These installation instructions are tested using **Ubuntu 16.04 or higher** running on many machines. Do not run Pupil on a VM unless you know what you are doing.
 
 ## Install Dependencies
 
 Let's get started! Its time for `apt-get`.  Just copy paste into the terminal and listen to your machine purr.
 
-    sudo apt-get install python-opengl mesa-common-dev libglu1-mesa-dev git python-setuptools libusb-1.0-0-dev cmake python-zmq python-dev python-opencv python-scipy python-pip libav-tools build-essential libglew-dev nasm pkg-config wget libopencv-dev
+    sudo apt install pkg-config git cmake build-essential nasm wget python-setuptools libusb-1.0-0-dev python-zmq python-dev python-pip python-opengl python-opencv python-scipy libavformat-dev libavcodec-dev libavdevice-dev libavutil-dev libswscale-dev libavresample-dev ffmpeg  libglew-dev  libopencv-dev
 
-
-Install ffmpeg (we need a more recent version that the apt one.)
-```
-curl https://gist.githubusercontent.com/willpatera/f5f205d2311d92142490cda798d6e2b8/raw/04528390ee897f6126a2ef2d93daaedd7aeb7991/install_ffmpeg_ubuntu.sh | bash
-```
-
-install [glfw3][glfw]
-
-    sudo apt-get install libxrandr-dev libxi-dev libxcursor-dev libxxf86vm-dev libxinerama-dev
-    cd ~/
-    git clone http://github.com/glfw/glfw
-    cd glfw/
-    git checkout tags/3.1.2
-    cmake -G "Unix Makefiles"  -DBUILD_SHARED_LIBS=TRUE
-    sudo make install
-    sudo ln -s /usr/local/lib/libglfw.so.3 /usr/lib/libglfw.so.3 
-    cd ../
-    sudo rm -r glfw
+libav-tools
 
 
 Turbojpeg
@@ -67,6 +50,8 @@ Install packages with `pip`
 Finally, we install 3D eye model dependencies:
 
 ```shell
+sudo apt-get install libboost-dev
+sudo apt-get install libboost-python-dev
 sudo apt-get install libgoogle-glog-dev libatlas-base-dev libeigen3-dev
 sudo add-apt-repository ppa:bzindovic/suitesparse-bugfix-1319687
 sudo apt-get update
@@ -81,17 +66,9 @@ make test
 sudo make install
 sudo sh -c 'echo "/usr/local/lib" > /etc/ld.so.conf.d/ceres.conf'
 sudo ldconfig
-#we also need boost and boost-python bindings
-sudo apt-get install libboost-dev
-sudo apt-get install libboost-python-dev
 ```
-
-
 
 **Done!**
 
 =========================
 
-
-[opencv]: http://opencv.org/
-[glfw]: http://www.glfw.org/

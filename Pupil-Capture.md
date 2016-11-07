@@ -1,6 +1,11 @@
 ## About
 Pupil Capture is the software used with the Pupil Headset. The software reads the video streams coming in from the world camera and the eye camera. Pupil Capture uses the video streams to detect your pupil, track your gaze, detect and track markers in your environment, record video and events, and stream data in realtime.
 
+## Capture Selection
+If your Pupil headset is connected directly to your machine then it will default to `Local USB`, streaming video from all the cameras. When using `Pupil Capture` with an Android app, then select `Pupil Mobile` to stream from your mobile device. If no device is connected to your machine then `Pupil Capture` will default to `Test image` as a fallback. You could also select `Video File Source` to re-run recordings in Pupil Capture.
+
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/capture/pc-cap-select.png" width="45%">
+
 ## Calibration
 Pupil uses two cameras. One camera records a subject's eye movements -- we call this the `eye camera`. Another camera records the subject's field of vision -- we call this the `world camera`. In order to know what someone is looking at, we must find the parameters to a function that correlates these two streams of information.
 
@@ -10,12 +15,12 @@ Make sure that the users pupil is properly tracked. Make sure that the world cam
 ## Calibration Methods
 First select the calibration method you would like to use:
 
-<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/capture/calibration-method-v0.8.5.png" width="45%">
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/capture/pc-calibrate.png" width="45%">
 
 ### Screen Marker Calibration
 This is the default method, and a quick method to get started. It is best suited for close range eye-tracking in a narrow field of view.
 
-<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/capture/screen-marker-calib-v0.8.5.png" width="45%">
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/capture/pc-screen-calib.png" width="45%">
 
 1. Select `Screen Marker Calibration`
 1. Select your `Monitor` (if more than 1 monitor)
@@ -35,7 +40,7 @@ This method is done with an operator and a subject. It is suited for midrange di
 
 [Download markers to print](media/calibration-markers/pupil_calibration_marker.pdf) or display on smartphone/tablet screen.
 
-<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/capture/manual-marker-calib-v0.8.5.png" width="45%">
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/capture/pc-manual-calib.png" width="45%">
 
 1. Select `Manual Marker Calibration`
 1. Press `c` on your keyboard or click the blue circular `C` button in the left hand side of the world window to start calibration.
@@ -54,7 +59,7 @@ _Note_: v2.0 Markers can be [downloaded here](media/calibration-markers/v2.0_mar
 ### Natural Features Calibration
 This method is for special situations and far distances. Usually not required.
 
-<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/capture/natural-features-v0.8.5.png" width="45%">
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/capture/pc-natural-calib.png" width="45%">
 
 1. Select `Natural Features Calibration`
 1. Press `c` on your keyboard or click the blue circular `C` button in the left hand side of the world window to start calibration.
@@ -81,7 +86,7 @@ Using screen based 9 point calibration method, you should easily be able to achi
 ## Recording
 Press `r` on your keyboard or press the blue circular `R` button in the left hand side of the world window to start recording. You will see red text with the elapsed time of recording next to the `R` button. To stop recording, press `r` on your keyboard or press the `R` button on screen.
 
-<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/capture/recorder-v0.8.5.png" width="45%">
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/capture/pc-recorder.png" width="45%">
 
 You can set the folder or `Path to recordings` and the `Recording session name` in the `Recorder` sub-menu within the GUI. Note -- you must specify an existing folder, otherwise the `Path to recordings` will revert to the default path.
 
@@ -91,7 +96,7 @@ If you open up a session folder you will see a collection of video(s) and data f
 ## Open a plugin
 Click on the selector "Open Plugin" and select your plugin.
 
-<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/capture/open-plugin.png" width="35%">
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/capture/pc-plugin.png" width="35%">
 
 ## Pupil Sync
 `pupil_sync` can help you to collect data from different devices and control an experiment with multiple actors (data generators and sensors) or use more than one Pupil device simultaneously:
@@ -113,7 +118,7 @@ Pupil sync can easily be integrated in your own app or device. Have a look at [p
 * It will automatically begin broadcasting at the default `Address` specified.
 * Change the address and port as desired.
 
-<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/capture/pupil-remote-v0.8.5.png" width="45%">
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/capture/pc-pupil-remote.png" width="45%">
 * If you want to change the address, just type in the address after the `tcp://`
 
 ### Receiving Data with your own app.

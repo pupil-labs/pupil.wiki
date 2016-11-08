@@ -1,8 +1,13 @@
 ## About
 Pupil Capture is the software used with the Pupil Headset. The software reads the video streams coming in from the world camera and the eye camera. Pupil Capture uses the video streams to detect your pupil, track your gaze, detect and track markers in your environment, record video and events, and stream data in realtime.
 
-## Capture Selection
-If your Pupil headset is connected directly to your machine then it will default to `Local USB`, streaming video from all the cameras. When using `Pupil Capture` with an Android app, then select `Pupil Mobile` to stream from your mobile device. If no device is connected to your machine then `Pupil Capture` will default to `Test image` as a fallback. You could also select `Video File Source` to re-run recordings in Pupil Capture.
+## Capture Selection 
+By default Pupil Capture will use Local USB as the capture source. If you have a Pupil headset connected to your machine you will see video displayed from your Pupil headset in the World and eye windows. If no headset is connected or Pupil Capture is unable to open capture devices it will fall back to the Test Image. Other options for capture source are described below.
+
+- Test Image - This is the fallback behavior if no capture device is found, or if you do not want to connect to any capture device.
+- Video File Source - select this option to use previously recorded videos for the capture selection. 
+- Pupil Mobile - select this option When using Pupil Capture with the Pupil Mobile android application.
+- Local USB - select this option if if your Pupil Headset is connected to the machine running Pupil Capture. This is the default setting. 
 
 <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/capture/pc-cap-select.png" width="45%">
 

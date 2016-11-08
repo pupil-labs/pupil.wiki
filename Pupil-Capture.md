@@ -7,7 +7,7 @@ By default Pupil Capture will use Local USB as the capture source. If you have a
 - Test Image - This is the fallback behavior if no capture device is found, or if you do not want to connect to any capture device.
 - Video File Source - select this option to use previously recorded videos for the capture selection. 
 - Pupil Mobile - select this option When using Pupil Capture with the Pupil Mobile android application.
-- Local USB - select this option if if your Pupil Headset is connected to the machine running Pupil Capture. This is the default setting. 
+- Local USB - select this option if your Pupil Headset is connected to the machine running Pupil Capture. This is the default setting. 
 
 <img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/capture/pc-cap-select.png" width="45%">
 
@@ -101,7 +101,7 @@ If you open up a session folder you will see a collection of video(s) and data f
 ## Open a plugin
 Click on the selector "Open Plugin" and select your plugin.
 
-<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/capture/pc-plugin.png" width="35%">
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/capture/pc-plugin.png" width="45%">
 
 ## Pupil Sync
 `pupil_sync` can help you to collect data from different devices and control an experiment with multiple actors (data generators and sensors) or use more than one Pupil device simultaneously:

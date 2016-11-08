@@ -54,6 +54,7 @@ Finally, we install 3D eye model dependencies:
 sudo apt-get install libboost-dev
 sudo apt-get install libboost-python-dev
 sudo apt-get install libgoogle-glog-dev libatlas-base-dev libeigen3-dev
+# sudo apt-get install software-properties-common if add-apt-repository is not found
 sudo add-apt-repository ppa:bzindovic/suitesparse-bugfix-1319687
 sudo apt-get update
 sudo apt-get install libsuitesparse-dev

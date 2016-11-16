@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/icons/ps.png" width="100%">
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/icons/ps.png" width="20%">
 
 ## About
 

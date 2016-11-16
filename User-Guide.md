@@ -26,4 +26,5 @@ Yes to both of the above? Continue to the Table of Contents!
   4. [Visualization Plugins and Utilities](https://github.com/pupil-labs/pupil/wiki/Pupil-Player#visualization-plugins-and-utilities)
   4. [Offline Marker Detector](https://github.com/pupil-labs/pupil/wiki/Pupil-Player#offline-marker-detector)  
   4. [Exporting Video with Visualizations](https://github.com/pupil-labs/pupil/wiki/Pupil-Player#export-video-with-visualizations)
-5. [[Data Format]]
+5. [[Pupil Service]]
+6. [[Data Format]]

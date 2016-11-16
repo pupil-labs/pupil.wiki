@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/web-media/graphics/web/pupil-app-icons/ps.png" width="100%">
+
 ## About
 
 Pupil Service is like Pupil Capture except it does not have a world video feed or GUI. It is intended to be used with VR and AR eye tracking setups. 

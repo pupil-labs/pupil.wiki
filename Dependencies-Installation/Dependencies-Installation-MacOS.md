@@ -64,6 +64,7 @@ PyOpenGL, ZMQ, ...
     pip install git+https://github.com/zeromq/pyre
     pip install git+https://github.com/pupil-labs/PyAV
     pip install git+https://github.com/pupil-labs/pyuvc
+    pip install git+https://github.com/pupil-labs/pyndsi
     pip install git+https://github.com/pupil-labs/pyglui
 
 

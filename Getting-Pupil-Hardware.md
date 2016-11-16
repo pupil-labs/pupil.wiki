@@ -1,7 +1,6 @@
 <a name="get-pupil" />
 ## Pupil Mobile Eye Tracking Headset
 <img align="left" width="30%" src="media/headset/pupil_w120_e120.jpg" /> 
-<br>
 Pupil Labs is based in Berlin and ships Pupil eye tracking headsets to individuals, universities, and corporate enterprises worldwide! 
 
 Go to the [Pupil store][website] for prices, versions, and specs. 
@@ -10,8 +9,6 @@ When you order Pupil hardware from Pupil Labs, you will receive tested and ready
 
 ##### [Introduction to the Pupil Headset](https://github.com/pupil-labs/pupil/wiki/Pupil-Hardware)
 
-<br>
-<br>
 <br>
 
 ## VR/AR Eye-Tracking Add-Ons
@@ -38,9 +35,6 @@ Add eye tracking powers to your Oculus Rift DK2 with our 120hz eye tracking add-
 
 ##### [Oculus DK2 Eye Tracking Addon Assembly Guide](https://github.com/pupil-labs/pupil/wiki/Oculus-DK2-Eye-Tracking-Addon-Assembly-Guide)
 
-<br>
-<br>
-<br>
 <br>
 
 ## DIY 

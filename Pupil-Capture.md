@@ -33,7 +33,8 @@ This is the default method, and a quick method to get started. It is best suited
 1. Press `c` on your keyboard or click the blue circular `C` button in the left hand side of the world window to start calibration.
 1. Follow the marker on the screen with your eyes. Try to keep your head still during calibration.
 1. The calibration window will close when calibration is complete.
-<!---
+
+<!--
 1. Load the `Show Calibration` plugin from the `General` sub-menu to evaluate calibration quality.
 -->
 
@@ -57,7 +58,8 @@ This method is done with an operator and a subject. It is suited for midrange di
 1. Move the marker to the next location and hold the marker still.
 1. Repeat until you have covered the subjects field of view (generally about 9 points should suffice).
 1. Show the 'stop marker' or press `c` on your keyboard or click the blue circular `C` button in the left hand side of the world window to stop calibration.
-<!---
+
+<!--
 1. Load the `Show Calibration` plugin from the `General` sub-menu to evaluate calibration quality.
 -->
 
@@ -77,11 +79,12 @@ This method is for special situations and far distances. Usually not required.
 1. Data will be sampled.
 1. Repeat until you have covered the subjects field of view (generally about 9 points should suffice)
 1. Press `c` on your keyboard or click the blue circular `C` button in the left hand side of the world window to stop calibration.
-<!---
+
+<!--
 1. Load the `Show Calibration` plugin from the `General` sub-menu to evaluate calibration quality.
 -->
 
-<!---
+<!--
 ## Calibration Results
 Loading the `Show Calibration` plugin from the `General` sub-menu will show an evaluation of the calibration quality. In a "good" calibration, the `Number of used samples` should be more than `180` and the `fraction of used data points` should be more that `0.75`.
 

@@ -21,7 +21,8 @@ Once you plug the usb cables into your computer:
 
 ###Focus and Resolutions
 After assembly and connection. Fire up Pupil Capture or Service and adjust the focus of the eye cameras by rotating the lens by a few degrees (not revolutions) in the lens housing.
-Use 640x480 or 320x240 resolution to get 120fps and a good view of the eye. Other resolutions will crop the eye images.
+
+Use `640x480` or `320x240` resolution to get `120fps` and a good view of the eye. Other resolutions will crop the eye images.
 
 ### Interfacing with other software or your own code.
 

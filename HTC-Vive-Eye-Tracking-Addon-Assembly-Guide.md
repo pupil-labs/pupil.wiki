@@ -18,4 +18,11 @@ Once you plug the usb cables into your computer:
 * the right eye camera will show up with the name: `Pupil Cam 1 ID0`
 * the left eye camera will show up with the name: `Pupil Cam 1 ID1`
 
+
+###Focus and Resolutions
+After assembly and connection. Fire up Pupil Capture or Service and adjust the focus of the eye cameras by rotating the lens by a few degrees (not revolutions) in the lens housing.
+Use 640x480 or 320x240 resolution to get 120fps and a good view of the eye. Other resolutions will crop the eye images.
+
+### Interfacing with other software or your own code.
+
 Both cameras are fully UVC compliant and will work with OpenCVs video backend, Pupil Capture, and libraries like `libucv` and `pyuvc`.

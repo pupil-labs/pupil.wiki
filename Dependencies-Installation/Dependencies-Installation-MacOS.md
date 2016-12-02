@@ -51,14 +51,6 @@ cmake ..
 make && make install
 ```
 
-## Install pyndsi
-
-```
-git clone https://github.com/pupil-labs/pyndsi
-cd pyndsi
-python setup.py install
-```
-
 ## Python Packages with `pip` 
 PyOpenGL, ZMQ, ... 
 

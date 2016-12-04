@@ -61,6 +61,22 @@ Observations:
 - PUPIL EPOCH is usually the time since last boot.
 - In UNIX like, PUPIL EPOCH is usually **not** the Unix Epoch (00:00:00 UTC on 1 January 1970).
 
+More information:
+- Unit : Seconds
+- Precision: Full float64 precision with 15 significant digits, i.e. 10 μs.
+- Accuracy:
+   - If WIFI, it is ~1 ms
+   - If wired or 'localhost', it is in the range of μs.
+- Granularity:
+   - It is machine specific (depends on clock_monotonic on Linux). It is constrained by the processor cycles and
+     software. 
+   - In some machines (2 GHz processor), the result comes from clock_gettime(CLOCK_MONOTONIC, &time_record) 
+     function on Linux. This function delivers a record with nanosecond, 1 GHz, granularity. Then, PUPIL software does 
+     some math and delivers a float64.
+- Maximum Sampling Rate: 
+   - Depends on set-up, and it is lower when more cameras are present. (120Hz maximum based on a 5.7ms latency for
+     the cameras and a 3.0ms processing latency.
+
 ### Pupil Data
 We store the **gaze positions**, **pupil positions**, and additional information within the `pupil_data` file. The `pupil_data` file is a pickled Python file.
 

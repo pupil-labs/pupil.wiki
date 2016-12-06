@@ -39,10 +39,7 @@ This is by far the trickiest part. You will need some soldering experience, or w
 4. Use plastic glue to fix the piece. Don't let the glue touch the center!
 5. Put the lens back inside. You will have to manually focus the lens when you run the software for the first time by hand. Later you can use the focus control in software to fine tune.
 
-### Windows only: Kill Autofocus
-Because we have not yet written a custom video capture backend that has full control of the camera in Windows you need to kill the autofocus in hardware.
-
-1. Desolder the two leads that come of the lens holder.
+[Video](https://vimeo.com/59844058)
 
 ## Assembly of the Pupil DIY Kit
 If you are reading this, chances are that you received one or more Pupil headsets -- **Awesome!** If you feel like letting us know something about the headset, print quality, good and bad, please go ahead and post your thoughts on the [Pupil Google Group][google-group].

@@ -11,7 +11,7 @@ When you order Pupil hardware from Pupil Labs, you will receive tested and ready
 
 <br>
 
-## VR/AR Eye-Tracking Add-Ons
+## VR/AR Eye tracking add-ons
 
 We have created eye tracking add-ons for the current range of leading VR and AR platforms. Our add-ons enable eye tracking without compromising your VR or AR experience. You can use the VR or AR hardware you already own, and augment it with our tool-free, drop-in eye tracking hardware. Go to the [Pupil store][web_vr-ar] for prices.
 

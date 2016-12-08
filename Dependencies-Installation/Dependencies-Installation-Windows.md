@@ -72,8 +72,8 @@ To install an extension open command line with admin rights and run `python -m p
 * [psutil](http://www.lfd.uci.edu/~gohlke/pythonlibs/#psutil): psutil-5.0.0-cp35-cp35m-win_amd64.whl
 * [PyAudio](http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyaudio): PyAudio-0.2.9-cp35-none-win_amd64.whl
 * [boost_python](http://www.lfd.uci.edu/~gohlke/pythonlibs/#boost.python): boost_python-1.59-cp35-none-win_amd64.whl
-For networking install:
 
+For networking install:
 * `python -m pip install https://github.com/zeromq/pyre/archive/master.zip`
 * `python -m pip install win_inet_pton`
 

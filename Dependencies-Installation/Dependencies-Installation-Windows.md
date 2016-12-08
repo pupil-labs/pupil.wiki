@@ -1,8 +1,8 @@
 ## System Requirements
-We develop the Windows version of Pupil using Windows 8.1. Thus **we recommend Windows 8.1** to run Pupil from source as well as for the Pupil bundles. We perform random samples on Windows 7 and Windows 10 systems, but the most recent updates refer to Windows 8.1.
-Since the main development concentrates on Linux and Mac, the Windows version will provide less functionality or less stable functionality at the same point in time. Find a [working set of features for Windows 8.1](https://github.com/pupil-labs/pupil/wiki/Dependencies-Installation-Windows#stable-features). For known problems please consult our [issues section](https://github.com/pupil-labs/pupil/issues?utf8=%E2%9C%93&q=is%3Aopen+is%3Aissue+label%3ABundle+label%3AWindows+label%3Abug).
+We develop the Windows version of Pupil using Windows 10 . Thus **we recommend Windows 10** to run Pupil from source as well as for the Pupil bundles. We perform random samples on Windows 7 and Windows 8 systems, but the most recent updates refer to Windows 10.
+Since the main development concentrates on Linux and Mac, the Windows version will provide less functionality or less stable functionality at the same point in time. Find a [working set of features for Windows 10](https://github.com/pupil-labs/pupil/wiki/Dependencies-Installation-Windows#stable-features). For known problems please consult our [issues section](https://github.com/pupil-labs/pupil/issues?utf8=%E2%9C%93&q=is%3Aopen+is%3Aissue+label%3ABundle+label%3AWindows+label%3Abug).
 
-Concerning Python you can either setup a 32-bit or a 64-bit environment to run Pupil software, but you have to be consistent about the chosen architecture! We mainly develop with and therefore recommend **32-bit Python**. Further instructions for setting up Pupil [can be found here](https://github.com/pupil-labs/pupil/wiki/Dependencies-Installation-Windows#install-dependencies).
+Concerning Python you can either setup a 32-bit or a 64-bit environment to run Pupil software, but you have to be consistent about the chosen architecture! We mainly develop with and therefore recommend **64-bit Python**. Further instructions for setting up Pupil [can be found here](https://github.com/pupil-labs/pupil/wiki/Dependencies-Installation-Windows#install-dependencies).
 
 ### Stable Features
 #### Pupil Capture v0.6.9
@@ -53,27 +53,25 @@ Running Pupil from source includes the installation of several dependencies. Ple
 * Install [7-zip](http://www.7-zip.org/download.html) for extraction purposes.
 
 ### Visual C++ Runtime
-* Install Visual Studio 2008 Professional (requirement for Cython, optional if you use wheels)
-* Download [stdint.h](https://msinttypes.googlecode.com/svn/trunk/stdint.h) and save it in `[Visual Studio Path]/VC/include/`
-* Install [Visual C++ 2013 Redistributable](http://www.microsoft.com/en-us/download/details.aspx?id=40784)
+* Install Visual Studio 2015 Community Update 3
 
-### Python (32-bit OR 64-bit)
-* Download and install version 2.7.6: [Windows MSI installer](https://www.python.org/download/releases/2.7.6/)
-* Add your Python installation path to the PATH environment variable, e.g. "C:/Python27/"
+### Python (64-bit)
+* Download and install version 3.5.2: [Windows Executable installer](https://www.python.org/download/releases/3.5.2/)
+* During installation, select the tick box to add your Python installation path to the PATH environment variable
 
 #### General Python Extensions
 Python extensions can be installed via **pip**. We recommend to download and install the pre-built wheel (*.whl) packages by [Christoph Gohlke](http://www.lfd.uci.edu/~gohlke/pythonlibs/). Thanks for creating and sharing these packages!
 To install an extension open command line with admin rights and run `python -m pip install [PACKAGE_NAME.whl]`
 
-* [SciPy](http://www.lfd.uci.edu/~gohlke/pythonlibs/#scipy): scipy‑0.15.1‑cp27*.whl
-* [PyOpenGL](http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyopengl): PyOpenGL‑3.1.1*.whl
-* [Numpy](http://www.lfd.uci.edu/~gohlke/pythonlibs/#numpy): numpy‑1.9.2+mkl‑cp27*.whl
-* [OpenCV](http://www.lfd.uci.edu/~gohlke/pythonlibs/#opencv): opencv_python‑2.4.11‑cp27*.whl
-* [PyZMQ](http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyzmq): pyzmq‑14.7.0‑cp27*.whl
-* [Cython](http://www.lfd.uci.edu/~gohlke/pythonlibs/#cython): Cython‑0.23‑cp27*.whl
-* [psutil](http://www.lfd.uci.edu/~gohlke/pythonlibs/#psutil): psutil‑3.0.1‑cp27*.whl
-* [PyAudio](http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyaudio): PyAudio‑0.2.8‑cp27*.whl
-
+* [SciPy](http://www.lfd.uci.edu/~gohlke/pythonlibs/#scipy): scipy-0.18.1-cp35-cp35m-win_amd64.whl
+* [PyOpenGL](http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyopengl): PyOpenGL-3.1.1-cp35-cp35m-win_amd64.whl
+* [Numpy](http://www.lfd.uci.edu/~gohlke/pythonlibs/#numpy): numpy-1.11.2+mkl-cp35-cp35m-win_amd64.whl
+* [OpenCV](http://www.lfd.uci.edu/~gohlke/pythonlibs/#opencv): opencv_python-3.1.0-cp35-cp35m-win_amd64.whl
+* [PyZMQ](http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyzmq): pyzmq-15.4.0-cp35-cp35m-win_amd64.whl
+* [Cython](http://www.lfd.uci.edu/~gohlke/pythonlibs/#cython): Cython‑0.24.1‑cp35*.whl
+* [psutil](http://www.lfd.uci.edu/~gohlke/pythonlibs/#psutil): psutil-5.0.0-cp35-cp35m-win_amd64.whl
+* [PyAudio](http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyaudio): PyAudio-0.2.9-cp35-none-win_amd64.whl
+* [boost_python](http://www.lfd.uci.edu/~gohlke/pythonlibs/#boost.python): boost_python-1.59-cp35-none-win_amd64.whl
 For networking install:
 
 * `python -m pip install https://github.com/zeromq/pyre/archive/master.zip`
@@ -81,19 +79,15 @@ For networking install:
 
 There are some further python extensions that are specific to pupil:
 
-* [PyAV](https://github.com/pupil-labs/PyAV/releases/tag/v0.2.5-windows)
-* [pyglui](https://github.com/pupil-labs/pyglui/releases/tag/v0.8-windows) 
-* [pyvideoinput](https://github.com/pupil-labs/pyvideoinput/releases/tag/v0.1-windows)
+* [PyAV](https://github.com/pupil-labs/PyAV)
+* [pyglui](https://github.com/pupil-labs/pyglui) 
+* [pyndsi](https://github.com/pupil-labs/pyndsi) 
+* [pyuvc](https://github.com/pupil-labs/pyuvc)
 
 ### Setup GLFW. 
-* Download [32-bit OR 64-bit Windows binaries](http://www.glfw.org/download.html).
-* Unzip and search folder `vs-2013` or `lib-vs2013` containing `glfw3.dll`.
+* Download [64-bit Windows binaries](http://www.glfw.org/download.html).
+* Unzip and search folder `vs-2015` or `lib-vs2015` containing `glfw3.dll`.
 * Rename that folder to `external` and copy it to `pupil/pupil_src/shared_modules`.
-
-### Install GCC
-Download and install a [gcc toolchain for windows](http://sourceforge.net/projects/tdm-gcc/files/TDM-GCC%20Installer/tdm-gcc-webdl.exe/download). Make sure to select the x64 option. Apart from that use the default settings.
-* Open install dir and navigate to `/bin`
-* copy/rename `mingw32-make` to `make`
 
 ### Install Git
 * Download and install [Git](http://git-scm.com/download/win). This enables you to download and update the Pupil source code and further extensions it needs.
@@ -102,6 +96,30 @@ Download and install a [gcc toolchain for windows](http://sourceforge.net/projec
 ### Clone Pupil source code
 * Open the Git Bash and navigate to the directiory you chose for pupil.
 * Run `git clone http://github.com/pupil-labs/pupil` (creates a sub-directory for pupil)
+
+
+### Download Eigen 3.2
+* Download and unzip [Eigen 3.2](http://bitbucket.org/eigen/eigen/get/3.2.10.zip)
+
+### Install ceres-windows 
+* git clone --recursive https://github.com/tbennun/ceres-windows.git
+* Copy the Eigen directory to ceres-windows 
+* Copy ceres-windows\ceres-solver\config\ceres\internal\config.h to ceres-windows\ceres-solver\include\ceres\internal\
+* Open the vs2012 sln file using VS2015. Agree to upgrade the compiler and libraries
+* Build the static library versions of libglog and ceres-solver
+
+### Install OpenCV for Windows
+* Download [opencv-3.1.0](https://sourceforge.net/projects/opencvlibrary/files/opencv-win/3.1.0/opencv-3.1.0.exe/download)
+* Add opencv3.1.0\build\x64\vc14\bin to the system PATH environment variable
+
+### Install Boost
+* Download and install [Boost-1.59](https://sourceforge.net/projects/boost/files/boost-binaries/1.59.0/boost_1_59_0-msvc-14.0-64.exe/download)
+* Open boost_1_59_0\boost\python\detail\config.hpp
+* Change the macro definition "#define BOOST_LIB_NAME boost_python" to "#define BOOST_LIB_NAME boost_python3" and save the file
+
+### Edit the Pupil detectors and calibration cython setup files
+* Edit pupil\pupil_src\capture\pupil_detectors\setup.py  . In the windows section, update the paths for OpenCV, Eigen, Boost, Ceres, Glog according to your installation locations
+* Edit pupil\pupil_src\shared_modules\calibration_routines\optimization_calibration\setup.py , in the same manner as above.
 
 ## Run Pupil!
 ### Capture
@@ -116,24 +134,11 @@ Download and install a [gcc toolchain for windows](http://sourceforge.net/projec
 
 [google-group]: http://groups.google.com/group/pupil-discuss
 
-### Setup PyAV, a Player-only Dependency [for wheel creation]
+### Setup PyAV [for wheel creation]
 * Clone PyAV to your system `git clone https://github.com/pupil-labs/PyAV.git`
-* Make sure you have installed MinGW (32-bit) on your system including the gcc compiler. If you have multiple versions of gcc on your machine (e.g. due to Cygwin) make sure it's the first one to be found when traversing the PATH.
-* Build ffmpeg for Windows 32-bit with `shared` enabled. The easiest way we found was to cross-compile ffmpeg with this [script](https://github.com/rdp/ffmpeg-windows-build-helpers) under Ubuntu 14.04 LTS.
-* Copy the resulting folder `ffmpeg.shared-install` to Windows and rename it to `ffmpeg_build`
-* Set the environment variable `PKG_CONFIG_PATH` to `.../ffmpeg_build/lib/pkgconfig`
-* Setup pkg-config and its dependencies as done [here](http://stackoverflow.com/a/22363820).
-* Copy the following ffmpeg DLLs to PyAV's `av` folder
-  * avcodec-56.dll
-  * avdevice-56.dll
-  * avfilter-5.dll
-  * avformat-56.dll
-  * avutil-54.dll
-  * postproc-53.dll
-  * swresample-1.dll
-  * swscale-3.dll
-* Copy the following DLLs from your MinGW `/bin` folder to PyAV's `av` folder
-  * libgcc_s_dw2-1.dll
-  * libwinpthread-1.dll
-* Build PyAV with `make build-mingw32` (from the `msys` console). This step works with **Python 2.7.6**. For some reasons the newest version of Python does not work.
-* Create wheel with `make wheel`
+* Download and extract [ffmpeg-3.2-dev](http://ffmpeg.zeranoe.com/builds/win64/dev/ffmpeg-3.2-win64-dev.zip) 
+* Download and extract [ffmpeg-3.2-shared] (http://ffmpeg.zeranoe.com/builds/win64/shared/ffmpeg-3.2-win64-shared.zip)
+* Add the ffmpeg-3.2-win64-shared\bin directory to the system PATH
+* Run python setup.py clean --all build_ext --inplace --ffmpeg-dir=path\to\ffmpeg-3.2-dev -c msvc
+* pip wheel .
+* pip install <generated wheel>

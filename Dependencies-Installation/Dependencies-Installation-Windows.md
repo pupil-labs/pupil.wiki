@@ -87,7 +87,7 @@ There are some further python extensions that are specific to pupil:
 ### Setup GLFW. 
 * Download [64-bit Windows binaries](http://www.glfw.org/download.html).
 * Unzip and search folder `vs-2015` or `lib-vs2015` containing `glfw3.dll`.
-* Rename that folder to `external` and copy it to `pupil/pupil_src/shared_modules`.
+* Copy glfw3.dll to `pupil\pupil_external\`.
 
 ### Install Git
 * Download and install [Git](http://git-scm.com/download/win). This enables you to download and update the Pupil source code and further extensions it needs.
@@ -110,7 +110,7 @@ There are some further python extensions that are specific to pupil:
 
 ### Install OpenCV for Windows
 * Download [opencv-3.1.0](https://sourceforge.net/projects/opencvlibrary/files/opencv-win/3.1.0/opencv-3.1.0.exe/download)
-* Add opencv3.1.0\build\x64\vc14\bin to the system PATH environment variable
+* Copy opencv3.1.0\build\x64\vc14\bin\opencv_world310.dll to the pupil\pupil_external\ directory
 
 ### Install Boost
 * Download and install [Boost-1.59](https://sourceforge.net/projects/boost/files/boost-binaries/1.59.0/boost_1_59_0-msvc-14.0-64.exe/download)
@@ -125,12 +125,12 @@ There are some further python extensions that are specific to pupil:
 ### Capture
 
     cd your_pupil_path/pupil/pupil_src/capture
-    python main.py
+    run_capture.bat
 
 ### Player
 
     cd your_pupil_path/pupil/pupil_src/player
-    python main.py path_to_recording
+    run_player.bat path_to_recording
 
 [google-group]: http://groups.google.com/group/pupil-discuss
 
@@ -138,7 +138,7 @@ There are some further python extensions that are specific to pupil:
 * Clone PyAV to your system `git clone https://github.com/pupil-labs/PyAV.git`
 * Download and extract [ffmpeg-3.2-dev](http://ffmpeg.zeranoe.com/builds/win64/dev/ffmpeg-3.2-win64-dev.zip) 
 * Download and extract [ffmpeg-3.2-shared] (http://ffmpeg.zeranoe.com/builds/win64/shared/ffmpeg-3.2-win64-shared.zip)
-* Add the ffmpeg-3.2-win64-shared\bin directory to the system PATH
+* Copy the dlls from the ffmpeg-3.2-win64-shared\bin directory to the pupil\pupil_external\ directory
 * Run python setup.py clean --all build_ext --inplace --ffmpeg-dir=path\to\ffmpeg-3.2-dev -c msvc
 * pip wheel .
 * pip install <generated wheel>

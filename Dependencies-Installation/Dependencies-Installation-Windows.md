@@ -51,7 +51,7 @@ There are some further python extensions that are specific to pupil:
 * Add the `/bin` path of Git to the PATH environment variable, e.g. `C:/Program Files (x86)/Git/bin`.
 
 ### Clone Pupil source code
-* Open the Git Bash and navigate to the directiory you chose for pupil.
+* Open the Git Bash and navigate to the directory you chose for pupil.
 * Run `git clone http://github.com/pupil-labs/pupil` (creates a sub-directory for pupil)
 
 

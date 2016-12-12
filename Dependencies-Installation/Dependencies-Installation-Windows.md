@@ -1,53 +1,10 @@
 ## System Requirements
-We develop the Windows version of Pupil using Windows 10 . Thus **we recommend Windows 10** to run Pupil from source as well as for the Pupil bundles. We perform random samples on Windows 7 and Windows 8 systems, but the most recent updates refer to Windows 10.
-Since the main development concentrates on Linux and Mac, the Windows version will provide less functionality or less stable functionality at the same point in time. Find a [working set of features for Windows 10](https://github.com/pupil-labs/pupil/wiki/Dependencies-Installation-Windows#stable-features). For known problems please consult our [issues section](https://github.com/pupil-labs/pupil/issues?utf8=%E2%9C%93&q=is%3Aopen+is%3Aissue+label%3ABundle+label%3AWindows+label%3Abug).
-
-Concerning Python you can either setup a 32-bit or a 64-bit environment to run Pupil software, but you have to be consistent about the chosen architecture! We mainly develop with and therefore recommend **64-bit Python**. Further instructions for setting up Pupil [can be found here](https://github.com/pupil-labs/pupil/wiki/Dependencies-Installation-Windows#install-dependencies).
-
-### Stable Features
-#### Pupil Capture v0.6.9
-* Camera Settings
-  * Device selection
-  * Framerate selection
-* Calibration
-  * Screen Marker Calibration
-  * Natural Feature Calibration
-* Recorder
-* Plug-Ins
-  * Show Calibration
-  * Pupil Server
-  * Marker Detector
-
-#### Pupil Player v0.6.9
-* Playback of recordings
-* Plug-Ins
-  * Vis Circle
-  * Vis Cross
-  * Vis Polyline
-  * Vis Light Points
-  * Scan Path
-  * Fixation Detector
-  * Manual Gaze Correction
-  * Show Calibration
-  * Offline Marker Detection
-  * Pupil Server
-  * Eye Video Overlay
-
-### Our Windows Development System
-For Windows development we use a Pupil Headset with a *high speed* world camera and a *30hz* eye camera, each connected with a separate USB plug. For some systems it also works to use a single USB plug for the whole Headset, but due to the specific video backend for Windows that cannot be guaranteed (we aim to make the libuvc backend that we use for Linux/Max also available for Windows). For development and testing we have several systems available:
-
-* Acer Aspire V 15 Nitro with Windows 8.1 (x64) >> **works**
-* Custom-built PC with Windows 10 (x64) >> **works** (incl. single USB connector)
-
-   [Core2Quad, GIGABYTE P5Q Pro motherboard]
-
-* Lenovo Y580 with Windows 7 (x64) >> **works**
-* Samsung X420 with Windows 7 (x64) >> **does not work**
-
--------------------------------------------------
+We develop the Windows version of Pupil using Windows 10 . Thus **we recommend Windows 10** to run Pupil from source as well as for the Pupil bundles. 
 
 ## Install Dependencies
-Running Pupil from source includes the installation of several dependencies. Please follow the instructions below. For discussion or questions on Windows installation head over to the [Pupil Google Group][google-group]. If you find any problems please raise an issue!
+Running Pupil from source includes the installation of several dependencies. Please follow the instructions below. 
+
+For discussion or questions on Windows installation head over to the [Pupil Google Group][google-group]. If you find any problems please raise an issue!
 
 ### Utils
 * Install [7-zip](http://www.7-zip.org/download.html) for extraction purposes.
@@ -124,15 +81,17 @@ There are some further python extensions that are specific to pupil:
 ## Run Pupil!
 ### Capture
 
-    cd your_pupil_path/pupil/pupil_src/capture
-    run_capture.bat
+```cmd
+cd your_pupil_path/pupil/pupil_src/capture
+run_capture.bat
+```
 
 ### Player
 
-    cd your_pupil_path/pupil/pupil_src/player
-    run_player.bat path_to_recording
-
-[google-group]: http://groups.google.com/group/pupil-discuss
+```cmd
+cd your_pupil_path/pupil/pupil_src/player
+run_player.bat path_to_recording
+```
 
 ### Setup PyAV [for wheel creation]
 * Clone PyAV to your system `git clone https://github.com/pupil-labs/PyAV.git`
@@ -143,3 +102,6 @@ There are some further python extensions that are specific to pupil:
 * Run python setup.py clean --all build_ext --inplace --ffmpeg-dir=path\to\ffmpeg-3.2-dev -c msvc
 * pip wheel .
 * pip install <generated wheel>
+
+
+[google-group]: http://groups.google.com/group/pupil-discuss

@@ -1,4 +1,4 @@
-If you just want to try out Pupil on Ubuntu and you have a Mac/PC with SD-Card slot you can grab our specially prepared image to try it our.
+If you just want to try out Pupil on Ubuntu and you have a Mac/PC with SD-Card slot you can grab our specially prepared image to try it out.
 
 ##Creating a bootable Pupil Ubuntu SD-Card
 This guide explains how to load our image of Ubunut 14.04 onto an SD-Card. The SD-Card should be class 10 and needs to have **16GB or more**.

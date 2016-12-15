@@ -12,11 +12,18 @@ In order to support isochronous USB transfer on Windows, you will need to instal
 
 ![Start Zadig](media/windows_driver_setup/zadig_001.jpg)
 
-1. From the options menu, uncheck **hide composite devices**, and check **display all devices**.
+1. In the `Options` menu *check* `List All Devices`.
 
 ![Zadig options menu](media/windows_driver_setup/zadig_002.jpg)
 
+1. In the `Options` menu *uncheck* `Ignore Hubs or Composite Parents`. In the dropdown list you should now see devices with the name *Pupil Cam1* followed by an ID. You can select *any* of the devices starting with *Pupil Cam1*. (Note - The number of devices depends on your headset configuration. For example, if you have a binocular setup, you will see Pupil Cam1 ID2, Pupil Cam1 ID1, Pupil Cam1 ID0.)
 
-1. Locate your Pupil headset composite device. It is **very important** that you select the composite parent and not one of the interfaces.
-1. Set the driver replacement to `libusbK (v3.0.7.0)` and click **Replace driver**
-1. Verify the driver is correctly replaced. Open device manager. Your Pupil headset cameras should be listed under a new category titled: `libusbK USB Devices`.
+![Zadig pupil cam](media/windows_driver_setup/zadig_003.jpg)
+
+1. Select one of the *Pupil Cam1* devices. Select `libusbK (v3.0.7.0)` from the options list (to the right of the green arrow). Click `Replace Driver`. This will replace drivers for all *Pupil Cam1* devices because they share a composite parent.  
+
+![Zadig replace driver](media/windows_driver_setup/zadig_004.jpg)
+
+1. Verify the driver is correctly replaced in Windows Device Manager. Your Pupil headset cameras should be listed under a new category titled: `libusbK USB Devices`. (Note: Device names will all show up with the same name in Windows - don't worry - just make sure that the number of devices are the same as the number of cameras you have connected.)
+
+![Windows device manager libusbK](media/windows_driver_setup/windows_device_manager_check.jpg)

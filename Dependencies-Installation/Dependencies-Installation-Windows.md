@@ -78,6 +78,9 @@ There are some further python extensions that are specific to pupil:
 * Edit pupil\pupil_src\capture\pupil_detectors\setup.py  . In the windows section, update the paths for OpenCV, Eigen, Boost, Ceres, Glog according to your installation locations
 * Edit pupil\pupil_src\shared_modules\calibration_routines\optimization_calibration\setup.py , in the same manner as above.
 
+## Install Drivers
+In order to support isochronous USB transfer on Windows, you will need to install drivers for the cameras in your Pupil headset. Follow setup steps on [this wiki page](https://github.com/pupil-labs/pupil/wiki/Windows-Driver-Setup).
+
 ## Run Pupil!
 ### Capture
 
@@ -93,7 +96,7 @@ cd your_pupil_path/pupil/pupil_src/player
 run_player.bat path_to_recording
 ```
 
-### Setup PyAV [for wheel creation]
+## Setup PyAV [for wheel creation]
 * Clone PyAV to your system `git clone https://github.com/pupil-labs/PyAV.git`
 * Download and extract [ffmpeg-3.2-dev](http://ffmpeg.zeranoe.com/builds/win64/dev/ffmpeg-3.2-win64-dev.zip) 
 * Download and extract [ffmpeg-3.2-shared] (http://ffmpeg.zeranoe.com/builds/win64/shared/ffmpeg-3.2-win64-shared.zip)

@@ -26,4 +26,4 @@ In order to support isochronous USB transfer on Windows, you will need to instal
 
 1. Verify the driver is correctly replaced in Windows Device Manager. Your Pupil headset cameras should be listed under a new category titled: `libusbK USB Devices`. (Note: Device names will all show up with the same name in Windows - don't worry - just make sure that the number of devices are the same as the number of cameras you have connected.)
 
-![Windows device manager libusbK](media/windows_driver_setup/windows_device_manager_check.jpg)
+![Windows device manager libusbK](media/windows_driver_setup/device_manager_check.jpg)

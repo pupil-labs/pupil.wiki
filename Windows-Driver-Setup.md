@@ -18,7 +18,7 @@ In order to support isochronous USB transfer on Windows, you will need to instal
 
 3. In the `Options` menu **uncheck** `Ignore Hubs or Composite Parents`. In the dropdown list you should now see devices with the name *Pupil Cam1* followed by an ID. 
 
-You can select **any** of the devices starting with the name *Pupil Cam1*. (Note - The number of devices depends on your headset configuration. For example, if you have a binocular setup, you will see Pupil Cam1 ID2, Pupil Cam1 ID1, Pupil Cam1 ID0.)
+  You can select **any** of the devices starting with the name *Pupil Cam1*. (Note - The number of devices depends on your headset configuration. For example, if you have a binocular setup, you will see Pupil Cam1 ID2, Pupil Cam1 ID1, Pupil Cam1 ID0.)
 
   ![Zadig pupil cam](media/windows_driver_setup/zadig_003.jpg)
 

@@ -10,9 +10,12 @@ In order to support isochronous USB transfer on Windows, you will need to instal
 
 1. Start ZadiG. 
 
-![Zadig GUI](media/windows_driver_setup/zadig_001.jpg)
+![Start Zadig](media/windows_driver_setup/zadig_001.jpg)
 
-From the options menu, uncheck **hide composite devices**, and check **display all devices**.
+1. From the options menu, uncheck **hide composite devices**, and check **display all devices**.
+
+![Zadig options menu](media/windows_driver_setup/zadig_002.jpg)
+
 
 1. Locate your Pupil headset composite device. It is **very important** that you select the composite parent and not one of the interfaces.
 1. Set the driver replacement to `libusbK (v3.0.7.0)` and click **Replace driver**

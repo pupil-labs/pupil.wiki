@@ -4,8 +4,10 @@
 Welcome to the Pupil User Guide!
 
 This guide will cover all aspects of getting up and running with **Pupil**.  Before we dive in, let's double check your setup.  
-- Did you download and install the most recent version of [Pupil software](https://github.com/pupil-labs/pupil/releases/latest)?
-- Do you have a [[Pupil Headset|Getting Pupil Hardware]]?
+
+Did you download and install the most recent version of [Pupil software](https://github.com/pupil-labs/pupil/releases/latest)?
+
+Do you have a [[Pupil Headset|Getting Pupil Hardware]]?
 
 Yes to both of the above? Continue to the Table of Contents!
 

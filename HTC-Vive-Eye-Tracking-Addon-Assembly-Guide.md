@@ -21,11 +21,12 @@ The HTC Vive has one free USB port hidden under the top cover that hides the cab
 
 This means the cameras share the VIVEs usb tether bandwidth with other usb components inside the Vive. This works but only if the following rules are observed:
 
-1) Disable the HTC-Vive build-in camera in the VR settings pane to free up bandwidth for Pupil's dual VGA120 video streams.
+* Disable the HTC-Vive build-in camera in the VR settings pane to free up bandwidth for Pupil's dual VGA120 video streams.
 
 or 
 
-2) Enable the HTC-Vive build-in camera and set it to 30hz. Then set the Pupil Cameras to 320x240 resolution to share the USB bus.
+
+* Enable the HTC-Vive build-in camera and set it to 30hz. Then set the Pupil Cameras to 320x240 resolution to share the USB bus.
 
 #### Run a separate USB lane along the tether
 

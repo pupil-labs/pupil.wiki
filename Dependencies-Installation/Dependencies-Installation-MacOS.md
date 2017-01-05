@@ -15,10 +15,12 @@ Install Homebrew `Python >=3.6`.
 
     brew install python3
 
-Add Homebrew installed executables and Python scripts to your path.  Add the following two lines to your ~/.bash_profile. (you can open textedit from the terminal like so: `sudo open ~/.bash_profile`)
+Add Homebrew installed executables and Python scripts to your path.  Add the following two lines to your ~/.bash_profile. (you can open textedit from the terminal like so: `open ~/.bash_profile`)
 
     export PATH=/usr/local/bin:/usr/local/sbin:$PATH
     export PYTHONPATH=/usr/local/lib/python3.6/site-packages:$PYTHONPATH
+
+Note that you might need to change the Python path above depending on your installed version. `brew info python3 | grep site-packages` prints the corresponding site-packages folder.
 
 ## Dependencies with `brew`
 Let's get started! Its time to put `brew` to work! Just copy paste commands into your terminal and listen to your machine purr.

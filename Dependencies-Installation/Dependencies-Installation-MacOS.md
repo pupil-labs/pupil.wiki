@@ -11,14 +11,14 @@ git
 
     ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 
-Install Homebrew `Python`.
+Install Homebrew `Python >=3.6`.
 
-    brew install python
+    brew install python3
 
 Add Homebrew installed executables and Python scripts to your path.  Add the following two lines to your ~/.bash_profile. (you can open textedit from the terminal like so: `sudo open ~/.bash_profile`)
 
     export PATH=/usr/local/bin:/usr/local/sbin:$PATH
-    export PYTHONPATH=/usr/local/lib/python2.7/site-packages:$PYTHONPATH
+    export PYTHONPATH=/usr/local/lib/python3.6/site-packages:$PYTHONPATH
 
 ## Dependencies with `brew`
 Let's get started! Its time to put `brew` to work! Just copy paste commands into your terminal and listen to your machine purr.
@@ -31,13 +31,13 @@ Let's get started! Its time to put `brew` to work! Just copy paste commands into
     brew install libusb
     brew tap homebrew/science
     brew install ffmpeg
-    brew install opencv
+    brew install opencv3 --with-eigen --with-qt --with-ffmpeg --with-opencl --HEAD --with-contrib --with-python3 --force
     brew install glew
     brew tap homebrew/versions
     brew install glfw3
     # dependencies for 2d_3d c++ detector
     brew install boost
-    brew install boost-python
+    brew install boost-python --with-python3
     brew install ceres-solver
 
 ## Install `libuvc`
@@ -54,18 +54,17 @@ make && make install
 ## Python Packages with `pip` 
 PyOpenGL, ZMQ, ... 
 
-    pip install PyOpenGL
-    pip install pyzmq
-    pip install numexpr
-    pip install cython
-    pip install billiard==3.3.0.23
-    pip install psutil
-    pip install msgpack_python
-    pip install git+https://github.com/zeromq/pyre
-    pip install git+https://github.com/pupil-labs/PyAV
-    pip install git+https://github.com/pupil-labs/pyuvc
-    pip install git+https://github.com/pupil-labs/pyndsi
-    pip install git+https://github.com/pupil-labs/pyglui
+    pip3 install PyOpenGL
+    pip3 install pyzmq
+    pip3 install numexpr
+    pip3 install cython
+    pip3 install psutil
+    pip3 install msgpack_python
+    pip3 install git+https://github.com/zeromq/pyre
+    pip3 install git+https://github.com/pupil-labs/PyAV
+    pip3 install git+https://github.com/pupil-labs/pyuvc
+    pip3 install git+https://github.com/pupil-labs/pyndsi
+    pip3 install git+https://github.com/pupil-labs/pyglui
 
 
 

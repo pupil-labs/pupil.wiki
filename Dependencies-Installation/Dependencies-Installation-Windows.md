@@ -1,5 +1,7 @@
 ## System Requirements
-We develop the Windows version of Pupil using Windows 10 . Thus **we recommend Windows 10** to run Pupil from source as well as for the Pupil bundles. 
+We develop the Windows version of Pupil using **Windows 10**. 
+
+Therefore we can only debug and support issues for **Windows 10**. 
 
 ## Install Dependencies
 Running Pupil from source includes the installation of several dependencies. Please follow the instructions below. 

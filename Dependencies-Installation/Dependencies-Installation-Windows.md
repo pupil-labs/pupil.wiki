@@ -87,14 +87,14 @@ In order to support isochronous USB transfer on Windows, you will need to instal
 ### Capture
 
 ```cmd
-cd your_pupil_path/pupil/pupil_src/capture
+cd your_pupil_path\pupil\pupil_src\capture
 run_capture.bat
 ```
 
 ### Player
 
 ```cmd
-cd your_pupil_path/pupil/pupil_src/player
+cd your_pupil_path\pupil\pupil_src\player
 run_player.bat path_to_recording
 ```
 

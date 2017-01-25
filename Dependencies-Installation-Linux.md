@@ -4,10 +4,20 @@ These installation instructions are tested using **Ubuntu 16.04 or higher** runn
 
 Let's get started! Its time for `apt-get`.  Just copy paste into the terminal and listen to your machine purr.
 
-    sudo apt install -y pkg-config git cmake build-essential nasm wget python-setuptools libusb-1.0-0-dev python-zmq python-dev python-pip python-opengl python-opencv python-scipy libavformat-dev libavcodec-dev libavdevice-dev libavutil-dev libswscale-dev libavresample-dev ffmpeg  libglew-dev libglfw3-dev  libopencv-dev
+    sudo apt install -y pkg-config git cmake build-essential nasm wget python3-setuptools libusb-1.0-0-dev  python3-dev python3-pip python3-numpy python3-scipy libavformat-dev libavcodec-dev libavdevice-dev libavutil-dev libswscale-dev libavresample-dev ffmpeg  libglew-dev libglfw3-dev libav-tools
 
-libav-tools
 
+OpenCV:
+```
+git clone https://github.com/itseez/opencv
+cd opencv
+mkdir build
+cd build
+cmake -D CMAKE_BUILD_TYPE=RELEASE ..
+make -j2
+sudo make install
+sudo ldconfig
+```
 
 Turbojpeg
 ```
@@ -36,16 +46,16 @@ sudo udevadm trigger
 
 Install packages with `pip`
 
-    sudo pip install numexpr
-    sudo pip install cython
-    sudo pip install psutil
-    sudo pip install pyzmq
-    sudo pip install msgpack_python
-    sudo pip install git+https://github.com/zeromq/pyre
-    sudo pip install git+https://github.com/pupil-labs/PyAV
-    sudo pip install git+https://github.com/pupil-labs/pyuvc
-    sudo pip install git+https://github.com/pupil-labs/pyndsi
-    sudo pip install git+https://github.com/pupil-labs/pyglui
+    sudo pip3 install numexpr
+    sudo pip3 install cython
+    sudo pip3 install psutil
+    sudo pip3 install pyzmq
+    sudo pip3 install msgpack_python
+    sudo pip3 install git+https://github.com/zeromq/pyre
+    sudo pip3 install git+https://github.com/pupil-labs/PyAV
+    sudo pip3 install git+https://github.com/pupil-labs/pyuvc
+    sudo pip3 install git+https://github.com/pupil-labs/pyndsi
+    sudo pip3 install git+https://github.com/pupil-labs/pyglui
 
 
 Finally, we install 3D eye model dependencies:

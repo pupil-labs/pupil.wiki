@@ -51,6 +51,7 @@ Install packages with `pip`
     sudo pip3 install psutil
     sudo pip3 install pyzmq
     sudo pip3 install msgpack_python
+    sudo pip3 install pyopengl
     sudo pip3 install git+https://github.com/zeromq/pyre
     sudo pip3 install git+https://github.com/pupil-labs/PyAV
     sudo pip3 install git+https://github.com/pupil-labs/pyuvc

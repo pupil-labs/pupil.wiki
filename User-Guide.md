@@ -30,3 +30,5 @@ Yes to both of the above? Continue to the Table of Contents!
   4. [Exporting Video with Visualizations](https://github.com/pupil-labs/pupil/wiki/Pupil-Player#export-video-with-visualizations)
 5. [[Pupil Service]]
 6. [[Data Format]]
+
+If you use Pupil as a tool in your research, we'd be excited to hear about it. We would further like to ask you to cite Pupil in your paper(s) as described on [[Academic Citation]].

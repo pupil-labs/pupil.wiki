@@ -1,10 +1,47 @@
-We have been asked a few times about how to cite Pupil in academic research. Please take a look at our papers below for citation options. If you're citing Pupil as a tool in your research, please cite the Pupil Technical Report available on arxiv.org.  
+We have been asked a few times about how to cite Pupil in academic research. Please take a look at our papers below for citation options. If you're using Pupil as a tool in your research please cite the below UbiComp 2014 paper.  
 
 <a name="citation-list"></a>
-## Papers that Cite Pupil
+## Papers that cite Pupil
 
 We have compiled a list of publications that cite Pupil in this [spreadsheet](https://docs.google.com/spreadsheets/d/1ZD6HDbjzrtRNB4VB0b7GFMaXVGKZYeI0zBOBEEPwvBI/edit?ts=576a3b27#gid=0)
 
+
+## UbiComp 2014 Paper
+**Title**
+
+Pupil: An Open Source Platform for Pervasive Eye Tracking and Mobile Gaze-based Interaction
+
+**Abstract**
+
+In this paper we present Pupil -- an accessible, affordable, and extensible open source platform for pervasive eye tracking and gaze-based interaction. Pupil comprises 1) a light-weight eye tracking headset, 2) an open source software framework for mobile eye tracking, as well as 3) a graphical user interface to playback and visualize video and gaze data. Pupil features high-resolution scene and eye cameras for monocular and binocular gaze estimation. The software and GUI are platform-independent and include state-of-the-art algorithms for real-time pupil detection and tracking, calibration, and accurate gaze estimation. Results of a performance evaluation show that Pupil can provide an average gaze estimation accuracy of 0.6 degree of visual angle (0.08 degree precision) with a processing pipeline latency of only 0.045 seconds.
+
+**Permalink to Article**
+
+Available on dl.acm.org: [http://dl.acm.org/citation.cfm?doid=2638728.2641695](http://dl.acm.org/citation.cfm?doid=2638728.2641695)
+
+### BibTeX Style Citation
+
+```
+@inproceedings{Kassner:2014:POS:2638728.2641695,
+ author = {Kassner, Moritz and Patera, William and Bulling, Andreas},
+ title = {Pupil: An Open Source Platform for Pervasive Eye Tracking and Mobile Gaze-based Interaction},
+ booktitle = {Adjunct Proceedings of the 2014 ACM International Joint Conference on Pervasive and Ubiquitous Computing},
+ series = {UbiComp '14 Adjunct},
+ year = {2014},
+ isbn = {978-1-4503-3047-3},
+ location = {Seattle, Washington},
+ pages = {1151--1160},
+ numpages = {10},
+ url = {http://doi.acm.org/10.1145/2638728.2641695},
+ doi = {10.1145/2638728.2641695},
+ acmid = {2641695},
+ publisher = {ACM},
+ address = {New York, NY, USA},
+ keywords = {eye movement, gaze-based interaction, mobile eye tracking, wearable computing},
+}
+```
+
+---
 ## Pupil Technical Report
 
 **Title**
@@ -34,42 +71,6 @@ Available on arxiv.org: [http://arxiv.org/abs/1405.0006](http://arxiv.org/abs/14
   url = {http://arxiv.org/abs/1405.0006}
 }
 ```
----
-## PETMEI Workshop Paper
-**Title**
-
-Pupil: An Open Source Platform for Pervasive Eye Tracking and Mobile Gaze-based Interaction
-
-**Abstract**
-
-In this paper we present Pupil -- an accessible, affordable, and extensible open source platform for pervasive eye tracking and gaze-based interaction. Pupil comprises 1) a light-weight eye tracking headset, 2) an open source software framework for mobile eye tracking, as well as 3) a graphical user interface to playback and visualize video and gaze data. Pupil features high-resolution scene and eye cameras for monocular and binocular gaze estimation. The software and GUI are platform-independent and include state-of-the-art algorithms for real-time pupil detection and tracking, calibration, and accurate gaze estimation. Results of a performance evaluation show that Pupil can provide an average gaze estimation accuracy of 0.6 degree of visual angle (0.08 degree precision) with a processing pipeline latency of only 0.045 seconds.
-
-**Permalink to Article**
-
-Available on dl.acm.org: [http://dl.acm.org/citation.cfm?doid=2638728.2641695](http://dl.acm.org/citation.cfm?doid=2638728.2641695)
-
-### BibTeX Style Citation
-
-```
-@inproceedings{Kassner:2014:POS:2638728.2641695,
- author = {Kassner, Moritz and Patera, William and Bulling, Andreas},
- title = {Pupil: An Open Source Platform for Pervasive Eye Tracking and Mobile Gaze-based Interaction},
- booktitle = {Proceedings of the 2014 ACM International Joint Conference on Pervasive and Ubiquitous Computing: Adjunct Publication},
- series = {UbiComp '14 Adjunct},
- year = {2014},
- isbn = {978-1-4503-3047-3},
- location = {Seattle, Washington},
- pages = {1151--1160},
- numpages = {10},
- url = {http://doi.acm.org/10.1145/2638728.2641695},
- doi = {10.1145/2638728.2641695},
- acmid = {2641695},
- publisher = {ACM},
- address = {New York, NY, USA},
- keywords = {eye movement, gaze-based interaction, mobile eye tracking, wearable computing},
-}
-```
-
 ---
 ## MIT Thesis
 **Abstract**

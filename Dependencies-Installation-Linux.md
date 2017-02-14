@@ -24,9 +24,8 @@ Turbojpeg
 wget -O libjpeg-turbo.tar.gz https://sourceforge.net/projects/libjpeg-turbo/files/1.5.1/libjpeg-turbo-1.5.1.tar.gz/download
 tar xvzf libjpeg-turbo.tar.gz
 cd libjpeg-turbo-1.5.1
-./configure --with-pic
+./configure --with-pic --prefix=/usr/local
 sudo make install
-sudo sh -c 'echo "/opt/libjpeg-turbo/lib/" > /etc/ld.so.conf.d/libjpeg-turbo.conf'
 sudo ldconfig
 
 ```

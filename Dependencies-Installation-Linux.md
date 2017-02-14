@@ -21,9 +21,9 @@ sudo ldconfig
 
 Turbojpeg
 ```
-wget -O libjpeg-turbo.tar.gz http://sourceforge.net/projects/libjpeg-turbo/files/1.4.2/libjpeg-turbo-1.4.2.tar.gz/download
+wget -O libjpeg-turbo.tar.gz https://sourceforge.net/projects/libjpeg-turbo/files/1.5.1/libjpeg-turbo-1.5.1.tar.gz/download
 tar xvzf libjpeg-turbo.tar.gz
-cd libjpeg-turbo-1.4.2
+cd libjpeg-turbo-1.5.1
 ./configure --with-pic
 sudo make install
 ```

@@ -26,8 +26,9 @@ tar xvzf libjpeg-turbo.tar.gz
 cd libjpeg-turbo-1.5.1
 ./configure --with-pic
 sudo make install
+sudo sh -c 'echo "/opt/libjpeg-turbo/lib/" > /etc/ld.so.conf.d/libjpeg-turbo.conf'
 sudo ldconfig
-sudo ln -s /opt/libjpeg-turbo/lib64/libturbojpeg.so /usr/local/lib/libturbojpeg.so
+
 ```
 
 libuvc

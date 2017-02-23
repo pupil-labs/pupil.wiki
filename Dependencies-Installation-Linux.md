@@ -9,6 +9,12 @@ Let's get started! Its time for `apt`!  Just copy paste into the terminal and li
 
 OpenCV:
 ```
+# The requisites for opencv to build python3 cv2.so library are:
+# (1) python3 interpreter found
+# (2) libpython3.5m.so shared lib found (make sure to install python3-dev)
+# (3) numpy for python3 installed.
+# If cv2.so was not build, delete the build folder, recheck the requisites and try again.
+
 git clone https://github.com/itseez/opencv
 cd opencv
 mkdir build

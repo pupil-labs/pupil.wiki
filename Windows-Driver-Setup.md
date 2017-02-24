@@ -5,7 +5,6 @@ In order to support isochronous USB transfer on Windows, you will need to instal
 ## Download drivers and tools
 
 1. Download and install [7zip](http://www.7-zip.org/download.html)
-1. Download and install [libusbk 3.0.7.0](https://sourceforge.net/projects/libusbk/files/libusbK-release/3.0.7.0/libusbK-3.0.7.0-setup.exe/download).
 1. Download and extract [Pupil camera driver installer](https://drive.google.com/uc?export=download&id=0Byap58sXjMVfR0p4eW5KcXpfQjg)
 
 ## Install drivers for your Pupil headset

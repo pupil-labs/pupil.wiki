@@ -25,4 +25,4 @@ If you had tried to install drivers with previous driver install instructions an
     1. Repeat for each device in libUSBK Usb Devices
 1. Unplug Pupil headset (if plugged in)
 1. Restart your computer
-1. Install drivers from step 3 in the `Install drivers for your Pupil headset` section
+1. Install drivers from step 2 in the `Install drivers for your Pupil headset` section

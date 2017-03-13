@@ -18,7 +18,7 @@ OpenCV:
 ```
 # The requisites for opencv to build python3 cv2.so library are:
 # (1) python3 interpreter found
-# (2) libpython3.5m.so shared lib found (make sure to install python3-dev)
+# (2) libpython***.so shared lib found (make sure to install python3-dev)
 # (3) numpy for python3 installed.
 # If cv2.so was not build, delete the build folder, recheck the requisites and try again.
 
@@ -26,7 +26,7 @@ git clone https://github.com/itseez/opencv
 cd opencv
 mkdir build
 cd build
-cmake -D CMAKE_BUILD_TYPE=RELEASE ..
+cmake -D CMAKE_BUILD_TYPE=RELEASE -D BUILD_TBB=ON -D WITH_TBB=ON ..
 make -j2
 sudo make install
 sudo ldconfig

@@ -64,6 +64,7 @@ There are some further python extensions that are specific to pupil:
 * git clone --recursive https://github.com/tbennun/ceres-windows.git
 * Copy the Eigen directory to ceres-windows 
 * Copy ceres-windows\ceres-solver\config\ceres\internal\config.h to ceres-windows\ceres-solver\include\ceres\internal\
+* Open `glog\src\windows\port.cc` and comment out [L58-64](https://github.com/tbennun/glog/blob/7553b4193d856b4ba4e74cf064a5a70eb6a87cdd/src/windows/port.cc#L58-L64)
 * Open the vs2012 sln file using VS2015. Agree to upgrade the compiler and libraries
 * Build the static library versions of libglog and ceres-solver
 

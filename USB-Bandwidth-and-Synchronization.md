@@ -23,10 +23,6 @@ The scale factor bandwidth_factor is settable through the api.
 
 We have tested these and found that we can run 3 pupil camera at 720p@60fps+2x480p@120fps on our Mac and Linux machines. If you play with the resolutions and frame rates in pupil capture you may hit a combination where the total bandwidth requirements cannot be met, thus the crash (I assume). Please also note that you may have other consumers on the same USB bus already so your milage may vary depending on your machine and selected usb plug on that machine.
 
-### Windows, OpenCV?
-Since this trick requires libuvc as a custom video backend it will work on mac and linux but not work on windows until somebody implements iso-transfers for libusb on windows. If you want to use the cameras with OpenCV I would suggest using https://github.com/pupil-labs/pyuvc to get frames from the cameras.
-
-
 ### Use more BUS
 If you want to not be limited by the bandwidth of a single usb bus you can use an alternative usb clip that will expose each camera on a separate usb connector. We'd be happy to send you this breakout board if you want. Just make sure that you also have three free USB controllers (not plugs) on your PC.
 

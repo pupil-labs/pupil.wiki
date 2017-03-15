@@ -36,7 +36,7 @@ For networking install:
 * `python -m pip install https://github.com/zeromq/pyre/archive/master.zip`
 * `python -m pip install win_inet_pton`
 
-There are some further python extensions that are specific to pupil:
+You also need to install Python libraries that are specific to Pupil. For each of the dependencies listed below go to the releases page and download the wheel file and use `pip install <name_of_wheel>`, as noted on the release page.
 
 * [PyAV](https://github.com/pupil-labs/PyAV)
 * [pyglui](https://github.com/pupil-labs/pyglui) 

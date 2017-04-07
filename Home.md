@@ -1,6 +1,6 @@
 Welcome to **Pupil** - the open source head mounted mobile eye tracking platform.
 
-If this is the first time hearing about the **Pupil** project we recommend you visit the [Pupil Labs website][https://pupil-labs.com/ "Pupil Labs"]. 
+If this is the first time hearing about the **Pupil** project we recommend you visit the [Pupil Labs website](https://pupil-labs.com/ "Pupil Labs"). 
 
 [Pupil Docs](http://docs.pupil-labs.com "Pupil Docs") is the main source of documentation for the Pupil users getting started with their Pupil headset and developers contributing to code.
 

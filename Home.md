@@ -1,39 +1,31 @@
-Welcome to **Pupil** - the open source head mounted mobile eye tracking platform.
+**Open source eye tracking platform.**
 
-If this is the first time hearing about the **Pupil** project we recommend you visit the [Pupil Labs website](https://pupil-labs.com/ "Pupil Labs"). 
+Pupil is a project in active, community driven development. Pupil Core mobile eye tracking hardware is accessible, hackable, and affordable. The software is open source and written in `Python` and `C++` when speed is an issue.
 
-[Pupil Docs](http://docs.pupil-labs.com "Pupil Docs") is the main source of documentation for the Pupil users getting started with their Pupil headset and developers contributing to code.
+Our vision is to create tools for a diverse group of people interested in learning about eye tracking and conducting their eye tracking projects.
 
-## Navigation
-<table>
-<tr>
-	<td><a href="http://docs.pupil-labs.com/#getting-started">Getting Started</a></td>
-	<td><a href="http://docs.pupil-labs.com/#pupil-hardware">Pupil Hardware</a></td>
-	<td><a href="http://docs.pupil-labs.com/#user-docs">User Docs</a></td>
-	<td><a href="http://docs.pupil-labs.com/#developer-docs">Developer Docs</a></td>
-	<td><a href="http://docs.pupil-labs.com/#community">Community</a></td>
-</tr>
-<tr>
-	<td align="center" width="20%"><img width="100" src="https://github.com/pupil-labs/pupil/wiki/media/icons/Pupil_Logo_wiki-01.png" /></td>
-	<td  align="center" width="20%"><img width="100" src="https://github.com/pupil-labs/pupil/wiki/media/icons/Pupil_Logo_wiki-03.png" /></td>
-	<td align="center" width="20%"><img width="100" src="https://github.com/pupil-labs/pupil/wiki/media/icons/Pupil_Logo_wiki-04.png" /></td>
-	<td align="center" width="20%"><img width="100" src="https://github.com/pupil-labs/pupil/wiki/media/icons/Pupil_Logo_wiki-05.png" /></td>
-	<td align="center" width="20%"><img width="100" src="https://github.com/pupil-labs/pupil/wiki/media/icons/Pupil_Logo_wiki-02.png" /></td>
-</tr>
-<tr>
-	<td valign="top">Get up and running and learn the Pupil workflow</td>
-	<td valign="top">Get and setup your Pupil eye tracking hardware</td>
-	<td valign="top">Learn more about Pupil Capture and Pupil Player</td>
-	<td valign="top">Want to write code? Read the developer docs</td>
-	<td valign="top">Connect with the Pupil community</td>		
-</tr>
-</table>
+Chat with us on [Discord](https://pupil-labs.com/chat "Pupil Server on Discord").
 
-## Questions?
+## Users
+<a 
+href="https://github.com/pupil-labs/pupil/releases/latest"
+rel="noopener"
+target="_blank">
+	<p align="center">
+		<img 
+		src="https://raw.githubusercontent.com/wiki/pupil-labs/pupil/media/images/pupil_labs_pupil_core_app_download_banner.jpg" 
+		alt="Download the latest Pupil Core Apps: Pupil Capture, Pupil Player, Pupil Service"/>
+	</p>
+</a>
 
-Check out the [Community](http://docs.pupil-labs.com/#community "Pupil Docs - Community") section for different ways of getting in touch.
 
-## Contribiuting to docs
+You don't need to know how to write code to _use_ Pupil. [Download the latest apps](https://github.com/pupil-labs/pupil/releases/latest "Download Pupil Capture, Pupil Player, and Pupil Service application bundles")! 
+
+## User Guide and Docs
+
+Check out [docs.pupil-labs.com](https://docs.pupil-labs.com "Pupil Labs product documentation website") for an introduction to Pupil Core. 
+
+### Contributing to documentation
 
 Fork [pupil-docs](https://github.com/pupil-labs/pupil-docs "pupil-docs repo") and make a pull request! All content is written in markdown. 
 
